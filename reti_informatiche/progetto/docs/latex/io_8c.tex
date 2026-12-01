@@ -1,38 +1,39 @@
-\doxysection{io/\+io.h File Reference}
-\hypertarget{io_8h}{}\label{io_8h}\index{io/io.h@{io/io.h}}
+\doxysection{io/\+io.c File Reference}
+\hypertarget{io_8c}{}\label{io_8c}\index{io/io.c@{io/io.c}}
 
 
-IO functions header file.  
+io functions to send and receives entire streams of byte and control messages  
 
 
-{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
-{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include "{}io.\+h"{}}\newline
 {\ttfamily \+\#include "{}../\+common/\+common.\+h"{}}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$errno.\+h$>$}\newline
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a656a5b90498f020233d81a23dc8f639d}{send\+\_\+all}} (int fd, const void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
+Io\+Status \doxymbox{\hyperlink{io_8c_a656a5b90498f020233d81a23dc8f639d}{send\+\_\+all}} (int fd, const void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
 \begin{DoxyCompactList}\small\item\em sends all bytes with a single call \end{DoxyCompactList}\item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a5fd719befcaa2da401670bcfeb2a98a6}{recv\+\_\+exact}} (int fd, void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
+Io\+Status \doxymbox{\hyperlink{io_8c_a5fd719befcaa2da401670bcfeb2a98a6}{recv\+\_\+exact}} (int fd, void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
 \begin{DoxyCompactList}\small\item\em receives exactly len bytes \end{DoxyCompactList}\item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a39c1366e2a664a3d5a603f09599d6407}{recv\+\_\+line}} (int fd, char \texorpdfstring{$\ast$}{*}data, size\+\_\+t capacity)
+Io\+Status \doxymbox{\hyperlink{io_8c_a39c1366e2a664a3d5a603f09599d6407}{recv\+\_\+line}} (int fd, char \texorpdfstring{$\ast$}{*}data, size\+\_\+t capacity)
 \begin{DoxyCompactList}\small\item\em receives a control line, reads one byte a a time until "{}\textbackslash{}n"{} for a max of 512 bytes \end{DoxyCompactList}\item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a4735231f3b1fdad1f3eb9d5e41b9b4f3}{send\+\_\+error}} (int fd, Protocol\+Error err)
+Io\+Status \doxymbox{\hyperlink{io_8c_a4735231f3b1fdad1f3eb9d5e41b9b4f3}{send\+\_\+error}} (int fd, Protocol\+Error err)
 \begin{DoxyCompactList}\small\item\em sends error codes \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-IO functions header file. 
+io functions to send and receives entire streams of byte and control messages 
 
 
 
-\label{io_8h_doc-func-members}
-\Hypertarget{io_8h_doc-func-members}
+\label{io_8c_doc-func-members}
+\Hypertarget{io_8c_doc-func-members}
 \doxysubsection{Function Documentation}
-\Hypertarget{io_8h_a5fd719befcaa2da401670bcfeb2a98a6}\index{io.h@{io.h}!recv\_exact@{recv\_exact}}
-\index{recv\_exact@{recv\_exact}!io.h@{io.h}}
+\Hypertarget{io_8c_a5fd719befcaa2da401670bcfeb2a98a6}\index{io.c@{io.c}!recv\_exact@{recv\_exact}}
+\index{recv\_exact@{recv\_exact}!io.c@{io.c}}
 \doxysubsubsection{\texorpdfstring{recv\_exact()}{recv\_exact()}}
-{\footnotesize\ttfamily \label{io_8h_a5fd719befcaa2da401670bcfeb2a98a6} 
+{\footnotesize\ttfamily \label{io_8c_a5fd719befcaa2da401670bcfeb2a98a6} 
 Io\+Status recv\+\_\+exact (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
 
 
@@ -51,10 +52,10 @@ receives exactly len bytes
 \begin{DoxyReturn}{Returns}
 IO\+\_\+\+OK on success, IO\+\_\+\+ERR if recv return a value \texorpdfstring{$<$}{<} 0, IO\+\_\+\+EOF if the connection close prematurely 
 \end{DoxyReturn}
-\Hypertarget{io_8h_a39c1366e2a664a3d5a603f09599d6407}\index{io.h@{io.h}!recv\_line@{recv\_line}}
-\index{recv\_line@{recv\_line}!io.h@{io.h}}
+\Hypertarget{io_8c_a39c1366e2a664a3d5a603f09599d6407}\index{io.c@{io.c}!recv\_line@{recv\_line}}
+\index{recv\_line@{recv\_line}!io.c@{io.c}}
 \doxysubsubsection{\texorpdfstring{recv\_line()}{recv\_line()}}
-{\footnotesize\ttfamily \label{io_8h_a39c1366e2a664a3d5a603f09599d6407} 
+{\footnotesize\ttfamily \label{io_8c_a39c1366e2a664a3d5a603f09599d6407} 
 Io\+Status recv\+\_\+line (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{capacity}{}\end{DoxyParamCaption})}
 
 
@@ -73,10 +74,10 @@ receives a control line, reads one byte a a time until "{}\textbackslash{}n"{} f
 \begin{DoxyReturn}{Returns}
 IO\+\_\+\+OK on success, IO\+\_\+\+BAD\+\_\+\+PARAM if data is null or can\textquotesingle{}t contain at least 512 bytes, IO\+\_\+\+BAD\+\_\+\+CHAR if the character is not ascii printable IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG is the messages is longer than 512 bytes, IO\+\_\+\+ERR if recv\+\_\+exact returns a value \texorpdfstring{$<$}{<} 0, IO\+\_\+\+EOF is the connection close prematurely 
 \end{DoxyReturn}
-\Hypertarget{io_8h_a656a5b90498f020233d81a23dc8f639d}\index{io.h@{io.h}!send\_all@{send\_all}}
-\index{send\_all@{send\_all}!io.h@{io.h}}
+\Hypertarget{io_8c_a656a5b90498f020233d81a23dc8f639d}\index{io.c@{io.c}!send\_all@{send\_all}}
+\index{send\_all@{send\_all}!io.c@{io.c}}
 \doxysubsubsection{\texorpdfstring{send\_all()}{send\_all()}}
-{\footnotesize\ttfamily \label{io_8h_a656a5b90498f020233d81a23dc8f639d} 
+{\footnotesize\ttfamily \label{io_8c_a656a5b90498f020233d81a23dc8f639d} 
 Io\+Status send\+\_\+all (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
 
 
@@ -95,10 +96,10 @@ sends all bytes with a single call
 \begin{DoxyReturn}{Returns}
 IO\+\_\+\+OK on success, IO\+\_\+\+ERR if send return a value \texorpdfstring{$<$}{<} 0, IO\+\_\+\+EOF if the connection close prematurely 
 \end{DoxyReturn}
-\Hypertarget{io_8h_a4735231f3b1fdad1f3eb9d5e41b9b4f3}\index{io.h@{io.h}!send\_error@{send\_error}}
-\index{send\_error@{send\_error}!io.h@{io.h}}
+\Hypertarget{io_8c_a4735231f3b1fdad1f3eb9d5e41b9b4f3}\index{io.c@{io.c}!send\_error@{send\_error}}
+\index{send\_error@{send\_error}!io.c@{io.c}}
 \doxysubsubsection{\texorpdfstring{send\_error()}{send\_error()}}
-{\footnotesize\ttfamily \label{io_8h_a4735231f3b1fdad1f3eb9d5e41b9b4f3} 
+{\footnotesize\ttfamily \label{io_8c_a4735231f3b1fdad1f3eb9d5e41b9b4f3} 
 Io\+Status send\+\_\+error (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{Protocol\+Error}]{err}{}\end{DoxyParamCaption})}
 
 
@@ -113,5 +114,5 @@ sends error codes
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-IO\+\_\+\+OK on success, \texorpdfstring{$<$}{<} 0 on failure 
+IO\+\_\+\+OK on success, != IO\+\_\+\+OK on failure, (same as send\+\_\+all) 
 \end{DoxyReturn}
