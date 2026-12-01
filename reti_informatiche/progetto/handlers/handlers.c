@@ -62,7 +62,7 @@ void clear_storage(int fd) {
         }
     }
 
-    printf("Storage %d disconnected\n", sid);
+    printf("Storage %u disconnected\n", sid);
 
     pthread_mutex_unlock(&state_mutex);
 }
@@ -120,6 +120,8 @@ int find_file(const char *remote_name) {
     if (remote_name == NULL)
         return 0;
     for (int i = 0; i < MAX_FILES; i++) {
+        if (!files[i].valid)
+            continue;
         if (strcmp(remote_name, files[i].remote_name) == 0) {
             return 1;
         }
@@ -173,10 +175,9 @@ int handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
  * @brief send back the id, address, and port of the storage that will contain the file remote_name
  * @param fd int receiver file descriptor
  * @param remote_name const char * pointer to the file name
- * @param size size_t size of the file
  * @return int 0 on success, -1 on failure
  */
-int handle_put(int fd, const char *remote_name, size_t size) {
+int handle_put(int fd, const char *remote_name) {
     pthread_mutex_lock(&state_mutex);
 
     if (remote_name == NULL) {
@@ -198,7 +199,7 @@ int handle_put(int fd, const char *remote_name, size_t size) {
         if (!storage[i].valid)
             continue;
 
-        if (storage[i].id < min_id) {
+        if (min_id == 0 || storage[i].id < min_id) {
             min_id = storage[i].id;
             port = storage[i].port;
         }
@@ -245,10 +246,12 @@ int handle_get(int fd, const char *remote_name) {
             if (!files[j].valid)
                 continue;
 
-            if (storage[i].id == files[j].storage_id) {
+            if (storage[i].id == files[j].storage_id &&
+                strcmp(remote_name, files[j].remote_name) == 0) {
                 sid = storage[i].id;
                 port = storage[i].port;
-                size = files[i].size;
+                size = files[j].size;
+                break;
             }
         }
     }
@@ -260,7 +263,7 @@ int handle_get(int fd, const char *remote_name) {
     }
 
     char resp[MAX_LINE_LENGTH];
-    int len = snprintf(resp, sizeof(resp), "STORE %u %s %u %zu\n", sid, LOCALHOST, port, size);
+    int len = snprintf(resp, sizeof(resp), "FOUND %u %s %u %zu\n", sid, LOCALHOST, port, size);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         clear_storage(fd);
         return -1;
@@ -274,8 +277,8 @@ int handle_get(int fd, const char *remote_name) {
  * @return int, same as strcmp
  */
 int cmp_files(const void *file1, const void *file2) {
-    File *a = (File *)file1;
-    File *b = (File *)file2;
+    const File *a = (const File *)file1;
+    const File *b = (const File *)file2;
     return strcmp(a->remote_name, b->remote_name);
 }
 /**
@@ -305,8 +308,8 @@ int handle_list(int fd) {
     }
     for (int i = 0; i < count; i++) {
 
-        int len = snprintf(resp, sizeof(resp), "FILE %s %zu %u\n", snapshot[i].remote_name,
-                           snapshot[i].size, snapshot[i].storage_id);
+        len = snprintf(resp, sizeof(resp), "FILE %s %zu %u\n", snapshot[i].remote_name,
+                       snapshot[i].size, snapshot[i].storage_id);
         if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
             clear_storage(fd);
             return -1;

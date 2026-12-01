@@ -8,6 +8,7 @@
 #include <arpa/inet.h>
 #include <string.h>
 #include <stdlib.h>
+#include <signal.h>
 #include <pthread.h>
 #include <unistd.h>
 
@@ -34,8 +35,13 @@ int main(int argc, char **argv) {
         perror("socket");
         return EXIT_FAILURE;
     }
-
+    int opt = 1;
+    if (setsockopt(coordinator_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+        perror("setsockopt failed");
+        exit(EXIT_FAILURE);
+    }
     struct sockaddr_in coordinator_addr;
+    memset(&coordinator_addr, 0, sizeof(coordinator_addr));
     coordinator_addr.sin_family = AF_INET;
     coordinator_addr.sin_port = htons(coordinator_port);
     inet_pton(AF_INET, LOCALHOST, &coordinator_addr.sin_addr);
@@ -86,19 +92,19 @@ void initialize_storage(Storage *storage) {
 
 void *worker(void *arg) {
     uint32_t my_id = 0;
-    int storage_fd = *(int *)arg;
+    int generic_fd = *(int *)arg;
     free(arg);
 
-    printf("Worker creato %d\n", storage_fd);
+    printf("Worker creato %d\n", generic_fd);
 
     while (1) {
         char line[MAX_LINE_LENGTH];
-        int ret = recv_line(storage_fd, line, MAX_LINE_LENGTH);
+        int ret = recv_line(generic_fd, line, MAX_LINE_LENGTH);
 
         if (ret != IO_OK) {
             if (ret == IO_LINE_TOO_LONG || ret == IO_BAD_CHAR)
-                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
-            clear_storage(storage_fd);
+                send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+            clear_storage(generic_fd);
             break;
         }
 
@@ -109,77 +115,72 @@ void *worker(void *arg) {
         err = split_fields(line, fields, &count);
         if (err != PROTO_OK) {
             const char *msg = protocol_error_str(err);
-            send_all(storage_fd, msg, strlen(msg));
-            clear_storage(storage_fd);
+            send_all(generic_fd, msg, strlen(msg));
+            clear_storage(generic_fd);
             break;
         }
 
         Request request;
         err = parse_request(fields, count, &request);
         if (err != PROTO_OK) {
-            send_error(storage_fd, err);
-            clear_storage(storage_fd);
+            send_error(generic_fd, err);
+            clear_storage(generic_fd);
             break;
         }
 
         if (request.command == CMD_REGISTER) {
             if (my_id != 0) {
-                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(storage_fd);
+                send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
-            int ret = handle_register(storage_fd, request.storage_port, &my_id);
+            int ret = handle_register(generic_fd, request.storage_port, &my_id);
             if (ret < 0) {
-                clear_storage(storage_fd);
+                clear_storage(generic_fd);
                 break;
             }
         } else if (request.command == CMD_STORED) {
             if (my_id == 0) {
-                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(storage_fd);
+                send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
-            int ret = handle_stored(storage_fd, my_id, request.size, request.remote_name);
+            int ret = handle_stored(generic_fd, my_id, request.size, request.remote_name);
             if (ret < 0) {
-                clear_storage(storage_fd);
+                clear_storage(generic_fd);
                 break;
             }
         } else if (request.command == CMD_PUT) {
-            if (my_id == 0) {
-                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(storage_fd);
+            if (my_id != 0) {
+                send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
-            int ret = handle_put(storage_fd, request.remote_name, request.size);
-            if (ret < 0) {
-                clear_storage(storage_fd);
-                break;
-            }
+            handle_put(generic_fd, request.remote_name);
+            break;
         } else if (request.command == CMD_GET) {
-            if (my_id == 0) {
-                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(storage_fd);
+            if (my_id != 0) {
+                send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
-            int ret = handle_get(storage_fd, request.remote_name);
-            if (ret < 0) {
-                clear_storage(storage_fd);
-                break;
-            }
+            handle_get(generic_fd, request.remote_name);
+            break;
         } else if (request.command == CMD_LIST) {
-            if (my_id == 0) {
-                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(storage_fd);
+            if (my_id != 0) {
+                send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
-            int ret = handle_list(storage_fd);
-            if (ret < 0) {
-                clear_storage(storage_fd);
-                break;
-            }
+            handle_list(generic_fd);
+            break;
+        } else if (request.command == CMD_UPLOAD || request.command == CMD_DOWNLOAD) {
+            send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+            clear_storage(generic_fd);
+            break;
         }
     }
 
-    close(storage_fd);
+    close(generic_fd);
     pthread_exit(NULL);
 }
