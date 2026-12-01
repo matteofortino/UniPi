@@ -112,6 +112,22 @@ int handle_register(int fd, uint16_t port, uint32_t *out_id) {
     return 0;
 }
 /**
+ * @brief find a file by its remote_name
+ * @param remote_name const char * file name
+ * @return int 1 if the file exists, 0 if the file doesn't exists
+ */
+int find_file(const char *remote_name) {
+    if (remote_name == NULL)
+        return 0;
+    for (int i = 0; i < MAX_FILES; i++) {
+        if (strcmp(remote_name, files[i].remote_name) == 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/**
  * @brief handles a stored message
  * @param fd int storage file descriptor
  * @param uint32_t sid storage id
@@ -125,12 +141,16 @@ int handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
         pthread_mutex_unlock(&state_mutex);
         return -1;
     }
+    if (find_file(remote_name) == 1) {
+        pthread_mutex_unlock(&state_mutex);
+        send_error(fd, PROTO_ERR_FILE_EXISTS);
+        return -1;
+    }
 
     int slot = find_file_slot();
     if (slot < 0) {
         pthread_mutex_unlock(&state_mutex);
-        const char *err = protocol_error_str(PROTO_ERR_IO);
-        send_all(fd, err, strlen(err));
+        send_error(fd, PROTO_ERR_IO);
         return -1;
     }
 
