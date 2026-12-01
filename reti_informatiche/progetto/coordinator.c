@@ -17,6 +17,7 @@ uint32_t storage_id = 1;
 File files[MAX_FILES];
 
 int main(int argc, char **argv) {
+    signal(SIGPIPE, SIG_IGN);
     if (argc != 2) {
         printf("Usage: %s <port>\n", argv[0]);
         return EXIT_FAILURE;

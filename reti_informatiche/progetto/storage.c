@@ -18,6 +18,7 @@ int directory_exists(const char *path) {
 }
 
 int main(int argc, char **argv) {
+    signal(SIGPIPE, SIG_IGN);
     if (argc != 4) {
         printf("Usage: %s <coordinator_port> <storage_port> <remote_directory>\n", argv[0]);
         return EXIT_FAILURE;
