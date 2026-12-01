@@ -81,6 +81,12 @@ ProtocolError split_fields(char *line, char **fields, int *count_out) {
     return PROTO_OK;
 }
 
+/**
+ * @brief Return the wire-format error message corresponding to a protocol error code.
+ *
+ * @param err ProtocolError code to convert.
+ * @return Null-terminated protocol error string ending with '\n', or "" for PROTO_OK/unknown.
+ */
 const char *protocol_error_str(ProtocolError err) {
     switch (err) {
     case PROTO_ERR_BAD_REQUEST:
@@ -105,6 +111,14 @@ const char *protocol_error_str(ProtocolError err) {
     }
 }
 
+/**
+ * @brief Parse an unsigned decimal ASCII integer bounded by a maximum value.
+ *
+ * @param s Null-terminated decimal string containing only digits '0'-'9'.
+ * @param max_val Maximum allowed value (inclusive).
+ * @param out Output pointer receiving the parsed integer on success.
+ * @return 0 on success, -1 if the string is empty, contains non-digits, or exceeds max_val.
+ */
 static int parse_uint_bounded(const char *s, size_t max_val, size_t *out) {
     if (s == NULL || *s == '\0')
         return -1;
@@ -123,6 +137,13 @@ static int parse_uint_bounded(const char *s, size_t max_val, size_t *out) {
     return 0;
 }
 
+/**
+ * @brief Parse and validate a TCP port number in the range 1..65535.
+ *
+ * @param s Null-terminated decimal string representing the port.
+ * @param out Output pointer receiving the parsed port number on success.
+ * @return PROTO_OK on success, PROTO_ERR_INVALID_PORT otherwise.
+ */
 ProtocolError parse_port(const char *s, uint16_t *out) {
     size_t val = 0;
     if (parse_uint_bounded(s, 65535, &val) < 0 || val == 0)
@@ -131,6 +152,13 @@ ProtocolError parse_port(const char *s, uint16_t *out) {
     return PROTO_OK;
 }
 
+/**
+ * @brief Parse and validate a file size in the range 0..MAX_FILE_SIZE.
+ *
+ * @param s Null-terminated decimal string representing the file size in bytes.
+ * @param out Output pointer receiving the parsed size on success.
+ * @return PROTO_OK on success, PROTO_ERR_INVALID_SIZE otherwise.
+ */
 static ProtocolError parse_size(const char *s, size_t *out) {
     size_t val = 0;
     if (parse_uint_bounded(s, MAX_FILE_SIZE, &val) < 0)
@@ -139,6 +167,12 @@ static ProtocolError parse_size(const char *s, size_t *out) {
     return PROTO_OK;
 }
 
+/**
+ * @brief Map a command keyword string to its Command enum value.
+ *
+ * @param cmd Null-terminated command token (first field of a control line).
+ * @return Corresponding Command value, or CMD_UNKNOWN if unrecognized.
+ */
 static Command parse_command(const char *cmd) {
     if (strcmp(cmd, "REGISTER") == 0)
         return CMD_REGISTER;
@@ -157,6 +191,17 @@ static Command parse_command(const char *cmd) {
     return CMD_UNKNOWN;
 }
 
+/**
+ * @brief Parse and validate tokenized control-line fields into a Request struct.
+ *
+ * Checks command validity, field count, remote name, port, and size in the
+ * protocol-mandated error precedence order.
+ *
+ * @param fields Array of null-terminated field strings produced by split_fields().
+ * @param count Number of fields in the array.
+ * @param out Output pointer to the Request structure to populate.
+ * @return PROTO_OK on success, or the first applicable ProtocolError code.
+ */
 ProtocolError parse_request(char **fields, int count, Request *out) {
     if (fields == NULL || out == NULL || count <= 0)
         return PROTO_ERR_BAD_REQUEST;
