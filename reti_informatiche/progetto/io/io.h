@@ -1,3 +1,7 @@
+/**
+ * @file
+ * @brief IO functions header file
+ */
 #ifndef IO_H
 #define IO_H
 #include <stddef.h>

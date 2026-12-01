@@ -127,14 +127,23 @@ void *worker(void *arg) {
                 clear_storage(storage_fd);
                 break;
             }
-            handle_register(storage_fd, request.storage_port, &my_id);
-        } else if (request.command == CMD_STORED) {
+            int ret = handle_register(storage_fd, request.storage_port, &my_id);
+            if (ret < 0) {
+                clear_storage(storage_fd);
+                break;
+            }
+        } else if (request.command == CMD_STORED || request.command == CMD_PUT ||
+                   request.command == CMD_UPLOAD) {
             if (my_id == 0) {
                 send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
                 clear_storage(storage_fd);
                 break;
             }
-            handle_stored(storage_fd, my_id, request.size, request.remote_name);
+            int ret = handle_stored(storage_fd, my_id, request.size, request.remote_name);
+            if (ret < 0) {
+                clear_storage(storage_fd);
+                break;
+            }
         }
     }
 

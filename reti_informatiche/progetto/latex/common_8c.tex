@@ -1,0 +1,76 @@
+\doxysection{common/\+common.c File Reference}
+\hypertarget{common_8c}{}\label{common_8c}\index{common/common.c@{common/common.c}}
+
+
+Shared protocol parsing and validation helpers.  
+
+
+{\ttfamily \+\#include "{}common.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Protocol\+Error \doxymbox{\hyperlink{common_8c_ac4f7a430de92a371221c8c32f8e5a7d9}{validate\+\_\+remote\+\_\+name}} (char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Check if a remote file name satisfies the protocol constraints. \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields}} (char \texorpdfstring{$\ast$}{*}line, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int \texorpdfstring{$\ast$}{*}count\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Split a control line in-\/place into space-\/separated fields. \end{DoxyCompactList}\item 
+\Hypertarget{common_8c_aeb978ce3d3096dc05dcd5db27dbab8cb}\label{common_8c_aeb978ce3d3096dc05dcd5db27dbab8cb} 
+const char \texorpdfstring{$\ast$}{*} {\bfseries protocol\+\_\+error\+\_\+str} (Protocol\+Error err)
+\item 
+\Hypertarget{common_8c_aaa1e1de967b10fbe0c1aaabfaf385c3e}\label{common_8c_aaa1e1de967b10fbe0c1aaabfaf385c3e} 
+Protocol\+Error {\bfseries parse\+\_\+port} (const char \texorpdfstring{$\ast$}{*}s, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\item 
+\Hypertarget{common_8c_af5723f12d756f3707c837b181cec175d}\label{common_8c_af5723f12d756f3707c837b181cec175d} 
+Protocol\+Error {\bfseries parse\+\_\+request} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int count, \doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}out)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Shared protocol parsing and validation helpers. 
+
+
+
+\label{common_8c_doc-func-members}
+\Hypertarget{common_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca}\index{common.c@{common.c}!split\_fields@{split\_fields}}
+\index{split\_fields@{split\_fields}!common.c@{common.c}}
+\doxysubsubsection{\texorpdfstring{split\_fields()}{split\_fields()}}
+{\footnotesize\ttfamily \label{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca} 
+Protocol\+Error split\+\_\+fields (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{line}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{fields}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{count\+\_\+out}{}\end{DoxyParamCaption})}
+
+
+
+Split a control line in-\/place into space-\/separated fields. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em line} & Null-\/terminated line buffer (modified in place). \\
+\hline
+{\em fields} & Output array of pointers to each field (size at least MAX\+\_\+\+FIELDS). \\
+\hline
+{\em count\+\_\+out} & Output pointer receiving the number of parsed fields. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST if malformed or too many fields. 
+\end{DoxyReturn}
+\Hypertarget{common_8c_ac4f7a430de92a371221c8c32f8e5a7d9}\index{common.c@{common.c}!validate\_remote\_name@{validate\_remote\_name}}
+\index{validate\_remote\_name@{validate\_remote\_name}!common.c@{common.c}}
+\doxysubsubsection{\texorpdfstring{validate\_remote\_name()}{validate\_remote\_name()}}
+{\footnotesize\ttfamily \label{common_8c_ac4f7a430de92a371221c8c32f8e5a7d9} 
+Protocol\+Error validate\+\_\+remote\+\_\+name (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+Check if a remote file name satisfies the protocol constraints. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em remote\+\_\+name} & Null-\/terminated remote file name to validate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK if valid, PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+NAME otherwise. 
+\end{DoxyReturn}

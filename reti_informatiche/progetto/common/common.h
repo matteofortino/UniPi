@@ -1,3 +1,7 @@
+/**
+ * @file
+ * @brief commom functions and data structure header file
+ */
 #ifndef COMMON_H
 #define COMMON_H
 

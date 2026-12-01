@@ -1,13 +1,19 @@
+/**
+ * @file
+ * @brief contains handler functions
+ */
 #include "handlers.h"
-#include "../coordinator.h"
-#include "../common/common.h"
 #include "../io/io.h"
-
 #include <stdio.h>
 #include <pthread.h>
 #include <unistd.h>
 #include <string.h>
 
+/**
+ * @brief find a free slot in the storage array
+ * @param void
+ * @return int the index of the first free slot, -1 if the array is full
+ */
 int find_storage_slot(void) {
     for (int i = 0; i < MAX_STORAGES; i++) {
         if (!storage[i].valid)
@@ -16,6 +22,11 @@ int find_storage_slot(void) {
     return -1;
 }
 
+/**
+ * @brief returs the index of a storage based on its file descriptor
+ * @param fd int storage file descriptor
+ * @return int the index of the storage, -1 if it's not found
+ */
 int get_storage_slot_by_fd(int fd) {
     for (int i = 0; i < MAX_STORAGES; i++) {
         if (storage[i].fd == fd)
@@ -24,6 +35,12 @@ int get_storage_slot_by_fd(int fd) {
     return -1;
 }
 
+/**
+ * @brief frees the index in the storage array of the storage with file desctiptor fd
+ *        and clears the file associated with that storage
+ * @param fd int storage's file descriptor
+ * @return void
+ */
 void clear_storage(int fd) {
     pthread_mutex_lock(&state_mutex);
     int slot = get_storage_slot_by_fd(fd);
@@ -45,11 +62,15 @@ void clear_storage(int fd) {
         }
     }
 
-    printf("Storage %d disconnected\n", storage_id);
+    printf("Storage %d disconnected\n", sid);
 
     pthread_mutex_unlock(&state_mutex);
 }
-
+/**
+ * @brief find a free slot to save a file
+ * @param void
+ * @return the index of the first free slot, -1 if the array is full
+ */
 int find_file_slot(void) {
     for (int i = 0; i < MAX_FILES; i++) {
         if (!files[i].valid)
@@ -58,6 +79,13 @@ int find_file_slot(void) {
     return -1;
 }
 
+/**
+ * @brief register a new storage
+ * @param fd int storage file descriptor
+ * @param port uint16_t storage port
+ * @param out_id uint32_t* a pointer to storage's id assigned by the coordinator
+ * @return int the given id, -1 on failure
+ */
 int handle_register(int fd, uint16_t port, uint32_t *out_id) {
     pthread_mutex_lock(&state_mutex);
 
@@ -83,7 +111,14 @@ int handle_register(int fd, uint16_t port, uint32_t *out_id) {
     *out_id = id;
     return 0;
 }
-
+/**
+ * @brief handles a stored message
+ * @param fd int storage file descriptor
+ * @param uint32_t sid storage id
+ * @param size size_t file size
+ * @param remote_name char * file name
+ * @return int 0 on success, -1 on failure
+ */
 int handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
     pthread_mutex_lock(&state_mutex);
     if (sid == 0 || remote_name == NULL) {

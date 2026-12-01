@@ -1,0 +1,140 @@
+\doxysection{common/\+common.h File Reference}
+\hypertarget{common_8h}{}\label{common_8h}\index{common/common.h@{common/common.h}}
+
+
+commom functions and data structure header file  
+
+
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_request}{Request}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{common_8h_acfc12278a87672861e438f8841a7a713}\label{common_8h_acfc12278a87672861e438f8841a7a713} 
+\+\#define {\bfseries LOCALHOST}~"{}127.\+0.\+0.\+1"{}
+\item 
+\Hypertarget{common_8h_af0f2173e3b202ddf5756531b4471dcb2}\label{common_8h_af0f2173e3b202ddf5756531b4471dcb2} 
+\+\#define {\bfseries MAX\+\_\+\+LINE\+\_\+\+LENGTH}~512
+\item 
+\Hypertarget{common_8h_a679dffecfb16ab6f5832ddf756b5fabd}\label{common_8h_a679dffecfb16ab6f5832ddf756b5fabd} 
+\+\#define {\bfseries MAX\+\_\+\+FIELDS}~6
+\item 
+\Hypertarget{common_8h_a0c397a708cec89c74029582574516b30}\label{common_8h_a0c397a708cec89c74029582574516b30} 
+\+\#define {\bfseries MAX\+\_\+\+NAME\+\_\+\+LENGTH}~64
+\item 
+\Hypertarget{common_8h_a649ad5274d988d17a275a3cead056746}\label{common_8h_a649ad5274d988d17a275a3cead056746} 
+\+\#define {\bfseries MAX\+\_\+\+FILE\+\_\+\+SIZE}~(10u \texorpdfstring{$\ast$}{*} 1024u \texorpdfstring{$\ast$}{*} 1024u)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9} 
+enum {\bfseries Io\+Status} \{ \newline
+{\bfseries IO\+\_\+\+OK} = 0
+, {\bfseries IO\+\_\+\+EOF} = -\/1
+, {\bfseries IO\+\_\+\+ERR} = -\/2
+, {\bfseries IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG} = -\/3
+, \newline
+{\bfseries IO\+\_\+\+BAD\+\_\+\+CHAR} = -\/4
+, {\bfseries IO\+\_\+\+BAD\+\_\+\+PARAM} = -\/5
+ \}
+\item 
+\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737} 
+enum {\bfseries Protocol\+Error} \{ \newline
+{\bfseries PROTO\+\_\+\+OK} = 0
+, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST}
+, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+NAME}
+, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+SIZE}
+, \newline
+{\bfseries PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+PORT}
+, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+NO\+\_\+\+STORAGE}
+, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+FILE\+\_\+\+EXISTS}
+, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+NOT\+\_\+\+FOUND}
+, \newline
+{\bfseries PROTO\+\_\+\+ERR\+\_\+\+IO}
+ \}
+\item 
+\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153}\label{common_8h_a2afce0a47a93eee73a314d53e4890153} 
+enum {\bfseries Command} \{ \newline
+{\bfseries CMD\+\_\+\+UNKNOWN} = -\/1
+, {\bfseries CMD\+\_\+\+REGISTER}
+, {\bfseries CMD\+\_\+\+STORED}
+, {\bfseries CMD\+\_\+\+PUT}
+, \newline
+{\bfseries CMD\+\_\+\+GET}
+, {\bfseries CMD\+\_\+\+LIST}
+, {\bfseries CMD\+\_\+\+UPLOAD}
+, {\bfseries CMD\+\_\+\+DOWNLOAD}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+Protocol\+Error \doxymbox{\hyperlink{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields}} (char \texorpdfstring{$\ast$}{*}line, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int \texorpdfstring{$\ast$}{*}count\+\_\+out)
+\begin{DoxyCompactList}\small\item\em Split a control line in-\/place into space-\/separated fields. \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{common_8h_ac4f7a430de92a371221c8c32f8e5a7d9}{validate\+\_\+remote\+\_\+name}} (char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Check if a remote file name satisfies the protocol constraints. \end{DoxyCompactList}\item 
+\Hypertarget{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb}\label{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb} 
+const char \texorpdfstring{$\ast$}{*} {\bfseries protocol\+\_\+error\+\_\+str} (Protocol\+Error err)
+\item 
+\Hypertarget{common_8h_af5723f12d756f3707c837b181cec175d}\label{common_8h_af5723f12d756f3707c837b181cec175d} 
+Protocol\+Error {\bfseries parse\+\_\+request} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int count, \doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}out)
+\item 
+\Hypertarget{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e}\label{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e} 
+Protocol\+Error {\bfseries parse\+\_\+port} (const char \texorpdfstring{$\ast$}{*}s, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+commom functions and data structure header file 
+
+
+
+\label{common_8h_doc-func-members}
+\Hypertarget{common_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}\index{common.h@{common.h}!split\_fields@{split\_fields}}
+\index{split\_fields@{split\_fields}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{split\_fields()}{split\_fields()}}
+{\footnotesize\ttfamily \label{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca} 
+Protocol\+Error split\+\_\+fields (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{line}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{fields}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{count\+\_\+out}{}\end{DoxyParamCaption})}
+
+
+
+Split a control line in-\/place into space-\/separated fields. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em line} & Null-\/terminated line buffer (modified in place). \\
+\hline
+{\em fields} & Output array of pointers to each field (size at least MAX\+\_\+\+FIELDS). \\
+\hline
+{\em count\+\_\+out} & Output pointer receiving the number of parsed fields. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST if malformed or too many fields. 
+\end{DoxyReturn}
+\Hypertarget{common_8h_ac4f7a430de92a371221c8c32f8e5a7d9}\index{common.h@{common.h}!validate\_remote\_name@{validate\_remote\_name}}
+\index{validate\_remote\_name@{validate\_remote\_name}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{validate\_remote\_name()}{validate\_remote\_name()}}
+{\footnotesize\ttfamily \label{common_8h_ac4f7a430de92a371221c8c32f8e5a7d9} 
+Protocol\+Error validate\+\_\+remote\+\_\+name (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+Check if a remote file name satisfies the protocol constraints. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em remote\+\_\+name} & Null-\/terminated remote file name to validate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK if valid, PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+NAME otherwise. 
+\end{DoxyReturn}

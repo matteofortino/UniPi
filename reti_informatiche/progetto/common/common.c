@@ -1,9 +1,17 @@
+/**
+ *  @file
+ *  @brief Shared protocol parsing and validation helpers.
+ */
 #include "common.h"
 #include <stdio.h>
 #include <string.h>
 
-//@param remote_name char*
-//@return int on success returns 0 on fail returns < 0
+/**
+ * @brief Check if a remote file name satisfies the protocol constraints.
+ *
+ * @param remote_name Null-terminated remote file name to validate.
+ * @return PROTO_OK if valid, PROTO_ERR_INVALID_NAME otherwise.
+ */
 ProtocolError validate_remote_name(char *remote_name) {
 
     if (remote_name == NULL)
@@ -31,9 +39,14 @@ ProtocolError validate_remote_name(char *remote_name) {
     return PROTO_OK;
 }
 
-//@param line char* line to be parsed
-//@param fields char** array of substring in line
-//@return int number of fields in the line
+/**
+ * @brief Split a control line in-place into space-separated fields.
+ *
+ * @param line Null-terminated line buffer (modified in place).
+ * @param fields Output array of pointers to each field (size at least MAX_FIELDS).
+ * @param count_out Output pointer receiving the number of parsed fields.
+ * @return PROTO_OK on success, PROTO_ERR_BAD_REQUEST if malformed or too many fields.
+ */
 ProtocolError split_fields(char *line, char **fields, int *count_out) {
     if (line == NULL || fields == NULL)
         return PROTO_ERR_BAD_REQUEST;

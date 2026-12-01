@@ -1,0 +1,64 @@
+\doxysection{common.\+h}
+\hypertarget{common_8h_source}{}\label{common_8h_source}\index{common/common.h@{common/common.h}}
+\doxymbox{\hyperlink{common_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ COMMON\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ COMMON\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ LOCALHOST\ "{}127.0.0.1"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ MAX\_LINE\_LENGTH\ 512}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ MAX\_FIELDS\ 6}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ MAX\_NAME\_LENGTH\ 64}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ MAX\_FILE\_SIZE\ (10u\ *\ 1024u\ *\ 1024u)\ }\textcolor{comment}{//\ 10\ 485\ 760\ bytes}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ IO\_OK\ =\ 0,}
+\DoxyCodeLine{00019\ \ \ \ \ IO\_EOF\ =\ -\/1,\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ex\ CONNECTION\_CLOSED}}
+\DoxyCodeLine{00020\ \ \ \ \ IO\_ERR\ =\ -\/2,\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ex\ LINE\_RECV\_FAILED\ /\ errore\ send\ o\ recv}}
+\DoxyCodeLine{00021\ \ \ \ \ IO\_LINE\_TOO\_LONG\ =\ -\/3,\ \textcolor{comment}{//\ >=\ 512\ byte\ senza\ '\(\backslash\)n'\ -\/>\ il\ chiamante\ risponde\ ERR\ BAD\_REQUEST}}
+\DoxyCodeLine{00022\ \ \ \ \ IO\_BAD\_CHAR\ =\ -\/4,\ \ \ \ \ \ \textcolor{comment}{//\ byte\ non\ ASCII\ valido\ -\/>\ il\ chiamante\ risponde\ ERR\ BAD\_REQUEST}}
+\DoxyCodeLine{00023\ \ \ \ \ IO\_BAD\_PARAM\ =\ -\/5\ \ \ \ \ \ \textcolor{comment}{//\ ex\ ERR\_BAD\_PARAMETERS}}
+\DoxyCodeLine{00024\ \}\ IoStatus;}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ PROTO\_OK\ =\ 0,}
+\DoxyCodeLine{00028\ \ \ \ \ PROTO\_ERR\_BAD\_REQUEST,\ \ \textcolor{comment}{//\ "{}ERR\ BAD\_REQUEST\(\backslash\)n"{}}}
+\DoxyCodeLine{00029\ \ \ \ \ PROTO\_ERR\_INVALID\_NAME,\ \textcolor{comment}{//\ "{}ERR\ INVALID\_NAME\(\backslash\)n"{}}}
+\DoxyCodeLine{00030\ \ \ \ \ PROTO\_ERR\_INVALID\_SIZE,\ \textcolor{comment}{//\ "{}ERR\ INVALID\_SIZE\(\backslash\)n"{}}}
+\DoxyCodeLine{00031\ \ \ \ \ PROTO\_ERR\_INVALID\_PORT,\ \textcolor{comment}{//\ "{}ERR\ INVALID\_PORT\(\backslash\)n"{}}}
+\DoxyCodeLine{00032\ \ \ \ \ PROTO\_ERR\_NO\_STORAGE,\ \ \ \textcolor{comment}{//\ "{}ERR\ NO\_STORAGE\(\backslash\)n"{}}}
+\DoxyCodeLine{00033\ \ \ \ \ PROTO\_ERR\_FILE\_EXISTS,\ \ \textcolor{comment}{//\ "{}ERR\ FILE\_EXISTS\(\backslash\)n"{}}}
+\DoxyCodeLine{00034\ \ \ \ \ PROTO\_ERR\_NOT\_FOUND,\ \ \ \ \textcolor{comment}{//\ "{}ERR\ NOT\_FOUND\(\backslash\)n"{}}}
+\DoxyCodeLine{00035\ \ \ \ \ PROTO\_ERR\_IO\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ "{}ERR\ IO\(\backslash\)n"{}}}
+\DoxyCodeLine{00036\ \}\ ProtocolError;}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ CMD\_UNKNOWN\ =\ -\/1,\ \textcolor{comment}{//\ Unknown\ command}}
+\DoxyCodeLine{00040\ \ \ \ \ CMD\_REGISTER,\ \ \ \ \ \textcolor{comment}{//\ REGISTER\ <port>}}
+\DoxyCodeLine{00041\ \ \ \ \ CMD\_STORED,\ \ \ \ \ \ \ \textcolor{comment}{//\ STORED\ <remote\ name>\ <size>}}
+\DoxyCodeLine{00042\ \ \ \ \ CMD\_PUT,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ PUT\ <remote\ name>\ <size>}}
+\DoxyCodeLine{00043\ \ \ \ \ CMD\_GET,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ GET\ <remote\ name>}}
+\DoxyCodeLine{00044\ \ \ \ \ CMD\_LIST,\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ LIST}}
+\DoxyCodeLine{00045\ \ \ \ \ CMD\_UPLOAD,\ \ \ \ \ \ \ \textcolor{comment}{//\ UPLOAD\ <remote\ name>\ <size>}}
+\DoxyCodeLine{00046\ \ \ \ \ CMD\_DOWNLOAD\ \ \ \ \ \ \textcolor{comment}{//\ DOWNLOAD\ <remote\ name>}}
+\DoxyCodeLine{00047\ \}\ Command;}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{char}\ remote\_name[MAX\_NAME\_LENGTH\ +\ 1];}
+\DoxyCodeLine{00051\ \ \ \ \ uint16\_t\ storage\_port;}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ size;}
+\DoxyCodeLine{00053\ \ \ \ \ Command\ command;}
+\DoxyCodeLine{00054\ \}\ \doxymbox{\hyperlink{struct_request}{Request}};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ ProtocolError\ \doxymbox{\hyperlink{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\_fields}}(\textcolor{keywordtype}{char}\ *line,\ \textcolor{keywordtype}{char}\ **fields,\ \textcolor{keywordtype}{int}\ *count\_out);}
+\DoxyCodeLine{00057\ ProtocolError\ \doxymbox{\hyperlink{common_8c_ac4f7a430de92a371221c8c32f8e5a7d9}{validate\_remote\_name}}(\textcolor{keywordtype}{char}\ *remote\_name);}
+\DoxyCodeLine{00058\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *protocol\_error\_str(ProtocolError\ err);}
+\DoxyCodeLine{00059\ ProtocolError\ parse\_request(\textcolor{keywordtype}{char}\ **fields,\ \textcolor{keywordtype}{int}\ count,\ \doxymbox{\hyperlink{struct_request}{Request}}\ *out);}
+\DoxyCodeLine{00060\ ProtocolError\ parse\_port(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s,\ uint16\_t\ *out);}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

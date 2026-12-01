@@ -1,0 +1,47 @@
+\doxysection{validator\+\_\+studente.\+Managed\+Process Class Reference}
+\hypertarget{classvalidator__studente_1_1_managed_process}{}\label{classvalidator__studente_1_1_managed_process}\index{validator\_studente.ManagedProcess@{validator\_studente.ManagedProcess}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classvalidator__studente_1_1_managed_process_a665b2471b2b206632fd1301067d9f87e}\label{classvalidator__studente_1_1_managed_process_a665b2471b2b206632fd1301067d9f87e} 
+{\bfseries \+\_\+\+\_\+init\+\_\+\_} (self, list\+[str]\+ argv, Path cwd, Path log\+\_\+path)
+\item 
+\Hypertarget{classvalidator__studente_1_1_managed_process_adee509ef01ecf3463f065e84079c1f03}\label{classvalidator__studente_1_1_managed_process_adee509ef01ecf3463f065e84079c1f03} 
+None {\bfseries stop} (self)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classvalidator__studente_1_1_managed_process_a3a300e53275985142a339f2fd3229369}\label{classvalidator__studente_1_1_managed_process_a3a300e53275985142a339f2fd3229369} 
+{\bfseries log\+\_\+file} = open(log\+\_\+path, "{}wb"{})
+\item 
+\doxymbox{\hyperlink{classvalidator__studente_1_1_managed_process_ae039851edf914c05463c02f4d74d4b6a}{proc}}
+\end{DoxyCompactItemize}
+
+
+\label{classvalidator__studente_1_1_managed_process_doc-variable-members}
+\Hypertarget{classvalidator__studente_1_1_managed_process_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{classvalidator__studente_1_1_managed_process_ae039851edf914c05463c02f4d74d4b6a}\index{validator\_studente.ManagedProcess@{validator\_studente.ManagedProcess}!proc@{proc}}
+\index{proc@{proc}!validator\_studente.ManagedProcess@{validator\_studente.ManagedProcess}}
+\doxysubsubsection{\texorpdfstring{proc}{proc}}
+{\footnotesize\ttfamily \label{classvalidator__studente_1_1_managed_process_ae039851edf914c05463c02f4d74d4b6a} 
+validator\+\_\+studente.\+Managed\+Process.\+proc}
+
+{\bfseries Initial value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ subprocess.Popen(}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ argv,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ cwd=cwd,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ stdin=subprocess.DEVNULL,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ stdout=self.log\_file,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ stderr=subprocess.STDOUT,}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ start\_new\_session=\textcolor{keyword}{True},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ )}
+
+\end{DoxyCode}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+validator\+\_\+studente.\+py\end{DoxyCompactItemize}

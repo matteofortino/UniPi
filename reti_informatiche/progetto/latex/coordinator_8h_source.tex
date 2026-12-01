@@ -1,0 +1,36 @@
+\doxysection{coordinator.\+h}
+\hypertarget{coordinator_8h_source}{}\label{coordinator_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ COORDINATOR\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ COORDINATOR\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{common_8h}{common/common.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <pthread.h>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ MAX\_STORAGES\ 100}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ MAX\_FILES\ 1024}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00011\ \ \ \ \ int8\_t\ valid;}
+\DoxyCodeLine{00012\ \ \ \ \ uint32\_t\ id;}
+\DoxyCodeLine{00013\ \ \ \ \ uint16\_t\ port;}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{int}\ fd;}
+\DoxyCodeLine{00015\ \}\ \doxymbox{\hyperlink{struct_storage}{Storage}};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00018\ \ \ \ \ int8\_t\ valid;}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ size;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{char}\ remote\_name[MAX\_NAME\_LENGTH\ +\ 1];}
+\DoxyCodeLine{00021\ \ \ \ \ uint32\_t\ storage\_id;}
+\DoxyCodeLine{00022\ \}\ \doxymbox{\hyperlink{struct_file}{File}};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{extern}\ pthread\_mutex\_t\ state\_mutex;}
+\DoxyCodeLine{00025\ \textcolor{keyword}{extern}\ \doxymbox{\hyperlink{struct_storage}{Storage}}\ storage[MAX\_STORAGES];}
+\DoxyCodeLine{00026\ \textcolor{keyword}{extern}\ uint32\_t\ storage\_id;}
+\DoxyCodeLine{00027\ \textcolor{keyword}{extern}\ \doxymbox{\hyperlink{struct_file}{File}}\ files[MAX\_FILES];}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keywordtype}{void}\ initialize\_storage(\doxymbox{\hyperlink{struct_storage}{Storage}}\ *storage);}
+\DoxyCodeLine{00030\ \textcolor{keywordtype}{void}\ *worker(\textcolor{keywordtype}{void}\ *arg);}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

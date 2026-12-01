@@ -1,0 +1,123 @@
+\doxysection{validator\+\_\+studente Namespace Reference}
+\hypertarget{namespacevalidator__studente}{}\label{namespacevalidator__studente}\index{validator\_studente@{validator\_studente}}
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classvalidator__studente_1_1_validation_error}{Validation\+Error}}
+\item 
+class \doxymbox{\hyperlink{classvalidator__studente_1_1___startup_failed}{\+\_\+\+Startup\+Failed}}
+\item 
+class \doxymbox{\hyperlink{classvalidator__studente_1_1_buffered_socket}{Buffered\+Socket}}
+\item 
+class \doxymbox{\hyperlink{classvalidator__studente_1_1_test_result}{Test\+Result}}
+\item 
+class \doxymbox{\hyperlink{classvalidator__studente_1_1_managed_process}{Managed\+Process}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{namespacevalidator__studente_a19116b018d61a93f8834e238d8b464aa}\label{namespacevalidator__studente_a19116b018d61a93f8834e238d8b464aa} 
+{\bfseries tcp\+\_\+connection} (int port)
+\item 
+list\+[int] \doxymbox{\hyperlink{namespacevalidator__studente_a8407c67aaab6dc53668c1f433527f231}{free\+\_\+ports}} (int count)
+\item 
+\Hypertarget{namespacevalidator__studente_a920abee259f8860517d3a844462174b8}\label{namespacevalidator__studente_a920abee259f8860517d3a844462174b8} 
+str {\bfseries log\+\_\+tail} (Path path, int limit=800)
+\item 
+\Hypertarget{namespacevalidator__studente_a94f43d7df225f8737c273ccf39970cbb}\label{namespacevalidator__studente_a94f43d7df225f8737c273ccf39970cbb} 
+None {\bfseries wait\+\_\+for\+\_\+port} (int port, \doxymbox{\hyperlink{classvalidator__studente_1_1_managed_process}{Managed\+Process}} proc, float timeout=STARTUP\+\_\+\+TIMEOUT)
+\item 
+\Hypertarget{namespacevalidator__studente_a9047c599d1072837624115a5035375aa}\label{namespacevalidator__studente_a9047c599d1072837624115a5035375aa} 
+bytes {\bfseries make\+\_\+payload} (int size)
+\item 
+\Hypertarget{namespacevalidator__studente_aea7bacdb9fcc0cd1210a518cef861627}\label{namespacevalidator__studente_aea7bacdb9fcc0cd1210a518cef861627} 
+tuple\+[int, str, int] {\bfseries parse\+\_\+store} (str line)
+\item 
+\Hypertarget{namespacevalidator__studente_a6d1acbf72f558860711cbff421ffc538}\label{namespacevalidator__studente_a6d1acbf72f558860711cbff421ffc538} 
+tuple\+[int, str, int, int] {\bfseries parse\+\_\+found} (str line)
+\item 
+\Hypertarget{namespacevalidator__studente_a4dabe3a20881b03b6c3ffb39391eba7b}\label{namespacevalidator__studente_a4dabe3a20881b03b6c3ffb39391eba7b} 
+{\bfseries request\+\_\+store} (int coord\+\_\+port, str name, int size, bool fragmented=False)
+\item 
+\Hypertarget{namespacevalidator__studente_ac6a021a683b56ab424811a800ea4fea6}\label{namespacevalidator__studente_ac6a021a683b56ab424811a800ea4fea6} 
+None {\bfseries upload\+\_\+raw} (int storage\+\_\+port, str name, bytes payload, bool fragmented=False)
+\item 
+\Hypertarget{namespacevalidator__studente_a4da50365da4a8d8c7ebe91e740afb074}\label{namespacevalidator__studente_a4da50365da4a8d8c7ebe91e740afb074} 
+bytes {\bfseries download\+\_\+raw} (int coord\+\_\+port, str name)
+\item 
+\Hypertarget{namespacevalidator__studente_a8db1413b7b3d924e14a34ea955ca13e6}\label{namespacevalidator__studente_a8db1413b7b3d924e14a34ea955ca13e6} 
+list\+[tuple\+[str, int, int]\+] {\bfseries list\+\_\+raw} (int coord\+\_\+port)
+\item 
+\Hypertarget{namespacevalidator__studente_a2234e45f8083b9779a9f929ed1496a4c}\label{namespacevalidator__studente_a2234e45f8083b9779a9f929ed1496a4c} 
+subprocess.\+Completed\+Process {\bfseries run\+\_\+client} (Path project, list\+[str]\+ args)
+\item 
+\Hypertarget{namespacevalidator__studente_ac039e88b08c13618ebcfb2413233cb83}\label{namespacevalidator__studente_ac039e88b08c13618ebcfb2413233cb83} 
+\doxymbox{\hyperlink{classvalidator__studente_1_1_test_result}{Test\+Result}} {\bfseries execute\+\_\+test} (str name, Callable\+[\+[$\,$]\+, None]\+ fn)
+\item 
+\Hypertarget{namespacevalidator__studente_a7431cb90017e54fe695b23d4190db046}\label{namespacevalidator__studente_a7431cb90017e54fe695b23d4190db046} 
+int {\bfseries main} ()
+\item 
+\Hypertarget{namespacevalidator__studente_ad0a54a00e234a4d5a6f5929211fac0e1}\label{namespacevalidator__studente_ad0a54a00e234a4d5a6f5929211fac0e1} 
+None {\bfseries \+\_\+write\+\_\+report} (Path path, list\+[\doxymbox{\hyperlink{classvalidator__studente_1_1_test_result}{Test\+Result}}]\+ results)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{namespacevalidator__studente_a96145d717e73485252232bc0435f335a}\label{namespacevalidator__studente_a96145d717e73485252232bc0435f335a} 
+str {\bfseries HOST} = "{}127.\+0.\+0.\+1"{}
+\item 
+\Hypertarget{namespacevalidator__studente_ac3a1cc383565da5a2f7954bfca3d75d0}\label{namespacevalidator__studente_ac3a1cc383565da5a2f7954bfca3d75d0} 
+float {\bfseries STARTUP\+\_\+\+TIMEOUT} = 3.\+0
+\item 
+\Hypertarget{namespacevalidator__studente_aa02df9b1cb864e45c462bf257c3329be}\label{namespacevalidator__studente_aa02df9b1cb864e45c462bf257c3329be} 
+float {\bfseries CLIENT\+\_\+\+TIMEOUT} = 8.\+0
+\item 
+\Hypertarget{namespacevalidator__studente_a24215408f027486e735ab93fdd26c5c9}\label{namespacevalidator__studente_a24215408f027486e735ab93fdd26c5c9} 
+float {\bfseries SOCKET\+\_\+\+TIMEOUT} = 3.\+0
+\item 
+\Hypertarget{namespacevalidator__studente_aaf8c0db0e1270a83dc313516fd7b3aaa}\label{namespacevalidator__studente_aaf8c0db0e1270a83dc313516fd7b3aaa} 
+int {\bfseries MAX\+\_\+\+LINE} = 512
+\item 
+tuple \doxymbox{\hyperlink{namespacevalidator__studente_aa18f35d1b4e98b98d3952b016eb76833}{PUBLIC\+\_\+\+TESTS}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\begin{DoxyVerb}Uso:
+    python3 validator_studente.py [PROJECT_DIR]
+\end{DoxyVerb}
+ 
+
+\label{namespacevalidator__studente_doc-func-members}
+\Hypertarget{namespacevalidator__studente_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{namespacevalidator__studente_a8407c67aaab6dc53668c1f433527f231}\index{validator\_studente@{validator\_studente}!free\_ports@{free\_ports}}
+\index{free\_ports@{free\_ports}!validator\_studente@{validator\_studente}}
+\doxysubsubsection{\texorpdfstring{free\_ports()}{free\_ports()}}
+{\footnotesize\ttfamily \label{namespacevalidator__studente_a8407c67aaab6dc53668c1f433527f231} 
+ list\+[int]\+ free\+\_\+ports (\begin{DoxyParamCaption}\item[{int}]{count}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Reserve `count` distinct free ports (sockets kept open until all are chosen).\end{DoxyVerb}
+ 
+
+\label{namespacevalidator__studente_doc-var-members}
+\Hypertarget{namespacevalidator__studente_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{namespacevalidator__studente_aa18f35d1b4e98b98d3952b016eb76833}\index{validator\_studente@{validator\_studente}!PUBLIC\_TESTS@{PUBLIC\_TESTS}}
+\index{PUBLIC\_TESTS@{PUBLIC\_TESTS}!validator\_studente@{validator\_studente}}
+\doxysubsubsection{\texorpdfstring{PUBLIC\_TESTS}{PUBLIC\_TESTS}}
+{\footnotesize\ttfamily \label{namespacevalidator__studente_aa18f35d1b4e98b98d3952b016eb76833} 
+tuple validator\+\_\+studente.\+PUBLIC\+\_\+\+TESTS}
+
+{\bfseries Initial value:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ (}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}STORAGE\ REGISTRATION\ /\ PUT\ ROUTING"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}END-\/TO-\/END\ PUT/GET\ +\ FILE\ INTEGRITY"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}FILE\ SIZES\ 0/1/4095/4096/4097"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}FRAGMENTED\ TCP\ CONTROL\ +\ PAYLOAD"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}LIST"{}},}
+\DoxyCodeLine{\ \ \ \ \textcolor{stringliteral}{"{}NOT\_FOUND\ ERROR"{}},}
+\DoxyCodeLine{)}
+
+\end{DoxyCode}

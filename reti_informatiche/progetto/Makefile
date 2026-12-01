@@ -4,7 +4,7 @@ PTHREAD = -pthread
 COMMON_SRC = io/io.c common/common.c
 COMMON_HEADERS = io/io.h common/common.h
 
-.PHONY: all clean
+.PHONY: all clean doxy
 all: coordinator storage # client
 
 
@@ -16,6 +16,9 @@ storage: storage.c storage.h $(COMMON_SRC) $(COMMON_HEADERS)
 
 # client: client.c $(COMMON) io/io.h protocol.h
 # 	$(CC) $(CFLAGS) $(PTHREAD) client.c $(COMMON) -o $@
+
+doxy:
+	doxygen Doxyfile
 
 clean:
 	rm -f coordinator storage client
