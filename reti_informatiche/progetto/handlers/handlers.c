@@ -169,3 +169,154 @@ int handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
     }
     return 0;
 }
+/**
+ * @brief send back the id, address, and port of the storage that will contain the file remote_name
+ * @param fd int receiver file descriptor
+ * @param remote_name const char * pointer to the file name
+ * @param size size_t size of the file
+ * @return int 0 on success, -1 on failure
+ */
+int handle_put(int fd, const char *remote_name, size_t size) {
+    pthread_mutex_lock(&state_mutex);
+
+    if (remote_name == NULL) {
+        pthread_mutex_unlock(&state_mutex);
+        send_error(fd, PROTO_ERR_BAD_REQUEST);
+        return -1;
+    }
+
+    if (find_file(remote_name)) {
+        pthread_mutex_unlock(&state_mutex);
+        send_error(fd, PROTO_ERR_FILE_EXISTS);
+        return -1;
+    }
+
+    uint32_t min_id = 0;
+    uint16_t port = 0;
+
+    for (int i = 0; i < MAX_STORAGES; i++) {
+        if (!storage[i].valid)
+            continue;
+
+        if (storage[i].id < min_id) {
+            min_id = storage[i].id;
+            port = storage[i].port;
+        }
+    }
+
+    pthread_mutex_unlock(&state_mutex);
+
+    if (min_id == 0 || port == 0) {
+        send_error(fd, PROTO_ERR_NO_STORAGE);
+        return -1;
+    }
+
+    char resp[MAX_LINE_LENGTH];
+    int len = snprintf(resp, sizeof(resp), "STORE %u %s %u\n", min_id, LOCALHOST, port);
+    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
+        clear_storage(fd);
+        return -1;
+    }
+
+    return 0;
+}
+/**
+ * @brief send back the id, address, and port of the storage containing the file remote_name
+ * @param fd int receiver file descriptor
+ * @param remote_name const char * pointer to the file name
+ * @return int 0 on success, -1 on failure
+ */
+int handle_get(int fd, const char *remote_name) {
+    pthread_mutex_lock(&state_mutex);
+    if (remote_name == NULL) {
+        pthread_mutex_unlock(&state_mutex);
+        send_error(fd, PROTO_ERR_BAD_REQUEST);
+        return -1;
+    }
+
+    uint32_t sid = 0;
+    uint16_t port = 0;
+    size_t size = 0;
+    for (int i = 0; i < MAX_STORAGES; i++) {
+        if (!storage[i].valid)
+            continue;
+
+        for (int j = 0; j < MAX_FILES; j++) {
+            if (!files[j].valid)
+                continue;
+
+            if (storage[i].id == files[j].storage_id) {
+                sid = storage[i].id;
+                port = storage[i].port;
+                size = files[i].size;
+            }
+        }
+    }
+
+    pthread_mutex_unlock(&state_mutex);
+    if (sid == 0 || port == 0) {
+        send_error(fd, PROTO_ERR_NOT_FOUND);
+        return -1;
+    }
+
+    char resp[MAX_LINE_LENGTH];
+    int len = snprintf(resp, sizeof(resp), "STORE %u %s %u %zu\n", sid, LOCALHOST, port, size);
+    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
+        clear_storage(fd);
+        return -1;
+    }
+    return 0;
+}
+/**
+ * @brief helper to sort the files alphabetically by remote name
+ * @param file1 const void * pointer to first file
+ * @param file2 const void * pointer to second file
+ * @return int, same as strcmp
+ */
+int cmp_files(const void *file1, const void *file2) {
+    File *a = (File *)file1;
+    File *b = (File *)file2;
+    return strcmp(a->remote_name, b->remote_name);
+}
+/**
+ * @brief list allt he files
+ * @param fd int receiver file descriptor
+ * @return int 0 on success, -1 on failure
+ */
+int handle_list(int fd) {
+    pthread_mutex_lock(&state_mutex);
+
+    File snapshot[MAX_FILES];
+    int count = 0;
+    for (int i = 0; i < MAX_FILES; i++) {
+        if (!files[i].valid)
+            continue;
+        snapshot[count] = files[i];
+        count++;
+    }
+    pthread_mutex_unlock(&state_mutex);
+    qsort(snapshot, count, sizeof(File), cmp_files);
+
+    char resp[MAX_LINE_LENGTH];
+    int len = snprintf(resp, sizeof(resp), "FILES %d\n", count);
+    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
+        clear_storage(fd);
+        return -1;
+    }
+    for (int i = 0; i < count; i++) {
+
+        int len = snprintf(resp, sizeof(resp), "FILE %s %zu %u\n", snapshot[i].remote_name,
+                           snapshot[i].size, snapshot[i].storage_id);
+        if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
+            clear_storage(fd);
+            return -1;
+        }
+    }
+    len = snprintf(resp, sizeof(resp), "END\n");
+    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
+        clear_storage(fd);
+        return -1;
+    }
+
+    return 0;
+}

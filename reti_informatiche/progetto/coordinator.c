@@ -133,14 +133,46 @@ void *worker(void *arg) {
                 clear_storage(storage_fd);
                 break;
             }
-        } else if (request.command == CMD_STORED || request.command == CMD_PUT ||
-                   request.command == CMD_UPLOAD) {
+        } else if (request.command == CMD_STORED) {
             if (my_id == 0) {
                 send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
                 clear_storage(storage_fd);
                 break;
             }
             int ret = handle_stored(storage_fd, my_id, request.size, request.remote_name);
+            if (ret < 0) {
+                clear_storage(storage_fd);
+                break;
+            }
+        } else if (request.command == CMD_PUT) {
+            if (my_id == 0) {
+                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(storage_fd);
+                break;
+            }
+            int ret = handle_put(storage_fd, request.remote_name, request.size);
+            if (ret < 0) {
+                clear_storage(storage_fd);
+                break;
+            }
+        } else if (request.command == CMD_GET) {
+            if (my_id == 0) {
+                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(storage_fd);
+                break;
+            }
+            int ret = handle_get(storage_fd, request.remote_name);
+            if (ret < 0) {
+                clear_storage(storage_fd);
+                break;
+            }
+        } else if (request.command == CMD_LIST) {
+            if (my_id == 0) {
+                send_error(storage_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(storage_fd);
+                break;
+            }
+            int ret = handle_list(storage_fd);
             if (ret < 0) {
                 clear_storage(storage_fd);
                 break;
