@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['recv_5fexact_0',['recv_exact',['../io_8c.html#a5fd719befcaa2da401670bcfeb2a98a6',1,'recv_exact(int fd, void *data, size_t len):&#160;io.c'],['../io_8h.html#a5fd719befcaa2da401670bcfeb2a98a6',1,'recv_exact(int fd, void *data, size_t len):&#160;io.c']]],
-  ['recv_5fline_1',['recv_line',['../io_8c.html#a39c1366e2a664a3d5a603f09599d6407',1,'recv_line(int fd, char *data, size_t capacity):&#160;io.c'],['../io_8h.html#a39c1366e2a664a3d5a603f09599d6407',1,'recv_line(int fd, char *data, size_t capacity):&#160;io.c']]],
-  ['request_2',['Request',['../struct_request.html',1,'']]]
+  ['parse_5fport_0',['parse_port',['../common_8c.html#aaa1e1de967b10fbe0c1aaabfaf385c3e',1,'parse_port(const char *s, uint16_t *out):&#160;common.c'],['../common_8h.html#aaa1e1de967b10fbe0c1aaabfaf385c3e',1,'parse_port(const char *s, uint16_t *out):&#160;common.c']]],
+  ['parse_5frequest_1',['parse_request',['../common_8c.html#af5723f12d756f3707c837b181cec175d',1,'parse_request(char **fields, int count, Request *out):&#160;common.c'],['../common_8h.html#af5723f12d756f3707c837b181cec175d',1,'parse_request(char **fields, int count, Request *out):&#160;common.c']]],
+  ['protocol_5ferror_5fstr_2',['protocol_error_str',['../common_8c.html#aeb978ce3d3096dc05dcd5db27dbab8cb',1,'protocol_error_str(ProtocolError err):&#160;common.c'],['../common_8h.html#aeb978ce3d3096dc05dcd5db27dbab8cb',1,'protocol_error_str(ProtocolError err):&#160;common.c']]]
 ];

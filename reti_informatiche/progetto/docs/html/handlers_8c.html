@@ -133,8 +133,18 @@ Functions</h2></td></tr>
 <tr class="memdesc:a195b232ef0ca44e1f7fefba0cbdd3bc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">find a free slot to save a file  <br /></td></tr>
 <tr class="memitem:ae6a00b3ad72eba8f156fe34cb43ad813" id="r_ae6a00b3ad72eba8f156fe34cb43ad813"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae6a00b3ad72eba8f156fe34cb43ad813">handle_register</a> (int fd, uint16_t port, uint32_t *out_id)</td></tr>
 <tr class="memdesc:ae6a00b3ad72eba8f156fe34cb43ad813"><td class="mdescLeft">&#160;</td><td class="mdescRight">register a new storage  <br /></td></tr>
+<tr class="memitem:a194f2b07f4c43db21e6d9d78d0706c81" id="r_a194f2b07f4c43db21e6d9d78d0706c81"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a194f2b07f4c43db21e6d9d78d0706c81">find_file</a> (const char *remote_name)</td></tr>
+<tr class="memdesc:a194f2b07f4c43db21e6d9d78d0706c81"><td class="mdescLeft">&#160;</td><td class="mdescRight">find a file by its remote_name  <br /></td></tr>
 <tr class="memitem:a7bc76bd7b4ad780a391e90f2fdb2125a" id="r_a7bc76bd7b4ad780a391e90f2fdb2125a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7bc76bd7b4ad780a391e90f2fdb2125a">handle_stored</a> (int fd, uint32_t sid, size_t size, char *remote_name)</td></tr>
 <tr class="memdesc:a7bc76bd7b4ad780a391e90f2fdb2125a"><td class="mdescLeft">&#160;</td><td class="mdescRight">handles a stored message  <br /></td></tr>
+<tr class="memitem:a04b5b816d374a59caf540ee46ba57fc4" id="r_a04b5b816d374a59caf540ee46ba57fc4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a04b5b816d374a59caf540ee46ba57fc4">handle_put</a> (int fd, const char *remote_name)</td></tr>
+<tr class="memdesc:a04b5b816d374a59caf540ee46ba57fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage that will contain the file remote_name  <br /></td></tr>
+<tr class="memitem:a1ee896b53f2c6bae7e95875043e5c563" id="r_a1ee896b53f2c6bae7e95875043e5c563"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1ee896b53f2c6bae7e95875043e5c563">handle_get</a> (int fd, const char *remote_name)</td></tr>
+<tr class="memdesc:a1ee896b53f2c6bae7e95875043e5c563"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage containing the file remote_name  <br /></td></tr>
+<tr class="memitem:ae63dfb03d92bbd32100ae1bd37491475" id="r_ae63dfb03d92bbd32100ae1bd37491475"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae63dfb03d92bbd32100ae1bd37491475">cmp_files</a> (const void *file1, const void *file2)</td></tr>
+<tr class="memdesc:ae63dfb03d92bbd32100ae1bd37491475"><td class="mdescLeft">&#160;</td><td class="mdescRight">helper to sort the files alphabetically by remote name  <br /></td></tr>
+<tr class="memitem:aa41db1dc741005b0f7f30862246e9183" id="r_aa41db1dc741005b0f7f30862246e9183"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa41db1dc741005b0f7f30862246e9183">handle_list</a> (int fd)</td></tr>
+<tr class="memdesc:aa41db1dc741005b0f7f30862246e9183"><td class="mdescLeft">&#160;</td><td class="mdescRight">list allt he files  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>contains handler functions </p>
@@ -162,6 +172,63 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
+
+</div>
+</div>
+<a id="ae63dfb03d92bbd32100ae1bd37491475" name="ae63dfb03d92bbd32100ae1bd37491475"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae63dfb03d92bbd32100ae1bd37491475">&#9670;&#160;</a></span>cmp_files()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int cmp_files </td>
+          <td>(</td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>file1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>file2</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>helper to sort the files alphabetically by remote name </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">file1</td><td>const void * pointer to first file </td></tr>
+    <tr><td class="paramname">file2</td><td>const void * pointer to second file </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int, same as strcmp </dd></dl>
+
+</div>
+</div>
+<a id="a194f2b07f4c43db21e6d9d78d0706c81" name="a194f2b07f4c43db21e6d9d78d0706c81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a194f2b07f4c43db21e6d9d78d0706c81">&#9670;&#160;</a></span>find_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int find_file </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>find a file by its remote_name </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">remote_name</td><td>const char * file name </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int 1 if the file exists, 0 if the file doesn't exists </dd></dl>
 
 </div>
 </div>
@@ -240,6 +307,94 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>int the index of the storage, -1 if it's not found </dd></dl>
+
+</div>
+</div>
+<a id="a1ee896b53f2c6bae7e95875043e5c563" name="a1ee896b53f2c6bae7e95875043e5c563"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ee896b53f2c6bae7e95875043e5c563">&#9670;&#160;</a></span>handle_get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handle_get </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>send back the id, address, and port of the storage containing the file remote_name </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>int receiver file descriptor </td></tr>
+    <tr><td class="paramname">remote_name</td><td>const char * pointer to the file name </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int 0 on success, -1 on failure </dd></dl>
+
+</div>
+</div>
+<a id="aa41db1dc741005b0f7f30862246e9183" name="aa41db1dc741005b0f7f30862246e9183"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa41db1dc741005b0f7f30862246e9183">&#9670;&#160;</a></span>handle_list()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handle_list </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>list allt he files </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>int receiver file descriptor </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int 0 on success, -1 on failure </dd></dl>
+
+</div>
+</div>
+<a id="a04b5b816d374a59caf540ee46ba57fc4" name="a04b5b816d374a59caf540ee46ba57fc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04b5b816d374a59caf540ee46ba57fc4">&#9670;&#160;</a></span>handle_put()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handle_put </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>send back the id, address, and port of the storage that will contain the file remote_name </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>int receiver file descriptor </td></tr>
+    <tr><td class="paramname">remote_name</td><td>const char * pointer to the file name </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int 0 on success, -1 on failure </dd></dl>
 
 </div>
 </div>

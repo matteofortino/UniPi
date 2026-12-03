@@ -79,15 +79,12 @@ Protocol\+Error \doxymbox{\hyperlink{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca
 \begin{DoxyCompactList}\small\item\em Split a control line in-\/place into space-\/separated fields. \end{DoxyCompactList}\item 
 Protocol\+Error \doxymbox{\hyperlink{common_8h_ac4f7a430de92a371221c8c32f8e5a7d9}{validate\+\_\+remote\+\_\+name}} (char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
 \begin{DoxyCompactList}\small\item\em Check if a remote file name satisfies the protocol constraints. \end{DoxyCompactList}\item 
-\Hypertarget{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb}\label{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb} 
-const char \texorpdfstring{$\ast$}{*} {\bfseries protocol\+\_\+error\+\_\+str} (Protocol\+Error err)
-\item 
-\Hypertarget{common_8h_af5723f12d756f3707c837b181cec175d}\label{common_8h_af5723f12d756f3707c837b181cec175d} 
-Protocol\+Error {\bfseries parse\+\_\+request} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int count, \doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}out)
-\item 
-\Hypertarget{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e}\label{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e} 
-Protocol\+Error {\bfseries parse\+\_\+port} (const char \texorpdfstring{$\ast$}{*}s, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out)
-\end{DoxyCompactItemize}
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb}{protocol\+\_\+error\+\_\+str}} (Protocol\+Error err)
+\begin{DoxyCompactList}\small\item\em Return the wire-\/format error message corresponding to a protocol error code. \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{common_8h_af5723f12d756f3707c837b181cec175d}{parse\+\_\+request}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int count, \doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Parse and validate tokenized control-\/line fields into a \doxylink{struct_request}{Request} struct. \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e}{parse\+\_\+port}} (const char \texorpdfstring{$\ast$}{*}s, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Parse and validate a TCP port number in the range 1..65535. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -98,6 +95,69 @@ commom functions and data structure header file
 \label{common_8h_doc-func-members}
 \Hypertarget{common_8h_doc-func-members}
 \doxysubsection{Function Documentation}
+\Hypertarget{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e}\index{common.h@{common.h}!parse\_port@{parse\_port}}
+\index{parse\_port@{parse\_port}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{parse\_port()}{parse\_port()}}
+{\footnotesize\ttfamily \label{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e} 
+Protocol\+Error parse\+\_\+port (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+
+
+Parse and validate a TCP port number in the range 1..65535. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Null-\/terminated decimal string representing the port. \\
+\hline
+{\em out} & Output pointer receiving the parsed port number on success. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+PORT otherwise. 
+\end{DoxyReturn}
+\Hypertarget{common_8h_af5723f12d756f3707c837b181cec175d}\index{common.h@{common.h}!parse\_request@{parse\_request}}
+\index{parse\_request@{parse\_request}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{parse\_request()}{parse\_request()}}
+{\footnotesize\ttfamily \label{common_8h_af5723f12d756f3707c837b181cec175d} 
+Protocol\+Error parse\+\_\+request (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{fields}{, }\item[{int}]{count}{, }\item[{\doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+
+
+Parse and validate tokenized control-\/line fields into a \doxylink{struct_request}{Request} struct. 
+
+Checks command validity, field count, remote name, port, and size in the protocol-\/mandated error precedence order.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fields} & Array of null-\/terminated field strings produced by \doxylink{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields()}. \\
+\hline
+{\em count} & Number of fields in the array. \\
+\hline
+{\em out} & Output pointer to the \doxylink{struct_request}{Request} structure to populate. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, or the first applicable Protocol\+Error code. 
+\end{DoxyReturn}
+\Hypertarget{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb}\index{common.h@{common.h}!protocol\_error\_str@{protocol\_error\_str}}
+\index{protocol\_error\_str@{protocol\_error\_str}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{protocol\_error\_str()}{protocol\_error\_str()}}
+{\footnotesize\ttfamily \label{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb} 
+const char \texorpdfstring{$\ast$}{*} protocol\+\_\+error\+\_\+str (\begin{DoxyParamCaption}\item[{Protocol\+Error}]{err}{}\end{DoxyParamCaption})}
+
+
+
+Return the wire-\/format error message corresponding to a protocol error code. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em err} & Protocol\+Error code to convert. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null-\/terminated protocol error string ending with \textquotesingle{}~\newline
+\textquotesingle{}, or "{}"{} for PROTO\+\_\+\+OK/\+unknown. 
+\end{DoxyReturn}
 \Hypertarget{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}\index{common.h@{common.h}!split\_fields@{split\_fields}}
 \index{split\_fields@{split\_fields}!common.h@{common.h}}
 \doxysubsubsection{\texorpdfstring{split\_fields()}{split\_fields()}}

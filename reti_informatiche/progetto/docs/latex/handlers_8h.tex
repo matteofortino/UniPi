@@ -21,7 +21,13 @@ int \doxymbox{\hyperlink{handlers_8h_a195b232ef0ca44e1f7fefba0cbdd3bc4}{find\+\_
 int \doxymbox{\hyperlink{handlers_8h_af35f1562396e2642a06a09b91901d9e2}{find\+\_\+storage\+\_\+slot}} (void)
 \begin{DoxyCompactList}\small\item\em find a free slot in the storage array \end{DoxyCompactList}\item 
 int \doxymbox{\hyperlink{handlers_8h_a7bc76bd7b4ad780a391e90f2fdb2125a}{handle\+\_\+stored}} (int fd, uint32\+\_\+t sid, size\+\_\+t size, char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
-\begin{DoxyCompactList}\small\item\em handles a stored message \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em handles a stored message \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{handlers_8h_a04b5b816d374a59caf540ee46ba57fc4}{handle\+\_\+put}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em send back the id, address, and port of the storage that will contain the file remote\+\_\+name \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{handlers_8h_a1ee896b53f2c6bae7e95875043e5c563}{handle\+\_\+get}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em send back the id, address, and port of the storage containing the file remote\+\_\+name \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{handlers_8h_aa41db1dc741005b0f7f30862246e9183}{handle\+\_\+list}} (int fd)
+\begin{DoxyCompactList}\small\item\em list allt he files \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -103,6 +109,64 @@ returs the index of a storage based on its file descriptor
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
 int the index of the storage, -\/1 if it\textquotesingle{}s not found 
+\end{DoxyReturn}
+\Hypertarget{handlers_8h_a1ee896b53f2c6bae7e95875043e5c563}\index{handlers.h@{handlers.h}!handle\_get@{handle\_get}}
+\index{handle\_get@{handle\_get}!handlers.h@{handlers.h}}
+\doxysubsubsection{\texorpdfstring{handle\_get()}{handle\_get()}}
+{\footnotesize\ttfamily \label{handlers_8h_a1ee896b53f2c6bae7e95875043e5c563} 
+int handle\+\_\+get (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+send back the id, address, and port of the storage containing the file remote\+\_\+name 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int receiver file descriptor \\
+\hline
+{\em remote\+\_\+name} & const char \texorpdfstring{$\ast$}{*} pointer to the file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 on success, -\/1 on failure 
+\end{DoxyReturn}
+\Hypertarget{handlers_8h_aa41db1dc741005b0f7f30862246e9183}\index{handlers.h@{handlers.h}!handle\_list@{handle\_list}}
+\index{handle\_list@{handle\_list}!handlers.h@{handlers.h}}
+\doxysubsubsection{\texorpdfstring{handle\_list()}{handle\_list()}}
+{\footnotesize\ttfamily \label{handlers_8h_aa41db1dc741005b0f7f30862246e9183} 
+int handle\+\_\+list (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyParamCaption})}
+
+
+
+list allt he files 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int receiver file descriptor \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 on success, -\/1 on failure 
+\end{DoxyReturn}
+\Hypertarget{handlers_8h_a04b5b816d374a59caf540ee46ba57fc4}\index{handlers.h@{handlers.h}!handle\_put@{handle\_put}}
+\index{handle\_put@{handle\_put}!handlers.h@{handlers.h}}
+\doxysubsubsection{\texorpdfstring{handle\_put()}{handle\_put()}}
+{\footnotesize\ttfamily \label{handlers_8h_a04b5b816d374a59caf540ee46ba57fc4} 
+int handle\+\_\+put (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+send back the id, address, and port of the storage that will contain the file remote\+\_\+name 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int receiver file descriptor \\
+\hline
+{\em remote\+\_\+name} & const char \texorpdfstring{$\ast$}{*} pointer to the file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 0 on success, -\/1 on failure 
 \end{DoxyReturn}
 \Hypertarget{handlers_8h_ae6a00b3ad72eba8f156fe34cb43ad813}\index{handlers.h@{handlers.h}!handle\_register@{handle\_register}}
 \index{handle\_register@{handle\_register}!handlers.h@{handlers.h}}
