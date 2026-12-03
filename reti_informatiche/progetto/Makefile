@@ -5,7 +5,7 @@ COMMON_SRC = io/io.c common/common.c
 COMMON_HEADERS = io/io.h common/common.h
 
 .PHONY: all clean doxy
-all: coordinator storage # client
+all: coordinator storage client
 
 
 coordinator: coordinator.c coordinator.h handlers/handlers.c handlers/handlers.h $(COMMON_SRC) $(COMMON_HEADERS)
@@ -14,8 +14,8 @@ coordinator: coordinator.c coordinator.h handlers/handlers.c handlers/handlers.h
 storage: storage.c storage.h $(COMMON_SRC) $(COMMON_HEADERS)
 	$(CC) $(CFLAGS) $(PTHREAD) storage.c $(COMMON_SRC) -o $@
 
-# client: client.c $(COMMON) io/io.h protocol.h
-# 	$(CC) $(CFLAGS) $(PTHREAD) client.c $(COMMON) -o $@
+client: client.c  client.h $(COMMON_SRC) $(COMMON_HEADERS)
+	$(CC) $(CFLAGS) $(PTHREAD) client.c $(COMMON_SRC) -o $@
 
 doxy:
 	doxygen Doxyfile

@@ -147,13 +147,15 @@ void *worker(void *arg) {
             }
             int ret = handle_stored(generic_fd, my_id, request.size, request.remote_name);
             if (ret < 0) {
+                if (ret == PROTO_ERR_FILE_EXISTS)
+                    continue;
+
                 clear_storage(generic_fd);
                 break;
             }
         } else if (request.command == CMD_PUT) {
             if (my_id != 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(generic_fd);
                 break;
             }
             handle_put(generic_fd, request.remote_name);
@@ -161,7 +163,6 @@ void *worker(void *arg) {
         } else if (request.command == CMD_GET) {
             if (my_id != 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(generic_fd);
                 break;
             }
             handle_get(generic_fd, request.remote_name);
@@ -169,7 +170,6 @@ void *worker(void *arg) {
         } else if (request.command == CMD_LIST) {
             if (my_id != 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
-                clear_storage(generic_fd);
                 break;
             }
             handle_list(generic_fd);

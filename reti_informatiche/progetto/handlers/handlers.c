@@ -29,7 +29,7 @@ int find_storage_slot(void) {
  */
 int get_storage_slot_by_fd(int fd) {
     for (int i = 0; i < MAX_STORAGES; i++) {
-        if (storage[i].fd == fd)
+        if (storage[i].valid && storage[i].fd == fd)
             return i;
     }
     return -1;
@@ -215,7 +215,7 @@ int handle_put(int fd, const char *remote_name) {
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "STORE %u %s %u\n", min_id, LOCALHOST, port);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        clear_storage(fd);
+        // clear_storage(fd);
         return -1;
     }
 
@@ -265,7 +265,7 @@ int handle_get(int fd, const char *remote_name) {
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "FOUND %u %s %u %zu\n", sid, LOCALHOST, port, size);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        clear_storage(fd);
+        // clear_storage(fd);
         return -1;
     }
     return 0;
@@ -303,7 +303,7 @@ int handle_list(int fd) {
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "FILES %d\n", count);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        clear_storage(fd);
+        // clear_storage(fd);
         return -1;
     }
     for (int i = 0; i < count; i++) {
@@ -311,13 +311,13 @@ int handle_list(int fd) {
         len = snprintf(resp, sizeof(resp), "FILE %s %zu %u\n", snapshot[i].remote_name,
                        snapshot[i].size, snapshot[i].storage_id);
         if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-            clear_storage(fd);
+            // clear_storage(fd);
             return -1;
         }
     }
     len = snprintf(resp, sizeof(resp), "END\n");
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        clear_storage(fd);
+        // clear_storage(fd);
         return -1;
     }
 

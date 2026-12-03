@@ -3,6 +3,7 @@
 #include "io/io.h"
 
 #include <stdio.h>
+#include <signal.h>
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <arpa/inet.h>
@@ -46,13 +47,20 @@ int main(int argc, char **argv) {
         perror("socket");
         return EXIT_FAILURE;
     }
+    int opt = 1;
+    if (setsockopt(coordinator_fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)) < 0) {
+        perror("setsockopt");
+        exit(EXIT_FAILURE);
+    }
 
     struct sockaddr_in coordinator_addr;
+    memset(&coordinator_addr, 0, sizeof(coordinator_addr));
     coordinator_addr.sin_family = AF_INET;
     coordinator_addr.sin_port = htons(coordinator_port);
     inet_pton(AF_INET, LOCALHOST, &coordinator_addr.sin_addr);
 
     struct sockaddr_in storage_addr;
+    memset(&storage_addr, 0, sizeof(storage_addr));
     storage_addr.sin_family = AF_INET;
     storage_addr.sin_port = htons(storage_port);
     inet_pton(AF_INET, LOCALHOST, &storage_addr.sin_addr);
@@ -74,14 +82,4 @@ int main(int argc, char **argv) {
         close(coordinator_fd);
         return EXIT_FAILURE;
     }
-    printf("%s\n", out_msg);
-    snprintf(in_msg, sizeof(in_msg), "STORED ciao cane di dio\n");
-    send_all(coordinator_fd, in_msg, strlen(in_msg));
-
-    printf("STORED SENT\n");
-    if (recv_line(coordinator_fd, out_msg, sizeof(out_msg)) != IO_OK) {
-        close(coordinator_fd);
-        return EXIT_FAILURE;
-    }
-    printf("%s\n", out_msg);
 }
