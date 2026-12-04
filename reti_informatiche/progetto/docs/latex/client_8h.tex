@@ -1,0 +1,45 @@
+\doxysection{client.\+h File Reference}
+\hypertarget{client_8h}{}\label{client_8h}\index{client.h@{client.h}}
+
+
+Client declarations for Mini\+Store.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{client_8h_a2bfaaa43d87f25469a1645f29a956c79}{connect\+\_\+tcp}} (const char \texorpdfstring{$\ast$}{*}ip, uint16\+\_\+t port)
+\begin{DoxyCompactList}\small\item\em Open a TCP IPv4 connection to ip:port. \end{DoxyCompactList}\item 
+\Hypertarget{client_8h_ad709f64e0a1d844229e6812b44a73817}\label{client_8h_ad709f64e0a1d844229e6812b44a73817} 
+int {\bfseries client\+\_\+put} (uint16\+\_\+t coord\+\_\+port, const char \texorpdfstring{$\ast$}{*}local\+\_\+file, char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Upload a local file to Mini\+Store under remote\+\_\+name. \end{DoxyCompactList}\item 
+\Hypertarget{client_8h_ae771643c98fe651515627f74b42bcda1}\label{client_8h_ae771643c98fe651515627f74b42bcda1} 
+int {\bfseries client\+\_\+get} (uint16\+\_\+t coord\+\_\+port, char \texorpdfstring{$\ast$}{*}remote\+\_\+name, const char \texorpdfstring{$\ast$}{*}local\+\_\+file)
+\begin{DoxyCompactList}\small\item\em Download remote\+\_\+name from Mini\+Store and save it atomically to local\+\_\+file. \end{DoxyCompactList}\item 
+\Hypertarget{client_8h_ab76423504607f4f84dfc046e8faf3954}\label{client_8h_ab76423504607f4f84dfc046e8faf3954} 
+int {\bfseries client\+\_\+list} (uint16\+\_\+t coord\+\_\+port)
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_request}{Request} and display the sorted list of available files from the Coordinator. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Client declarations for Mini\+Store. 
+
+
+
+\label{client_8h_doc-func-members}
+\Hypertarget{client_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{client_8h_a2bfaaa43d87f25469a1645f29a956c79}\index{client.h@{client.h}!connect\_tcp@{connect\_tcp}}
+\index{connect\_tcp@{connect\_tcp}!client.h@{client.h}}
+\doxysubsubsection{\texorpdfstring{connect\_tcp()}{connect\_tcp()}}
+{\footnotesize\ttfamily \label{client_8h_a2bfaaa43d87f25469a1645f29a956c79} 
+int connect\+\_\+tcp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ip}{, }\item[{uint16\+\_\+t}]{port}{}\end{DoxyParamCaption})}
+
+
+
+Open a TCP IPv4 connection to ip:port. 
+
+\begin{DoxyReturn}{Returns}
+Connected socket file descriptor, or -\/1 on failure. 
+\end{DoxyReturn}

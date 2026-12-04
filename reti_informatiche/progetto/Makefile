@@ -8,11 +8,12 @@ COMMON_HEADERS = io/io.h common/common.h
 all: coordinator storage client
 
 
-coordinator: coordinator.c coordinator.h handlers/handlers.c handlers/handlers.h $(COMMON_SRC) $(COMMON_HEADERS)
-	$(CC) $(CFLAGS) $(PTHREAD) coordinator.c handlers/handlers.c $(COMMON_SRC) -o $@
+coordinator: coordinator.c coordinator.h handlers/coordinator_handlers.c handlers/handlers.h $(COMMON_SRC) $(COMMON_HEADERS)
+	$(CC) $(CFLAGS) $(PTHREAD) coordinator.c handlers/coordinator_handlers.c $(COMMON_SRC) -o $@
 
-storage: storage.c storage.h $(COMMON_SRC) $(COMMON_HEADERS)
-	$(CC) $(CFLAGS) $(PTHREAD) storage.c $(COMMON_SRC) -o $@
+
+storage: storage.c storage.h handlers/storage_handlers.c handlers/handlers.h $(COMMON_SRC) $(COMMON_HEADERS)
+	$(CC) $(CFLAGS) $(PTHREAD) storage.c handlers/storage_handlers.c $(COMMON_SRC) -o $@
 
 client: client.c  client.h $(COMMON_SRC) $(COMMON_HEADERS)
 	$(CC) $(CFLAGS) $(PTHREAD) client.c $(COMMON_SRC) -o $@

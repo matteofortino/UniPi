@@ -125,20 +125,22 @@ Functions</h2></td></tr>
 <tr class="memdesc:af4cc5f02a8683194cedd9a385606ffa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">returs the index of a storage based on its file descriptor  <br /></td></tr>
 <tr class="memitem:a76cc6962b8a3d4a2e95067d08e219ad1" id="r_a76cc6962b8a3d4a2e95067d08e219ad1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a76cc6962b8a3d4a2e95067d08e219ad1">clear_storage</a> (int fd)</td></tr>
 <tr class="memdesc:a76cc6962b8a3d4a2e95067d08e219ad1"><td class="mdescLeft">&#160;</td><td class="mdescRight">frees the index in the storage array of the storage with file desctiptor fd and clears the file associated with that storage  <br /></td></tr>
-<tr class="memitem:ae6a00b3ad72eba8f156fe34cb43ad813" id="r_ae6a00b3ad72eba8f156fe34cb43ad813"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae6a00b3ad72eba8f156fe34cb43ad813">handle_register</a> (int fd, uint16_t port, uint32_t *out_id)</td></tr>
-<tr class="memdesc:ae6a00b3ad72eba8f156fe34cb43ad813"><td class="mdescLeft">&#160;</td><td class="mdescRight">register a new storage  <br /></td></tr>
 <tr class="memitem:a195b232ef0ca44e1f7fefba0cbdd3bc4" id="r_a195b232ef0ca44e1f7fefba0cbdd3bc4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a195b232ef0ca44e1f7fefba0cbdd3bc4">find_file_slot</a> (void)</td></tr>
 <tr class="memdesc:a195b232ef0ca44e1f7fefba0cbdd3bc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">find a free slot to save a file  <br /></td></tr>
 <tr class="memitem:af35f1562396e2642a06a09b91901d9e2" id="r_af35f1562396e2642a06a09b91901d9e2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af35f1562396e2642a06a09b91901d9e2">find_storage_slot</a> (void)</td></tr>
 <tr class="memdesc:af35f1562396e2642a06a09b91901d9e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">find a free slot in the storage array  <br /></td></tr>
-<tr class="memitem:a7bc76bd7b4ad780a391e90f2fdb2125a" id="r_a7bc76bd7b4ad780a391e90f2fdb2125a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a7bc76bd7b4ad780a391e90f2fdb2125a">handle_stored</a> (int fd, uint32_t sid, size_t size, char *remote_name)</td></tr>
-<tr class="memdesc:a7bc76bd7b4ad780a391e90f2fdb2125a"><td class="mdescLeft">&#160;</td><td class="mdescRight">handles a stored message  <br /></td></tr>
-<tr class="memitem:a04b5b816d374a59caf540ee46ba57fc4" id="r_a04b5b816d374a59caf540ee46ba57fc4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a04b5b816d374a59caf540ee46ba57fc4">handle_put</a> (int fd, const char *remote_name)</td></tr>
-<tr class="memdesc:a04b5b816d374a59caf540ee46ba57fc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage that will contain the file remote_name  <br /></td></tr>
-<tr class="memitem:a1ee896b53f2c6bae7e95875043e5c563" id="r_a1ee896b53f2c6bae7e95875043e5c563"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a1ee896b53f2c6bae7e95875043e5c563">handle_get</a> (int fd, const char *remote_name)</td></tr>
-<tr class="memdesc:a1ee896b53f2c6bae7e95875043e5c563"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage containing the file remote_name  <br /></td></tr>
-<tr class="memitem:aa41db1dc741005b0f7f30862246e9183" id="r_aa41db1dc741005b0f7f30862246e9183"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aa41db1dc741005b0f7f30862246e9183">handle_list</a> (int fd)</td></tr>
-<tr class="memdesc:aa41db1dc741005b0f7f30862246e9183"><td class="mdescLeft">&#160;</td><td class="mdescRight">list allt he files  <br /></td></tr>
+<tr class="memitem:ad2eefe199ba8f3c953bc95a303366ebc" id="r_ad2eefe199ba8f3c953bc95a303366ebc"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#ad2eefe199ba8f3c953bc95a303366ebc">handle_register</a> (int fd, uint16_t port, uint32_t *out_id)</td></tr>
+<tr class="memdesc:ad2eefe199ba8f3c953bc95a303366ebc"><td class="mdescLeft">&#160;</td><td class="mdescRight">register a new storage  <br /></td></tr>
+<tr class="memitem:a974318446ee410662b5d51c9173917fe" id="r_a974318446ee410662b5d51c9173917fe"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#a974318446ee410662b5d51c9173917fe">handle_stored</a> (int fd, uint32_t sid, size_t size, char *remote_name)</td></tr>
+<tr class="memdesc:a974318446ee410662b5d51c9173917fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">handles a stored message  <br /></td></tr>
+<tr class="memitem:a6daa60b0523fde0735cfe047a4c66e33" id="r_a6daa60b0523fde0735cfe047a4c66e33"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#a6daa60b0523fde0735cfe047a4c66e33">handle_put</a> (int fd, const char *remote_name)</td></tr>
+<tr class="memdesc:a6daa60b0523fde0735cfe047a4c66e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage that will contain the file remote_name  <br /></td></tr>
+<tr class="memitem:a75db33c63de005dc9cc15cd3be088f7c" id="r_a75db33c63de005dc9cc15cd3be088f7c"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#a75db33c63de005dc9cc15cd3be088f7c">handle_get</a> (int fd, const char *remote_name)</td></tr>
+<tr class="memdesc:a75db33c63de005dc9cc15cd3be088f7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage containing the file remote_name  <br /></td></tr>
+<tr class="memitem:ac3868877a87de8da8948cc3af648e01e" id="r_ac3868877a87de8da8948cc3af648e01e"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#ac3868877a87de8da8948cc3af648e01e">handle_list</a> (int fd)</td></tr>
+<tr class="memdesc:ac3868877a87de8da8948cc3af648e01e"><td class="mdescLeft">&#160;</td><td class="mdescRight">list allt he files  <br /></td></tr>
+<tr class="memitem:a12a8f49d923d73d079c7aa399f722078" id="r_a12a8f49d923d73d079c7aa399f722078"><td class="memItemLeft"><a id="a12a8f49d923d73d079c7aa399f722078" name="a12a8f49d923d73d079c7aa399f722078"></a>
+int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int coordinator_fd, const char *storage_dir)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>handlers hander file </p>
@@ -247,14 +249,14 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a1ee896b53f2c6bae7e95875043e5c563" name="a1ee896b53f2c6bae7e95875043e5c563"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1ee896b53f2c6bae7e95875043e5c563">&#9670;&#160;</a></span>handle_get()</h2>
+<a id="a75db33c63de005dc9cc15cd3be088f7c" name="a75db33c63de005dc9cc15cd3be088f7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75db33c63de005dc9cc15cd3be088f7c">&#9670;&#160;</a></span>handle_get()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int handle_get </td>
+          <td class="memname">ProtocolError handle_get </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -274,18 +276,18 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>int 0 on success, -1 on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
 
 </div>
 </div>
-<a id="aa41db1dc741005b0f7f30862246e9183" name="aa41db1dc741005b0f7f30862246e9183"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa41db1dc741005b0f7f30862246e9183">&#9670;&#160;</a></span>handle_list()</h2>
+<a id="ac3868877a87de8da8948cc3af648e01e" name="ac3868877a87de8da8948cc3af648e01e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3868877a87de8da8948cc3af648e01e">&#9670;&#160;</a></span>handle_list()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int handle_list </td>
+          <td class="memname">ProtocolError handle_list </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
           <td></td>
@@ -300,18 +302,18 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>int 0 on success, -1 on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, !=PROTO_OK on failure </dd></dl>
 
 </div>
 </div>
-<a id="a04b5b816d374a59caf540ee46ba57fc4" name="a04b5b816d374a59caf540ee46ba57fc4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a04b5b816d374a59caf540ee46ba57fc4">&#9670;&#160;</a></span>handle_put()</h2>
+<a id="a6daa60b0523fde0735cfe047a4c66e33" name="a6daa60b0523fde0735cfe047a4c66e33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6daa60b0523fde0735cfe047a4c66e33">&#9670;&#160;</a></span>handle_put()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int handle_put </td>
+          <td class="memname">ProtocolError handle_put </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -331,18 +333,18 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>int 0 on success, -1 on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
 
 </div>
 </div>
-<a id="ae6a00b3ad72eba8f156fe34cb43ad813" name="ae6a00b3ad72eba8f156fe34cb43ad813"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae6a00b3ad72eba8f156fe34cb43ad813">&#9670;&#160;</a></span>handle_register()</h2>
+<a id="ad2eefe199ba8f3c953bc95a303366ebc" name="ad2eefe199ba8f3c953bc95a303366ebc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2eefe199ba8f3c953bc95a303366ebc">&#9670;&#160;</a></span>handle_register()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int handle_register </td>
+          <td class="memname">ProtocolError handle_register </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -368,18 +370,18 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>int the given id, -1 on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
 
 </div>
 </div>
-<a id="a7bc76bd7b4ad780a391e90f2fdb2125a" name="a7bc76bd7b4ad780a391e90f2fdb2125a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7bc76bd7b4ad780a391e90f2fdb2125a">&#9670;&#160;</a></span>handle_stored()</h2>
+<a id="a974318446ee410662b5d51c9173917fe" name="a974318446ee410662b5d51c9173917fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a974318446ee410662b5d51c9173917fe">&#9670;&#160;</a></span>handle_stored()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int handle_stored </td>
+          <td class="memname">ProtocolError handle_stored </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -411,7 +413,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>int 0 on success, -1 on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
 
 </div>
 </div>

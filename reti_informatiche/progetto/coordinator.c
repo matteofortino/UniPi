@@ -128,48 +128,51 @@ void *worker(void *arg) {
             break;
         }
 
-        if (request.command == CMD_REGISTER) {
+        if (request.command == CMD_REGISTER) { // STORAGE MESSAGE
             if (my_id != 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
                 clear_storage(generic_fd);
                 break;
             }
             int ret = handle_register(generic_fd, request.storage_port, &my_id);
-            if (ret < 0) {
+            if (ret != PROTO_OK) {
                 clear_storage(generic_fd);
                 break;
             }
-        } else if (request.command == CMD_STORED) {
+        } else if (request.command == CMD_STORED) { // STORAGE MESSAGE
             if (my_id == 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
                 clear_storage(generic_fd);
                 break;
             }
-            int ret = handle_stored(generic_fd, my_id, request.size, request.remote_name);
-            if (ret < 0) {
+            ProtocolError ret = handle_stored(generic_fd, my_id, request.size, request.remote_name);
+            if (ret != PROTO_OK) {
                 if (ret == PROTO_ERR_FILE_EXISTS)
                     continue;
 
                 clear_storage(generic_fd);
                 break;
             }
-        } else if (request.command == CMD_PUT) {
+        } else if (request.command == CMD_PUT) { // CLIENT MESSAGE
             if (my_id != 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
             handle_put(generic_fd, request.remote_name);
             break;
-        } else if (request.command == CMD_GET) {
+        } else if (request.command == CMD_GET) { // CLIENT MESSAGE
             if (my_id != 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
             handle_get(generic_fd, request.remote_name);
             break;
-        } else if (request.command == CMD_LIST) {
+        } else if (request.command == CMD_LIST) { // CLIENT MESSAGE
             if (my_id != 0) {
                 send_error(generic_fd, PROTO_ERR_BAD_REQUEST);
+                clear_storage(generic_fd);
                 break;
             }
             handle_list(generic_fd);

@@ -4,9 +4,12 @@
  */
 #include "handlers.h"
 #include "../io/io.h"
+#include <errno.h>
+#include <sys/stat.h>
 #include <stdio.h>
 #include <pthread.h>
 #include <unistd.h>
+#include <fcntl.h>
 #include <string.h>
 
 /**
@@ -84,9 +87,9 @@ int find_file_slot(void) {
  * @param fd int storage file descriptor
  * @param port uint16_t storage port
  * @param out_id uint32_t* a pointer to storage's id assigned by the coordinator
- * @return int the given id, -1 on failure
+ * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
  */
-int handle_register(int fd, uint16_t port, uint32_t *out_id) {
+ProtocolError handle_register(int fd, uint16_t port, uint32_t *out_id) {
     pthread_mutex_lock(&state_mutex);
 
     int slot = find_storage_slot();
@@ -94,7 +97,7 @@ int handle_register(int fd, uint16_t port, uint32_t *out_id) {
         pthread_mutex_unlock(&state_mutex);
         const char *err = protocol_error_str(PROTO_ERR_IO);
         send_all(fd, err, strlen(err));
-        return -1;
+        return PROTO_ERR_IO;
     }
     uint32_t id = storage_id++;
     storage[slot].valid = 1;
@@ -106,10 +109,10 @@ int handle_register(int fd, uint16_t port, uint32_t *out_id) {
     int len = snprintf(resp, sizeof(resp), "REGISTERED %u\n", id);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         clear_storage(fd);
-        return -1;
+        return PROTO_ERR_IO;
     }
     *out_id = id;
-    return 0;
+    return PROTO_OK;
 }
 /**
  * @brief find a file by its remote_name
@@ -135,25 +138,25 @@ int find_file(const char *remote_name) {
  * @param uint32_t sid storage id
  * @param size size_t file size
  * @param remote_name char * file name
- * @return int 0 on success, -1 on failure
+ * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
  */
-int handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
+ProtocolError handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
     pthread_mutex_lock(&state_mutex);
     if (sid == 0 || remote_name == NULL) {
         pthread_mutex_unlock(&state_mutex);
-        return -1;
+        return PROTO_ERR_BAD_REQUEST;
     }
     if (find_file(remote_name) == 1) {
         pthread_mutex_unlock(&state_mutex);
         send_error(fd, PROTO_ERR_FILE_EXISTS);
-        return -1;
+        return PROTO_ERR_FILE_EXISTS;
     }
 
     int slot = find_file_slot();
     if (slot < 0) {
         pthread_mutex_unlock(&state_mutex);
         send_error(fd, PROTO_ERR_IO);
-        return -1;
+        return PROTO_ERR_IO;
     }
 
     files[slot].valid = 1;
@@ -167,29 +170,29 @@ int handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
     int len = strlen(resp);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         clear_storage(fd);
-        return -1;
+        return PROTO_ERR_IO;
     }
-    return 0;
+    return PROTO_OK;
 }
 /**
  * @brief send back the id, address, and port of the storage that will contain the file remote_name
  * @param fd int receiver file descriptor
  * @param remote_name const char * pointer to the file name
- * @return int 0 on success, -1 on failure
+ * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
  */
-int handle_put(int fd, const char *remote_name) {
+ProtocolError handle_put(int fd, const char *remote_name) {
     pthread_mutex_lock(&state_mutex);
 
     if (remote_name == NULL) {
         pthread_mutex_unlock(&state_mutex);
         send_error(fd, PROTO_ERR_BAD_REQUEST);
-        return -1;
+        return PROTO_ERR_BAD_REQUEST;
     }
 
     if (find_file(remote_name)) {
         pthread_mutex_unlock(&state_mutex);
         send_error(fd, PROTO_ERR_FILE_EXISTS);
-        return -1;
+        return PROTO_ERR_FILE_EXISTS;
     }
 
     uint32_t min_id = 0;
@@ -209,30 +212,30 @@ int handle_put(int fd, const char *remote_name) {
 
     if (min_id == 0 || port == 0) {
         send_error(fd, PROTO_ERR_NO_STORAGE);
-        return -1;
+        return PROTO_ERR_NO_STORAGE;
     }
 
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "STORE %u %s %u\n", min_id, LOCALHOST, port);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         // clear_storage(fd);
-        return -1;
+        return PROTO_ERR_IO;
     }
 
-    return 0;
+    return PROTO_OK;
 }
 /**
  * @brief send back the id, address, and port of the storage containing the file remote_name
  * @param fd int receiver file descriptor
  * @param remote_name const char * pointer to the file name
- * @return int 0 on success, -1 on failure
+ * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
  */
-int handle_get(int fd, const char *remote_name) {
+ProtocolError handle_get(int fd, const char *remote_name) {
     pthread_mutex_lock(&state_mutex);
     if (remote_name == NULL) {
         pthread_mutex_unlock(&state_mutex);
         send_error(fd, PROTO_ERR_BAD_REQUEST);
-        return -1;
+        return PROTO_ERR_BAD_REQUEST;
     }
 
     uint32_t sid = 0;
@@ -259,16 +262,16 @@ int handle_get(int fd, const char *remote_name) {
     pthread_mutex_unlock(&state_mutex);
     if (sid == 0 || port == 0) {
         send_error(fd, PROTO_ERR_NOT_FOUND);
-        return -1;
+        return PROTO_ERR_NOT_FOUND;
     }
 
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "FOUND %u %s %u %zu\n", sid, LOCALHOST, port, size);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         // clear_storage(fd);
-        return -1;
+        return PROTO_ERR_IO;
     }
-    return 0;
+    return PROTO_OK;
 }
 /**
  * @brief helper to sort the files alphabetically by remote name
@@ -284,9 +287,9 @@ int cmp_files(const void *file1, const void *file2) {
 /**
  * @brief list allt he files
  * @param fd int receiver file descriptor
- * @return int 0 on success, -1 on failure
+ * @return ProtocolError PROTO_OK on success, !=PROTO_OK on failure
  */
-int handle_list(int fd) {
+ProtocolError handle_list(int fd) {
     pthread_mutex_lock(&state_mutex);
 
     File snapshot[MAX_FILES];
@@ -304,7 +307,7 @@ int handle_list(int fd) {
     int len = snprintf(resp, sizeof(resp), "FILES %d\n", count);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         // clear_storage(fd);
-        return -1;
+        return PROTO_ERR_IO;
     }
     for (int i = 0; i < count; i++) {
 
@@ -312,14 +315,23 @@ int handle_list(int fd) {
                        snapshot[i].size, snapshot[i].storage_id);
         if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
             // clear_storage(fd);
-            return -1;
+            return PROTO_ERR_IO;
         }
     }
     len = snprintf(resp, sizeof(resp), "END\n");
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         // clear_storage(fd);
-        return -1;
+        return PROTO_ERR_IO;
     }
 
-    return 0;
+    return PROTO_OK;
 }
+
+//
+//
+//
+//
+//
+//
+//
+//

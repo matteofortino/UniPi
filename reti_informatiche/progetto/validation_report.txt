@@ -2,55 +2,13 @@ MiniStore - public validation report
 ========================================
 
 [PASS] BUILD
-[FAIL] STORAGE REGISTRATION / PUT ROUTING
-       not executed: storage did not start (process exited early with code 0)
-       last output of the process:
-       Storage connesso
-       REGISTER SENT
-       REGISTERED 1
-       STORED SENT
-       ERR BAD_REQUEST
-[FAIL] END-TO-END PUT/GET + FILE INTEGRITY
-       not executed: storage did not start (process exited early with code 0)
-       last output of the process:
-       Storage connesso
-       REGISTER SENT
-       REGISTERED 1
-       STORED SENT
-       ERR BAD_REQUEST
-[FAIL] FILE SIZES 0/1/4095/4096/4097
-       not executed: storage did not start (process exited early with code 0)
-       last output of the process:
-       Storage connesso
-       REGISTER SENT
-       REGISTERED 1
-       STORED SENT
-       ERR BAD_REQUEST
-[FAIL] FRAGMENTED TCP CONTROL + PAYLOAD
-       not executed: storage did not start (process exited early with code 0)
-       last output of the process:
-       Storage connesso
-       REGISTER SENT
-       REGISTERED 1
-       STORED SENT
-       ERR BAD_REQUEST
-[FAIL] LIST
-       not executed: storage did not start (process exited early with code 0)
-       last output of the process:
-       Storage connesso
-       REGISTER SENT
-       REGISTERED 1
-       STORED SENT
-       ERR BAD_REQUEST
-[FAIL] NOT_FOUND ERROR
-       not executed: storage did not start (process exited early with code 0)
-       last output of the process:
-       Storage connesso
-       REGISTER SENT
-       REGISTERED 1
-       STORED SENT
-       ERR BAD_REQUEST
+[PASS] STORAGE REGISTRATION / PUT ROUTING
+[PASS] END-TO-END PUT/GET + FILE INTEGRITY
+[PASS] FILE SIZES 0/1/4095/4096/4097
+[PASS] FRAGMENTED TCP CONTROL + PAYLOAD
+[PASS] LIST
+[PASS] NOT_FOUND ERROR
 
-Result: 1/7 public tests passed.
+Result: 7/7 public tests passed.
 
 Passing these public tests is not a proof of complete correctness and does not determine the project grade.

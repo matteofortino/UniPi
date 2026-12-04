@@ -1,0 +1,265 @@
+\doxysection{handlers/\+coordinator\+\_\+handlers.c File Reference}
+\hypertarget{coordinator__handlers_8c}{}\label{coordinator__handlers_8c}\index{handlers/coordinator\_handlers.c@{handlers/coordinator\_handlers.c}}
+
+
+contains handler functions  
+
+
+{\ttfamily \+\#include "{}handlers.\+h"{}}\newline
+{\ttfamily \+\#include "{}../\+io/\+io.\+h"{}}\newline
+{\ttfamily \+\#include $<$errno.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+stat.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$pthread.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{coordinator__handlers_8c_af35f1562396e2642a06a09b91901d9e2}{find\+\_\+storage\+\_\+slot}} (void)
+\begin{DoxyCompactList}\small\item\em find a free slot in the storage array \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{coordinator__handlers_8c_af4cc5f02a8683194cedd9a385606ffa8}{get\+\_\+storage\+\_\+slot\+\_\+by\+\_\+fd}} (int fd)
+\begin{DoxyCompactList}\small\item\em returs the index of a storage based on its file descriptor \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{coordinator__handlers_8c_a76cc6962b8a3d4a2e95067d08e219ad1}{clear\+\_\+storage}} (int fd)
+\begin{DoxyCompactList}\small\item\em frees the index in the storage array of the storage with file desctiptor fd and clears the file associated with that storage \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{coordinator__handlers_8c_a195b232ef0ca44e1f7fefba0cbdd3bc4}{find\+\_\+file\+\_\+slot}} (void)
+\begin{DoxyCompactList}\small\item\em find a free slot to save a file \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{coordinator__handlers_8c_ad2eefe199ba8f3c953bc95a303366ebc}{handle\+\_\+register}} (int fd, uint16\+\_\+t port, uint32\+\_\+t \texorpdfstring{$\ast$}{*}out\+\_\+id)
+\begin{DoxyCompactList}\small\item\em register a new storage \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{coordinator__handlers_8c_a194f2b07f4c43db21e6d9d78d0706c81}{find\+\_\+file}} (const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em find a file by its remote\+\_\+name \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{coordinator__handlers_8c_a974318446ee410662b5d51c9173917fe}{handle\+\_\+stored}} (int fd, uint32\+\_\+t sid, size\+\_\+t size, char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em handles a stored message \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{coordinator__handlers_8c_a6daa60b0523fde0735cfe047a4c66e33}{handle\+\_\+put}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em send back the id, address, and port of the storage that will contain the file remote\+\_\+name \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{coordinator__handlers_8c_a75db33c63de005dc9cc15cd3be088f7c}{handle\+\_\+get}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em send back the id, address, and port of the storage containing the file remote\+\_\+name \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{coordinator__handlers_8c_ae63dfb03d92bbd32100ae1bd37491475}{cmp\+\_\+files}} (const void \texorpdfstring{$\ast$}{*}file1, const void \texorpdfstring{$\ast$}{*}file2)
+\begin{DoxyCompactList}\small\item\em helper to sort the files alphabetically by remote name \end{DoxyCompactList}\item 
+Protocol\+Error \doxymbox{\hyperlink{coordinator__handlers_8c_ac3868877a87de8da8948cc3af648e01e}{handle\+\_\+list}} (int fd)
+\begin{DoxyCompactList}\small\item\em list allt he files \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+contains handler functions 
+
+
+
+\label{coordinator__handlers_8c_doc-func-members}
+\Hypertarget{coordinator__handlers_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{coordinator__handlers_8c_a76cc6962b8a3d4a2e95067d08e219ad1}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!clear\_storage@{clear\_storage}}
+\index{clear\_storage@{clear\_storage}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{clear\_storage()}{clear\_storage()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_a76cc6962b8a3d4a2e95067d08e219ad1} 
+void clear\+\_\+storage (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyParamCaption})}
+
+
+
+frees the index in the storage array of the storage with file desctiptor fd and clears the file associated with that storage 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int storage\textquotesingle{}s file descriptor \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+void 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_ae63dfb03d92bbd32100ae1bd37491475}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!cmp\_files@{cmp\_files}}
+\index{cmp\_files@{cmp\_files}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{cmp\_files()}{cmp\_files()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_ae63dfb03d92bbd32100ae1bd37491475} 
+int cmp\+\_\+files (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{file1}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{file2}{}\end{DoxyParamCaption})}
+
+
+
+helper to sort the files alphabetically by remote name 
+
+
+\begin{DoxyParams}{Parameters}
+{\em file1} & const void \texorpdfstring{$\ast$}{*} pointer to first file \\
+\hline
+{\em file2} & const void \texorpdfstring{$\ast$}{*} pointer to second file \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int, same as strcmp 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_a194f2b07f4c43db21e6d9d78d0706c81}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!find\_file@{find\_file}}
+\index{find\_file@{find\_file}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{find\_file()}{find\_file()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_a194f2b07f4c43db21e6d9d78d0706c81} 
+int find\+\_\+file (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+find a file by its remote\+\_\+name 
+
+
+\begin{DoxyParams}{Parameters}
+{\em remote\+\_\+name} & const char \texorpdfstring{$\ast$}{*} file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int 1 if the file exists, 0 if the file doesn\textquotesingle{}t exists 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_a195b232ef0ca44e1f7fefba0cbdd3bc4}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!find\_file\_slot@{find\_file\_slot}}
+\index{find\_file\_slot@{find\_file\_slot}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{find\_file\_slot()}{find\_file\_slot()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_a195b232ef0ca44e1f7fefba0cbdd3bc4} 
+int find\+\_\+file\+\_\+slot (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+find a free slot to save a file 
+
+
+\begin{DoxyParams}{Parameters}
+{\em void} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+the index of the first free slot, -\/1 if the array is full 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_af35f1562396e2642a06a09b91901d9e2}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!find\_storage\_slot@{find\_storage\_slot}}
+\index{find\_storage\_slot@{find\_storage\_slot}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{find\_storage\_slot()}{find\_storage\_slot()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_af35f1562396e2642a06a09b91901d9e2} 
+int find\+\_\+storage\+\_\+slot (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+find a free slot in the storage array 
+
+
+\begin{DoxyParams}{Parameters}
+{\em void} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int the index of the first free slot, -\/1 if the array is full 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_af4cc5f02a8683194cedd9a385606ffa8}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!get\_storage\_slot\_by\_fd@{get\_storage\_slot\_by\_fd}}
+\index{get\_storage\_slot\_by\_fd@{get\_storage\_slot\_by\_fd}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{get\_storage\_slot\_by\_fd()}{get\_storage\_slot\_by\_fd()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_af4cc5f02a8683194cedd9a385606ffa8} 
+int get\+\_\+storage\+\_\+slot\+\_\+by\+\_\+fd (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyParamCaption})}
+
+
+
+returs the index of a storage based on its file descriptor 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int storage file descriptor \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int the index of the storage, -\/1 if it\textquotesingle{}s not found 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_a75db33c63de005dc9cc15cd3be088f7c}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!handle\_get@{handle\_get}}
+\index{handle\_get@{handle\_get}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{handle\_get()}{handle\_get()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_a75db33c63de005dc9cc15cd3be088f7c} 
+Protocol\+Error handle\+\_\+get (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+send back the id, address, and port of the storage containing the file remote\+\_\+name 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int receiver file descriptor \\
+\hline
+{\em remote\+\_\+name} & const char \texorpdfstring{$\ast$}{*} pointer to the file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_ac3868877a87de8da8948cc3af648e01e}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!handle\_list@{handle\_list}}
+\index{handle\_list@{handle\_list}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{handle\_list()}{handle\_list()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_ac3868877a87de8da8948cc3af648e01e} 
+Protocol\+Error handle\+\_\+list (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyParamCaption})}
+
+
+
+list allt he files 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int receiver file descriptor \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Protocol\+Error PROTO\+\_\+\+OK on success, !=PROTO\+\_\+\+OK on failure 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_a6daa60b0523fde0735cfe047a4c66e33}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!handle\_put@{handle\_put}}
+\index{handle\_put@{handle\_put}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{handle\_put()}{handle\_put()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_a6daa60b0523fde0735cfe047a4c66e33} 
+Protocol\+Error handle\+\_\+put (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+send back the id, address, and port of the storage that will contain the file remote\+\_\+name 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int receiver file descriptor \\
+\hline
+{\em remote\+\_\+name} & const char \texorpdfstring{$\ast$}{*} pointer to the file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_ad2eefe199ba8f3c953bc95a303366ebc}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!handle\_register@{handle\_register}}
+\index{handle\_register@{handle\_register}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{handle\_register()}{handle\_register()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_ad2eefe199ba8f3c953bc95a303366ebc} 
+Protocol\+Error handle\+\_\+register (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{uint16\+\_\+t}]{port}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+id}{}\end{DoxyParamCaption})}
+
+
+
+register a new storage 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int storage file descriptor \\
+\hline
+{\em port} & uint16\+\_\+t storage port \\
+\hline
+{\em out\+\_\+id} & uint32\+\_\+t\texorpdfstring{$\ast$}{*} a pointer to storage\textquotesingle{}s id assigned by the coordinator \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+\end{DoxyReturn}
+\Hypertarget{coordinator__handlers_8c_a974318446ee410662b5d51c9173917fe}\index{coordinator\_handlers.c@{coordinator\_handlers.c}!handle\_stored@{handle\_stored}}
+\index{handle\_stored@{handle\_stored}!coordinator\_handlers.c@{coordinator\_handlers.c}}
+\doxysubsubsection{\texorpdfstring{handle\_stored()}{handle\_stored()}}
+{\footnotesize\ttfamily \label{coordinator__handlers_8c_a974318446ee410662b5d51c9173917fe} 
+Protocol\+Error handle\+\_\+stored (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{uint32\+\_\+t}]{sid}{, }\item[{size\+\_\+t}]{size}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+handles a stored message 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & int storage file descriptor \\
+\hline
+{\em uint32\+\_\+t} & sid storage id \\
+\hline
+{\em size} & size\+\_\+t file size \\
+\hline
+{\em remote\+\_\+name} & char \texorpdfstring{$\ast$}{*} file name \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+\end{DoxyReturn}

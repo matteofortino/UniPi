@@ -1,0 +1,69 @@
+\doxysection{client.\+c File Reference}
+\hypertarget{client_8c}{}\label{client_8c}\index{client.c@{client.c}}
+
+
+Mini\+Store CLI client supporting put, get, and list operations.  
+
+
+{\ttfamily \+\#include "{}client.\+h"{}}\newline
+{\ttfamily \+\#include "{}common/\+common.\+h"{}}\newline
+{\ttfamily \+\#include "{}io/\+io.\+h"{}}\newline
+{\ttfamily \+\#include $<$arpa/\+inet.\+h$>$}\newline
+{\ttfamily \+\#include $<$errno.\+h$>$}\newline
+{\ttfamily \+\#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \+\#include $<$signal.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+stat.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{client_8c_ab3442805e2425882a8afd229cc22850a}\label{client_8c_ab3442805e2425882a8afd229cc22850a} 
+\+\#define {\bfseries IO\+\_\+\+CHUNK\+\_\+\+SIZE}~4096
+\item 
+\Hypertarget{client_8c_abdd33f362ae3bbdacb5de76473aa8a2f}\label{client_8c_abdd33f362ae3bbdacb5de76473aa8a2f} 
+\+\#define {\bfseries MAX\+\_\+\+PATH\+\_\+\+LEN}~4096
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{client_8c_a2bfaaa43d87f25469a1645f29a956c79}{connect\+\_\+tcp}} (const char \texorpdfstring{$\ast$}{*}ip, uint16\+\_\+t port)
+\begin{DoxyCompactList}\small\item\em Open a TCP IPv4 connection to ip:port. \end{DoxyCompactList}\item 
+\Hypertarget{client_8c_ad709f64e0a1d844229e6812b44a73817}\label{client_8c_ad709f64e0a1d844229e6812b44a73817} 
+int {\bfseries client\+\_\+put} (uint16\+\_\+t coord\+\_\+port, const char \texorpdfstring{$\ast$}{*}local\+\_\+file, char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Upload a local file to Mini\+Store under remote\+\_\+name. \end{DoxyCompactList}\item 
+\Hypertarget{client_8c_ae771643c98fe651515627f74b42bcda1}\label{client_8c_ae771643c98fe651515627f74b42bcda1} 
+int {\bfseries client\+\_\+get} (uint16\+\_\+t coord\+\_\+port, char \texorpdfstring{$\ast$}{*}remote\+\_\+name, const char \texorpdfstring{$\ast$}{*}local\+\_\+file)
+\begin{DoxyCompactList}\small\item\em Download remote\+\_\+name from Mini\+Store and save it atomically to local\+\_\+file. \end{DoxyCompactList}\item 
+\Hypertarget{client_8c_ab76423504607f4f84dfc046e8faf3954}\label{client_8c_ab76423504607f4f84dfc046e8faf3954} 
+int {\bfseries client\+\_\+list} (uint16\+\_\+t coord\+\_\+port)
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_request}{Request} and display the sorted list of available files from the Coordinator. \end{DoxyCompactList}\item 
+\Hypertarget{client_8c_a0ddf1224851353fc92bfbff6f499fa97}\label{client_8c_a0ddf1224851353fc92bfbff6f499fa97} 
+int {\bfseries main} (int argc, char \texorpdfstring{$\ast$}{*}argv\+[$\,$]\+)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Mini\+Store CLI client supporting put, get, and list operations. 
+
+
+
+\label{client_8c_doc-func-members}
+\Hypertarget{client_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{client_8c_a2bfaaa43d87f25469a1645f29a956c79}\index{client.c@{client.c}!connect\_tcp@{connect\_tcp}}
+\index{connect\_tcp@{connect\_tcp}!client.c@{client.c}}
+\doxysubsubsection{\texorpdfstring{connect\_tcp()}{connect\_tcp()}}
+{\footnotesize\ttfamily \label{client_8c_a2bfaaa43d87f25469a1645f29a956c79} 
+int connect\+\_\+tcp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ip}{, }\item[{uint16\+\_\+t}]{port}{}\end{DoxyParamCaption})}
+
+
+
+Open a TCP IPv4 connection to ip:port. 
+
+\begin{DoxyReturn}{Returns}
+Connected socket file descriptor, or -\/1 on failure. 
+\end{DoxyReturn}
