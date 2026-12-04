@@ -31,19 +31,15 @@ Mini\+Store CLI client supporting put, get, and list operations.
 \begin{DoxyCompactItemize}
 \item 
 int \doxymbox{\hyperlink{client_8c_a2bfaaa43d87f25469a1645f29a956c79}{connect\+\_\+tcp}} (const char \texorpdfstring{$\ast$}{*}ip, uint16\+\_\+t port)
-\begin{DoxyCompactList}\small\item\em Open a TCP IPv4 connection to ip:port. \end{DoxyCompactList}\item 
-\Hypertarget{client_8c_ad709f64e0a1d844229e6812b44a73817}\label{client_8c_ad709f64e0a1d844229e6812b44a73817} 
-int {\bfseries client\+\_\+put} (uint16\+\_\+t coord\+\_\+port, const char \texorpdfstring{$\ast$}{*}local\+\_\+file, char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Open a TCP/\+\+IPv4 connection to ip:port. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{client_8c_a118ad25726bb586027f0cb6935e468e5}{client\+\_\+put}} (uint16\+\_\+t coord\+\_\+port, const char \texorpdfstring{$\ast$}{*}local\+\_\+file, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
 \begin{DoxyCompactList}\small\item\em Upload a local file to Mini\+Store under remote\+\_\+name. \end{DoxyCompactList}\item 
-\Hypertarget{client_8c_ae771643c98fe651515627f74b42bcda1}\label{client_8c_ae771643c98fe651515627f74b42bcda1} 
-int {\bfseries client\+\_\+get} (uint16\+\_\+t coord\+\_\+port, char \texorpdfstring{$\ast$}{*}remote\+\_\+name, const char \texorpdfstring{$\ast$}{*}local\+\_\+file)
-\begin{DoxyCompactList}\small\item\em Download remote\+\_\+name from Mini\+Store and save it atomically to local\+\_\+file. \end{DoxyCompactList}\item 
-\Hypertarget{client_8c_ab76423504607f4f84dfc046e8faf3954}\label{client_8c_ab76423504607f4f84dfc046e8faf3954} 
-int {\bfseries client\+\_\+list} (uint16\+\_\+t coord\+\_\+port)
-\begin{DoxyCompactList}\small\item\em \doxylink{struct_request}{Request} and display the sorted list of available files from the Coordinator. \end{DoxyCompactList}\item 
-\Hypertarget{client_8c_a0ddf1224851353fc92bfbff6f499fa97}\label{client_8c_a0ddf1224851353fc92bfbff6f499fa97} 
-int {\bfseries main} (int argc, char \texorpdfstring{$\ast$}{*}argv\+[$\,$]\+)
-\end{DoxyCompactItemize}
+int \doxymbox{\hyperlink{client_8c_a4d22fc0e903e400aa73123064b0b1adf}{client\+\_\+get}} (uint16\+\_\+t coord\+\_\+port, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name, const char \texorpdfstring{$\ast$}{*}local\+\_\+file)
+\begin{DoxyCompactList}\small\item\em Download remote\+\_\+name from Mini\+Store and atomically write it to local\+\_\+file. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{client_8c_ab76423504607f4f84dfc046e8faf3954}{client\+\_\+list}} (uint16\+\_\+t coord\+\_\+port)
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_request}{Request} the sorted list of available files from the Coordinator and print it. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{client_8c_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\+[$\,$]\+)
+\begin{DoxyCompactList}\small\item\em Entry point for the Mini\+Store CLI client. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -54,6 +50,116 @@ Mini\+Store CLI client supporting put, get, and list operations.
 \label{client_8c_doc-func-members}
 \Hypertarget{client_8c_doc-func-members}
 \doxysubsection{Function Documentation}
+\Hypertarget{client_8c_a4d22fc0e903e400aa73123064b0b1adf}\index{client.c@{client.c}!client\_get@{client\_get}}
+\index{client\_get@{client\_get}!client.c@{client.c}}
+\doxysubsubsection{\texorpdfstring{client\_get()}{client\_get()}}
+{\footnotesize\ttfamily \label{client_8c_a4d22fc0e903e400aa73123064b0b1adf} 
+int client\+\_\+get (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{coord\+\_\+port}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{local\+\_\+file}{}\end{DoxyParamCaption})}
+
+
+
+Download remote\+\_\+name from Mini\+Store and atomically write it to local\+\_\+file. 
+
+Download remote\+\_\+name from Mini\+Store into local\+\_\+file.
+
+Validates remote\+\_\+name locally, queries the Coordinator via GET, connects to the indicated \doxylink{struct_storage}{Storage}, verifies that DATA size matches FOUND size, streams bytes into {\ttfamily \texorpdfstring{$<$}{<}local\+\_\+file\texorpdfstring{$>$}{>}.part}, and renames to {\ttfamily local\+\_\+file} on completion.
+
+
+\begin{DoxyParams}{Parameters}
+{\em coord\+\_\+port} & Coordinator TCP port. \\
+\hline
+{\em remote\+\_\+name} & Remote file name to download. \\
+\hline
+{\em local\+\_\+file} & Destination local path (overwritten if it already exists). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+SUCCESS on success, EXIT\+\_\+\+FAILURE on error.
+\end{DoxyReturn}
+Download remote\+\_\+name from Mini\+Store and atomically write it to local\+\_\+file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em coord\+\_\+port} & Coordinator TCP port. \\
+\hline
+{\em remote\+\_\+name} & Remote file name to retrieve. \\
+\hline
+{\em local\+\_\+file} & Destination local file path. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+SUCCESS on success, EXIT\+\_\+\+FAILURE on any error. 
+\end{DoxyReturn}
+\Hypertarget{client_8c_ab76423504607f4f84dfc046e8faf3954}\index{client.c@{client.c}!client\_list@{client\_list}}
+\index{client\_list@{client\_list}!client.c@{client.c}}
+\doxysubsubsection{\texorpdfstring{client\_list()}{client\_list()}}
+{\footnotesize\ttfamily \label{client_8c_ab76423504607f4f84dfc046e8faf3954} 
+int client\+\_\+list (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{coord\+\_\+port}{}\end{DoxyParamCaption})}
+
+
+
+\doxylink{struct_request}{Request} the sorted list of available files from the Coordinator and print it. 
+
+Query the Coordinator for the list of available files and print them.
+
+
+\begin{DoxyParams}{Parameters}
+{\em coord\+\_\+port} & Coordinator TCP port. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+SUCCESS on success, EXIT\+\_\+\+FAILURE on error.
+\end{DoxyReturn}
+\doxylink{struct_request}{Request} the sorted list of available files from the Coordinator and print it.
+
+
+\begin{DoxyParams}{Parameters}
+{\em coord\+\_\+port} & Coordinator TCP port. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+SUCCESS on success, EXIT\+\_\+\+FAILURE on any error. 
+\end{DoxyReturn}
+\Hypertarget{client_8c_a118ad25726bb586027f0cb6935e468e5}\index{client.c@{client.c}!client\_put@{client\_put}}
+\index{client\_put@{client\_put}!client.c@{client.c}}
+\doxysubsubsection{\texorpdfstring{client\_put()}{client\_put()}}
+{\footnotesize\ttfamily \label{client_8c_a118ad25726bb586027f0cb6935e468e5} 
+int client\+\_\+put (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{coord\+\_\+port}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{local\+\_\+file}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+
+
+
+Upload a local file to Mini\+Store under remote\+\_\+name. 
+
+Upload local\+\_\+file to Mini\+Store under remote\+\_\+name.
+
+Validates remote\+\_\+name and local file metadata before contacting the Coordinator, requests a target \doxylink{struct_storage}{Storage} via PUT, and streams the file directly to that \doxylink{struct_storage}{Storage} in chunks of at most 4096 bytes.
+
+
+\begin{DoxyParams}{Parameters}
+{\em coord\+\_\+port} & Coordinator TCP port. \\
+\hline
+{\em local\+\_\+file} & Path to the local file to upload. \\
+\hline
+{\em remote\+\_\+name} & Desired remote name in Mini\+Store. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+SUCCESS on success, EXIT\+\_\+\+FAILURE on error.
+\end{DoxyReturn}
+Upload a local file to Mini\+Store under remote\+\_\+name.
+
+
+\begin{DoxyParams}{Parameters}
+{\em coord\+\_\+port} & Coordinator TCP port. \\
+\hline
+{\em local\+\_\+file} & Path to the local source file. \\
+\hline
+{\em remote\+\_\+name} & Target remote file name in Mini\+Store. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+SUCCESS on success, EXIT\+\_\+\+FAILURE on any error. 
+\end{DoxyReturn}
 \Hypertarget{client_8c_a2bfaaa43d87f25469a1645f29a956c79}\index{client.c@{client.c}!connect\_tcp@{connect\_tcp}}
 \index{connect\_tcp@{connect\_tcp}!client.c@{client.c}}
 \doxysubsubsection{\texorpdfstring{connect\_tcp()}{connect\_tcp()}}
@@ -62,8 +168,45 @@ int connect\+\_\+tcp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{
 
 
 
-Open a TCP IPv4 connection to ip:port. 
+Open a TCP/\+\+IPv4 connection to ip:port. 
 
+
+\begin{DoxyParams}{Parameters}
+{\em ip} & Dotted-\/quad IPv4 address string. \\
+\hline
+{\em port} & Destination TCP port. \\
+\hline
+\end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Connected socket file descriptor, or -\/1 on failure. 
+Connected socket file descriptor, or -\/1 on failure.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em ip} & Dotted-\/quad IPv4 address string (e.\+g., "{}127.\+0.\+0.\+1"{}). \\
+\hline
+{\em port} & Destination TCP port in host byte order. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Connected socket file descriptor, or -\/1 on error. 
+\end{DoxyReturn}
+\Hypertarget{client_8c_a0ddf1224851353fc92bfbff6f499fa97}\index{client.c@{client.c}!main@{main}}
+\index{main@{main}!client.c@{client.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{client_8c_a0ddf1224851353fc92bfbff6f499fa97} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\+[$\,$]}\end{DoxyParamCaption})}
+
+
+
+Entry point for the Mini\+Store CLI client. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Argument count. \\
+\hline
+{\em argv} & Argument vector. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+SUCCESS (0) on success, EXIT\+\_\+\+FAILURE (non-\/zero) on error. 
 \end{DoxyReturn}

@@ -111,18 +111,82 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('struct_file.ht
   <div class="headertitle"><div class="title">File Struct Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Represents a file entry stored in the Coordinator metadata index.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="coordinator_8h_source.html">coordinator.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="memitem:a2ec7e0751eed74f7022e53e79266d292" id="r_a2ec7e0751eed74f7022e53e79266d292"><td class="memItemLeft"><a id="a2ec7e0751eed74f7022e53e79266d292" name="a2ec7e0751eed74f7022e53e79266d292"></a>
-int8_t&#160;</td><td class="memItemRight"><b>valid</b></td></tr>
-<tr class="memitem:a5346cfe206ddc7284e4b1e44ad476a18" id="r_a5346cfe206ddc7284e4b1e44ad476a18"><td class="memItemLeft"><a id="a5346cfe206ddc7284e4b1e44ad476a18" name="a5346cfe206ddc7284e4b1e44ad476a18"></a>
-size_t&#160;</td><td class="memItemRight"><b>size</b></td></tr>
-<tr class="memitem:a2dadafaa543dfb4fad9eb8c171585cdf" id="r_a2dadafaa543dfb4fad9eb8c171585cdf"><td class="memItemLeft"><a id="a2dadafaa543dfb4fad9eb8c171585cdf" name="a2dadafaa543dfb4fad9eb8c171585cdf"></a>
-char&#160;</td><td class="memItemRight"><b>remote_name</b> [MAX_NAME_LENGTH+1]</td></tr>
-<tr class="memitem:a83cf4bc6aaed9f6bc09a289fc47ab838" id="r_a83cf4bc6aaed9f6bc09a289fc47ab838"><td class="memItemLeft"><a id="a83cf4bc6aaed9f6bc09a289fc47ab838" name="a83cf4bc6aaed9f6bc09a289fc47ab838"></a>
-uint32_t&#160;</td><td class="memItemRight"><b>storage_id</b></td></tr>
+<tr class="memitem:a2ec7e0751eed74f7022e53e79266d292" id="r_a2ec7e0751eed74f7022e53e79266d292"><td class="memItemLeft">int8_t&#160;</td><td class="memItemRight"><a class="el" href="#a2ec7e0751eed74f7022e53e79266d292">valid</a></td></tr>
+<tr class="memitem:a5346cfe206ddc7284e4b1e44ad476a18" id="r_a5346cfe206ddc7284e4b1e44ad476a18"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a5346cfe206ddc7284e4b1e44ad476a18">size</a></td></tr>
+<tr class="memitem:a2dadafaa543dfb4fad9eb8c171585cdf" id="r_a2dadafaa543dfb4fad9eb8c171585cdf"><td class="memItemLeft">char&#160;</td><td class="memItemRight"><a class="el" href="#a2dadafaa543dfb4fad9eb8c171585cdf">remote_name</a> [MAX_NAME_LENGTH+1]</td></tr>
+<tr class="memitem:a83cf4bc6aaed9f6bc09a289fc47ab838" id="r_a83cf4bc6aaed9f6bc09a289fc47ab838"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a83cf4bc6aaed9f6bc09a289fc47ab838">storage_id</a></td></tr>
 </table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Represents a file entry stored in the Coordinator metadata index. </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a2dadafaa543dfb4fad9eb8c171585cdf" name="a2dadafaa543dfb4fad9eb8c171585cdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dadafaa543dfb4fad9eb8c171585cdf">&#9670;&#160;</a></span>remote_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char File::remote_name[MAX_NAME_LENGTH+1]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Unique remote file name. </p>
+
+</div>
+</div>
+<a id="a5346cfe206ddc7284e4b1e44ad476a18" name="a5346cfe206ddc7284e4b1e44ad476a18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5346cfe206ddc7284e4b1e44ad476a18">&#9670;&#160;</a></span>size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t File::size</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="struct_file.html" title="Represents a file entry stored in the Coordinator metadata index.">File</a> size in bytes. </p>
+
+</div>
+</div>
+<a id="a83cf4bc6aaed9f6bc09a289fc47ab838" name="a83cf4bc6aaed9f6bc09a289fc47ab838"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83cf4bc6aaed9f6bc09a289fc47ab838">&#9670;&#160;</a></span>storage_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t File::storage_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>ID of the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> hosting this file. </p>
+
+</div>
+</div>
+<a id="a2ec7e0751eed74f7022e53e79266d292" name="a2ec7e0751eed74f7022e53e79266d292"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ec7e0751eed74f7022e53e79266d292">&#9670;&#160;</a></span>valid</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int8_t File::valid</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Non-zero if this index slot is occupied. </p>
+
+</div>
+</div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
 <li><a class="el" href="coordinator_8h_source.html">coordinator.h</a></li>
 </ul>

@@ -1,0 +1,106 @@
+\doxysection{coordinator.\+h File Reference}
+\hypertarget{coordinator_8h}{}\label{coordinator_8h}\index{coordinator.h@{coordinator.h}}
+
+
+Coordinator state definitions and worker thread declarations.  
+
+
+{\ttfamily \+\#include "{}common/\+common.\+h"{}}\newline
+{\ttfamily \+\#include $<$pthread.\+h$>$}\newline
+\doxysubsubsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_storage}{Storage}}
+\begin{DoxyCompactList}\small\item\em Represents an active \doxylink{struct_storage}{Storage} server registered with the Coordinator. \end{DoxyCompactList}\item 
+struct \doxymbox{\hyperlink{struct_file}{File}}
+\begin{DoxyCompactList}\small\item\em Represents a file entry stored in the Coordinator metadata index. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{coordinator_8h_a10c3c51e80791a86e77f66ec82bf46e0}\label{coordinator_8h_a10c3c51e80791a86e77f66ec82bf46e0} 
+\+\#define {\bfseries MAX\+\_\+\+STORAGES}~100
+\item 
+\Hypertarget{coordinator_8h_a2c5eecb22513a88c24ae5831a3265e54}\label{coordinator_8h_a2c5eecb22513a88c24ae5831a3265e54} 
+\+\#define {\bfseries MAX\+\_\+\+FILES}~1024
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{coordinator_8h_a3912b5b063e113f32a3abfe012d05d7b}{initialize\+\_\+storage}} (\doxymbox{\hyperlink{struct_storage}{Storage}} \texorpdfstring{$\ast$}{*}storage\+\_\+table)
+\begin{DoxyCompactList}\small\item\em Initialize all slots of the active \doxylink{struct_storage}{Storage} table to empty. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{coordinator_8h_a15b16453216ed29570af03009e7c7c63}{worker}} (void \texorpdfstring{$\ast$}{*}arg)
+\begin{DoxyCompactList}\small\item\em Worker thread entry point serving a single accepted TCP connection. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{coordinator_8h_a516a3ee50b0d899966c31e8ec42b271e}\label{coordinator_8h_a516a3ee50b0d899966c31e8ec42b271e} 
+pthread\+\_\+mutex\+\_\+t {\bfseries state\+\_\+mutex}
+\item 
+\Hypertarget{coordinator_8h_a460a5975e4b7ce49e8d0874a6e394f40}\label{coordinator_8h_a460a5975e4b7ce49e8d0874a6e394f40} 
+\doxymbox{\hyperlink{struct_storage}{Storage}} {\bfseries storage} \+[MAX\+\_\+\+STORAGES]
+\item 
+\Hypertarget{coordinator_8h_a236eeed5aeb6364656f224f79e7f1555}\label{coordinator_8h_a236eeed5aeb6364656f224f79e7f1555} 
+uint32\+\_\+t {\bfseries storage\+\_\+id}
+\item 
+\Hypertarget{coordinator_8h_affe9f8230552a0a97692ac8bab38fda0}\label{coordinator_8h_affe9f8230552a0a97692ac8bab38fda0} 
+\doxymbox{\hyperlink{struct_file}{File}} {\bfseries files} \+[MAX\+\_\+\+FILES]
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Coordinator state definitions and worker thread declarations. 
+
+
+
+\label{coordinator_8h_doc-func-members}
+\Hypertarget{coordinator_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{coordinator_8h_a3912b5b063e113f32a3abfe012d05d7b}\index{coordinator.h@{coordinator.h}!initialize\_storage@{initialize\_storage}}
+\index{initialize\_storage@{initialize\_storage}!coordinator.h@{coordinator.h}}
+\doxysubsubsection{\texorpdfstring{initialize\_storage()}{initialize\_storage()}}
+{\footnotesize\ttfamily \label{coordinator_8h_a3912b5b063e113f32a3abfe012d05d7b} 
+void initialize\+\_\+storage (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{struct_storage}{Storage}} \texorpdfstring{$\ast$}{*}}]{storage\+\_\+table}{}\end{DoxyParamCaption})}
+
+
+
+Initialize all slots of the active \doxylink{struct_storage}{Storage} table to empty. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em storage\+\_\+table} & Array of MAX\+\_\+\+STORAGES \doxylink{struct_storage}{Storage} entries. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{coordinator_8h_a15b16453216ed29570af03009e7c7c63}\index{coordinator.h@{coordinator.h}!worker@{worker}}
+\index{worker@{worker}!coordinator.h@{coordinator.h}}
+\doxysubsubsection{\texorpdfstring{worker()}{worker()}}
+{\footnotesize\ttfamily \label{coordinator_8h_a15b16453216ed29570af03009e7c7c63} 
+void \texorpdfstring{$\ast$}{*} worker (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{arg}{}\end{DoxyParamCaption})}
+
+
+
+Worker thread entry point serving a single accepted TCP connection. 
+
+Worker thread handling one TCP connection to the Coordinator.
+
+Distinguishes \doxylink{struct_storage}{Storage} persistent connections (REGISTER + STORED loop) from one-\/shot Client connections (PUT, GET, LIST) based on the first control line.
+
+
+\begin{DoxyParams}{Parameters}
+{\em arg} & Heap-\/allocated pointer to the accepted socket fd (freed by worker). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Always returns NULL via pthread\+\_\+exit().
+\end{DoxyReturn}
+Worker thread entry point serving a single accepted TCP connection.
+
+Reads control lines outside the shared mutex so slow peers never block other Clients or \doxylink{struct_storage}{Storage} disconnect detection.
+
+
+\begin{DoxyParams}{Parameters}
+{\em arg} & Heap-\/allocated int\texorpdfstring{$\ast$}{*} containing the accepted socket descriptor. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+NULL (exits via pthread\+\_\+exit). 
+\end{DoxyReturn}

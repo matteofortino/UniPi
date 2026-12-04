@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('io_8h.html',''
 </div><!--header-->
 <div class="contents">
 
-<p>IO functions header file.  
+<p>Low-level TCP stream framing and file descriptor I/O helpers.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;sys/socket.h&gt;</code><br />
@@ -122,17 +122,21 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('io_8h.html',''
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a656a5b90498f020233d81a23dc8f639d" id="r_a656a5b90498f020233d81a23dc8f639d"><td class="memItemLeft">IoStatus&#160;</td><td class="memItemRight"><a class="el" href="#a656a5b90498f020233d81a23dc8f639d">send_all</a> (int fd, const void *data, size_t len)</td></tr>
-<tr class="memdesc:a656a5b90498f020233d81a23dc8f639d"><td class="mdescLeft">&#160;</td><td class="mdescRight">sends all bytes with a single call  <br /></td></tr>
-<tr class="memitem:a5fd719befcaa2da401670bcfeb2a98a6" id="r_a5fd719befcaa2da401670bcfeb2a98a6"><td class="memItemLeft">IoStatus&#160;</td><td class="memItemRight"><a class="el" href="#a5fd719befcaa2da401670bcfeb2a98a6">recv_exact</a> (int fd, void *data, size_t len)</td></tr>
-<tr class="memdesc:a5fd719befcaa2da401670bcfeb2a98a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">receives exactly len bytes  <br /></td></tr>
-<tr class="memitem:a39c1366e2a664a3d5a603f09599d6407" id="r_a39c1366e2a664a3d5a603f09599d6407"><td class="memItemLeft">IoStatus&#160;</td><td class="memItemRight"><a class="el" href="#a39c1366e2a664a3d5a603f09599d6407">recv_line</a> (int fd, char *data, size_t capacity)</td></tr>
-<tr class="memdesc:a39c1366e2a664a3d5a603f09599d6407"><td class="mdescLeft">&#160;</td><td class="mdescRight">receives a control line, reads one byte a a time until "\n" for a max of 512 bytes  <br /></td></tr>
-<tr class="memitem:a4735231f3b1fdad1f3eb9d5e41b9b4f3" id="r_a4735231f3b1fdad1f3eb9d5e41b9b4f3"><td class="memItemLeft">IoStatus&#160;</td><td class="memItemRight"><a class="el" href="#a4735231f3b1fdad1f3eb9d5e41b9b4f3">send_error</a> (int fd, ProtocolError err)</td></tr>
-<tr class="memdesc:a4735231f3b1fdad1f3eb9d5e41b9b4f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">sends error codes  <br /></td></tr>
+<tr class="memitem:a656a5b90498f020233d81a23dc8f639d" id="r_a656a5b90498f020233d81a23dc8f639d"><td class="memItemLeft"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a>&#160;</td><td class="memItemRight"><a class="el" href="#a656a5b90498f020233d81a23dc8f639d">send_all</a> (int fd, const void *data, size_t len)</td></tr>
+<tr class="memdesc:a656a5b90498f020233d81a23dc8f639d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send all len bytes on a TCP socket, handling partial sends and EINTR.  <br /></td></tr>
+<tr class="memitem:a5fd719befcaa2da401670bcfeb2a98a6" id="r_a5fd719befcaa2da401670bcfeb2a98a6"><td class="memItemLeft"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5fd719befcaa2da401670bcfeb2a98a6">recv_exact</a> (int fd, void *data, size_t len)</td></tr>
+<tr class="memdesc:a5fd719befcaa2da401670bcfeb2a98a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Receive exactly len bytes from a TCP socket, handling partial reads and EINTR.  <br /></td></tr>
+<tr class="memitem:a39c1366e2a664a3d5a603f09599d6407" id="r_a39c1366e2a664a3d5a603f09599d6407"><td class="memItemLeft"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a>&#160;</td><td class="memItemRight"><a class="el" href="#a39c1366e2a664a3d5a603f09599d6407">recv_line</a> (int fd, char *data, size_t capacity)</td></tr>
+<tr class="memdesc:a39c1366e2a664a3d5a603f09599d6407"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a single '<br  />
+'-terminated ASCII control line (max 512 bytes incl. '<br  />
+').  <br /></td></tr>
+<tr class="memitem:a4735231f3b1fdad1f3eb9d5e41b9b4f3" id="r_a4735231f3b1fdad1f3eb9d5e41b9b4f3"><td class="memItemLeft"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4735231f3b1fdad1f3eb9d5e41b9b4f3">send_error</a> (int fd, <a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> err)</td></tr>
+<tr class="memdesc:a4735231f3b1fdad1f3eb9d5e41b9b4f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send the wire-format error line for a <a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code.  <br /></td></tr>
+<tr class="memitem:a49fae6a1e37daa0b8733e1fd7eb2d8a4" id="r_a49fae6a1e37daa0b8733e1fd7eb2d8a4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a49fae6a1e37daa0b8733e1fd7eb2d8a4">write_all_fd</a> (int fd, const void *buf, size_t len)</td></tr>
+<tr class="memdesc:a49fae6a1e37daa0b8733e1fd7eb2d8a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write all len bytes to a local file descriptor, handling partial writes and EINTR.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>IO functions header file. </p>
+<div class="textblock"><p>Low-level TCP stream framing and file descriptor I/O helpers. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a5fd719befcaa2da401670bcfeb2a98a6" name="a5fd719befcaa2da401670bcfeb2a98a6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5fd719befcaa2da401670bcfeb2a98a6">&#9670;&#160;</a></span>recv_exact()</h2>
@@ -141,7 +145,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">IoStatus recv_exact </td>
+          <td class="memname"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a> recv_exact </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -158,16 +162,27 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>receives exactly len bytes </p>
+<p>Receive exactly len bytes from a TCP socket, handling partial reads and EINTR. </p>
+<p>Receive exactly len bytes from a TCP socket, looping on short reads and EINTR.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int sender file descriptor </td></tr>
-    <tr><td class="paramname">data</td><td>void* pointer to the data </td></tr>
-    <tr><td class="paramname">len</td><td>size_t bytes to receive </td></tr>
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">data</td><td>Pointer to the destination buffer. </td></tr>
+    <tr><td class="paramname">len</td><td>Exact number of bytes to receive. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_ERR if recv return a value &lt; 0, IO_EOF if the connection close prematurely </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_EOF on premature close, IO_ERR on socket error.</dd></dl>
+<p>Receive exactly len bytes from a TCP socket, handling partial reads and EINTR.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">data</td><td>Pointer to the destination buffer. </td></tr>
+    <tr><td class="paramname">len</td><td>Exact number of bytes to receive. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_EOF if peer closed early, IO_ERR on error. </dd></dl>
 
 </div>
 </div>
@@ -178,7 +193,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">IoStatus recv_line </td>
+          <td class="memname"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a> recv_line </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -195,16 +210,36 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>receives a control line, reads one byte a a time until "\n" for a max of 512 bytes </p>
+<p>Read a single '<br  />
+'-terminated ASCII control line (max 512 bytes incl. '<br  />
+'). </p>
+<p>Receive a single '<br  />
+'-terminated control line of at most 512 bytes (including '<br  />
+').</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int sender file descriptor </td></tr>
-    <tr><td class="paramname">data</td><td>char * pointer to the data </td></tr>
-    <tr><td class="paramname">capacity</td><td>size_t bytes data can contain </td></tr>
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">data</td><td>Destination buffer (stripped of '<br  />
+', null-terminated on IO_OK). </td></tr>
+    <tr><td class="paramname">capacity</td><td>Size of data buffer (must be at least MAX_LINE_LENGTH). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_BAD_PARAM if data is null or can't contain at least 512 bytes, IO_BAD_CHAR if the character is not ascii printable IO_LINE_TOO_LONG is the messages is longer than 512 bytes, IO_ERR if recv_exact returns a value &lt; 0, IO_EOF is the connection close prematurely </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>IO_OK, IO_EOF, IO_ERR, IO_LINE_TOO_LONG, IO_BAD_CHAR, or IO_BAD_PARAM.</dd></dl>
+<p>Read a single '<br  />
+'-terminated ASCII control line (max 512 bytes incl. '<br  />
+').</p>
+<p>Reads one byte at a time so that any binary payload immediately following the newline remains unread in the kernel socket buffer for <a class="el" href="#a5fd719befcaa2da401670bcfeb2a98a6" title="Receive exactly len bytes from a TCP socket, handling partial reads and EINTR.">recv_exact()</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">data</td><td>Destination buffer (at least MAX_LINE_LENGTH bytes). </td></tr>
+    <tr><td class="paramname">capacity</td><td>Capacity of data in bytes. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_BAD_PARAM if invalid buffer, IO_BAD_CHAR on non-printable or non-ASCII byte (including '\r'), IO_LINE_TOO_LONG if 512 bytes arrive without '<br  />
+', IO_EOF on peer disconnect, or IO_ERR on socket error. </dd></dl>
 
 </div>
 </div>
@@ -215,7 +250,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">IoStatus send_all </td>
+          <td class="memname"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a> send_all </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -232,16 +267,27 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>sends all bytes with a single call </p>
+<p>Send all len bytes on a TCP socket, handling partial sends and EINTR. </p>
+<p>Send all len bytes on a TCP socket, looping on short writes and EINTR.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int receipient file descriptor </td></tr>
-    <tr><td class="paramname">data</td><td>const void * data to send </td></tr>
-    <tr><td class="paramname">len</td><td>size_t length of data </td></tr>
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">data</td><td>Pointer to the source buffer. </td></tr>
+    <tr><td class="paramname">len</td><td>Number of bytes to send. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_ERR if send return a value &lt; 0, IO_EOF if the connection close prematurely </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_EOF if send returns 0, IO_ERR on socket error.</dd></dl>
+<p>Send all len bytes on a TCP socket, handling partial sends and EINTR.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">data</td><td>Pointer to the buffer to send. </td></tr>
+    <tr><td class="paramname">len</td><td>Total number of bytes to transmit. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, IO_EOF if send returns 0, IO_ERR on error. </dd></dl>
 
 </div>
 </div>
@@ -252,27 +298,83 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">IoStatus send_error </td>
+          <td class="memname"><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a> send_error </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ProtocolError</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a></td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>sends error codes </p>
+<p>Send the wire-format error line for a <a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code. </p>
+<p>Send the wire-format protocol error message associated with err.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int recipient file descriptor </td></tr>
-    <tr><td class="paramname">err</td><td>ProtocolError error to send </td></tr>
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">err</td><td><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code to send. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, != IO_OK on failure, (same as send_all) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9" title="Status codes returned by low-level socket and file I/O helpers.">IoStatus</a> returned by <a class="el" href="#a656a5b90498f020233d81a23dc8f639d" title="Send all len bytes on a TCP socket, handling partial sends and EINTR.">send_all()</a>.</dd></dl>
+<p>Send the wire-format error line for a <a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Connected socket file descriptor. </td></tr>
+    <tr><td class="paramname">err</td><td><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code to send. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>IO_OK on success, or the failure <a class="el" href="common_8h.html#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9" title="Status codes returned by low-level socket and file I/O helpers.">IoStatus</a> from <a class="el" href="#a656a5b90498f020233d81a23dc8f639d" title="Send all len bytes on a TCP socket, handling partial sends and EINTR.">send_all()</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a49fae6a1e37daa0b8733e1fd7eb2d8a4" name="a49fae6a1e37daa0b8733e1fd7eb2d8a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49fae6a1e37daa0b8733e1fd7eb2d8a4">&#9670;&#160;</a></span>write_all_fd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int write_all_fd </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Write all len bytes to a local file descriptor, handling partial writes and EINTR. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Open file descriptor. </td></tr>
+    <tr><td class="paramname">buf</td><td>Source buffer. </td></tr>
+    <tr><td class="paramname">len</td><td>Number of bytes to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on error.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Open local file descriptor. </td></tr>
+    <tr><td class="paramname">buf</td><td>Source buffer. </td></tr>
+    <tr><td class="paramname">len</td><td>Number of bytes to write. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on write error. </dd></dl>
 
 </div>
 </div>

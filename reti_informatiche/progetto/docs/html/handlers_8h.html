@@ -112,38 +112,38 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('handlers_8h.ht
 </div><!--header-->
 <div class="contents">
 
-<p>handlers hander file  
+<p><a class="el" href="struct_request.html" title="Parsed representation of a validated control request.">Request</a> handler declarations for Coordinator and <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> servers.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
-<code>#include &quot;../coordinator.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="coordinator_8h_source.html">../coordinator.h</a>&quot;</code><br />
 </div>
 <p><a href="handlers_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:af4cc5f02a8683194cedd9a385606ffa8" id="r_af4cc5f02a8683194cedd9a385606ffa8"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af4cc5f02a8683194cedd9a385606ffa8">get_storage_slot_by_fd</a> (int fd)</td></tr>
-<tr class="memdesc:af4cc5f02a8683194cedd9a385606ffa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">returs the index of a storage based on its file descriptor  <br /></td></tr>
+<tr class="memdesc:af4cc5f02a8683194cedd9a385606ffa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the storage table index associated with a persistent socket fd.  <br /></td></tr>
 <tr class="memitem:a76cc6962b8a3d4a2e95067d08e219ad1" id="r_a76cc6962b8a3d4a2e95067d08e219ad1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a76cc6962b8a3d4a2e95067d08e219ad1">clear_storage</a> (int fd)</td></tr>
-<tr class="memdesc:a76cc6962b8a3d4a2e95067d08e219ad1"><td class="mdescLeft">&#160;</td><td class="mdescRight">frees the index in the storage array of the storage with file desctiptor fd and clears the file associated with that storage  <br /></td></tr>
+<tr class="memdesc:a76cc6962b8a3d4a2e95067d08e219ad1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> associated with fd and purge all of its indexed files.  <br /></td></tr>
 <tr class="memitem:a195b232ef0ca44e1f7fefba0cbdd3bc4" id="r_a195b232ef0ca44e1f7fefba0cbdd3bc4"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a195b232ef0ca44e1f7fefba0cbdd3bc4">find_file_slot</a> (void)</td></tr>
-<tr class="memdesc:a195b232ef0ca44e1f7fefba0cbdd3bc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">find a free slot to save a file  <br /></td></tr>
+<tr class="memdesc:a195b232ef0ca44e1f7fefba0cbdd3bc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the first free slot in the Coordinator file index.  <br /></td></tr>
 <tr class="memitem:af35f1562396e2642a06a09b91901d9e2" id="r_af35f1562396e2642a06a09b91901d9e2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af35f1562396e2642a06a09b91901d9e2">find_storage_slot</a> (void)</td></tr>
-<tr class="memdesc:af35f1562396e2642a06a09b91901d9e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">find a free slot in the storage array  <br /></td></tr>
-<tr class="memitem:ad2eefe199ba8f3c953bc95a303366ebc" id="r_ad2eefe199ba8f3c953bc95a303366ebc"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#ad2eefe199ba8f3c953bc95a303366ebc">handle_register</a> (int fd, uint16_t port, uint32_t *out_id)</td></tr>
-<tr class="memdesc:ad2eefe199ba8f3c953bc95a303366ebc"><td class="mdescLeft">&#160;</td><td class="mdescRight">register a new storage  <br /></td></tr>
-<tr class="memitem:a974318446ee410662b5d51c9173917fe" id="r_a974318446ee410662b5d51c9173917fe"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#a974318446ee410662b5d51c9173917fe">handle_stored</a> (int fd, uint32_t sid, size_t size, char *remote_name)</td></tr>
-<tr class="memdesc:a974318446ee410662b5d51c9173917fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">handles a stored message  <br /></td></tr>
-<tr class="memitem:a6daa60b0523fde0735cfe047a4c66e33" id="r_a6daa60b0523fde0735cfe047a4c66e33"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#a6daa60b0523fde0735cfe047a4c66e33">handle_put</a> (int fd, const char *remote_name)</td></tr>
-<tr class="memdesc:a6daa60b0523fde0735cfe047a4c66e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage that will contain the file remote_name  <br /></td></tr>
-<tr class="memitem:a75db33c63de005dc9cc15cd3be088f7c" id="r_a75db33c63de005dc9cc15cd3be088f7c"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#a75db33c63de005dc9cc15cd3be088f7c">handle_get</a> (int fd, const char *remote_name)</td></tr>
-<tr class="memdesc:a75db33c63de005dc9cc15cd3be088f7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">send back the id, address, and port of the storage containing the file remote_name  <br /></td></tr>
-<tr class="memitem:ac3868877a87de8da8948cc3af648e01e" id="r_ac3868877a87de8da8948cc3af648e01e"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#ac3868877a87de8da8948cc3af648e01e">handle_list</a> (int fd)</td></tr>
-<tr class="memdesc:ac3868877a87de8da8948cc3af648e01e"><td class="mdescLeft">&#160;</td><td class="mdescRight">list allt he files  <br /></td></tr>
-<tr class="memitem:a12a8f49d923d73d079c7aa399f722078" id="r_a12a8f49d923d73d079c7aa399f722078"><td class="memItemLeft"><a id="a12a8f49d923d73d079c7aa399f722078" name="a12a8f49d923d73d079c7aa399f722078"></a>
-int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int coordinator_fd, const char *storage_dir)</td></tr>
+<tr class="memdesc:af35f1562396e2642a06a09b91901d9e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find the first free slot in the Coordinator active <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> table.  <br /></td></tr>
+<tr class="memitem:ad2eefe199ba8f3c953bc95a303366ebc" id="r_ad2eefe199ba8f3c953bc95a303366ebc"><td class="memItemLeft"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad2eefe199ba8f3c953bc95a303366ebc">handle_register</a> (int fd, uint16_t port, uint32_t *out_id)</td></tr>
+<tr class="memdesc:ad2eefe199ba8f3c953bc95a303366ebc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> REGISTER command and reply with REGISTERED &lt;id&gt;.  <br /></td></tr>
+<tr class="memitem:a2890ff2c044d67893eabeba201bd47a7" id="r_a2890ff2c044d67893eabeba201bd47a7"><td class="memItemLeft"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2890ff2c044d67893eabeba201bd47a7">handle_stored</a> (int fd, uint32_t sid, size_t size, const char *remote_name)</td></tr>
+<tr class="memdesc:a2890ff2c044d67893eabeba201bd47a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> STORED notification, update the index, and reply ACK.  <br /></td></tr>
+<tr class="memitem:a6daa60b0523fde0735cfe047a4c66e33" id="r_a6daa60b0523fde0735cfe047a4c66e33"><td class="memItemLeft"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6daa60b0523fde0735cfe047a4c66e33">handle_put</a> (int fd, const char *remote_name)</td></tr>
+<tr class="memdesc:a6daa60b0523fde0735cfe047a4c66e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a Client PUT command and reply STORE &lt;id&gt; 127.0.0.1 &lt;port&gt;.  <br /></td></tr>
+<tr class="memitem:a75db33c63de005dc9cc15cd3be088f7c" id="r_a75db33c63de005dc9cc15cd3be088f7c"><td class="memItemLeft"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#a75db33c63de005dc9cc15cd3be088f7c">handle_get</a> (int fd, const char *remote_name)</td></tr>
+<tr class="memdesc:a75db33c63de005dc9cc15cd3be088f7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a Client GET command and reply FOUND &lt;id&gt; 127.0.0.1 &lt;port&gt; &lt;size&gt;.  <br /></td></tr>
+<tr class="memitem:ac3868877a87de8da8948cc3af648e01e" id="r_ac3868877a87de8da8948cc3af648e01e"><td class="memItemLeft"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac3868877a87de8da8948cc3af648e01e">handle_list</a> (int fd)</td></tr>
+<tr class="memdesc:ac3868877a87de8da8948cc3af648e01e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a Client LIST command and send the lexicographically sorted index.  <br /></td></tr>
+<tr class="memitem:a12a8f49d923d73d079c7aa399f722078" id="r_a12a8f49d923d73d079c7aa399f722078"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a12a8f49d923d73d079c7aa399f722078">handle_client</a> (int client_fd, int coordinator_fd, const char *storage_dir)</td></tr>
+<tr class="memdesc:a12a8f49d923d73d079c7aa399f722078"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serve a single Client UPLOAD or DOWNLOAD connection on a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> server.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>handlers hander file </p>
+<div class="textblock"><p><a class="el" href="struct_request.html" title="Parsed representation of a validated control request.">Request</a> handler declarations for Coordinator and <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> servers. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a76cc6962b8a3d4a2e95067d08e219ad1" name="a76cc6962b8a3d4a2e95067d08e219ad1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a76cc6962b8a3d4a2e95067d08e219ad1">&#9670;&#160;</a></span>clear_storage()</h2>
@@ -160,14 +160,22 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>frees the index in the storage array of the storage with file desctiptor fd and clears the file associated with that storage </p>
+<p>Remove the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> associated with fd and purge all of its indexed files. </p>
+<p>Deregister the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> owning fd and remove all files hosted on it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int storage's file descriptor </td></tr>
+    <tr><td class="paramname">fd</td><td>Persistent control socket file descriptor.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
+<p>Remove the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> associated with fd and purge all of its indexed files.</p>
+<p>Safe to call on Client descriptors (no-op if fd is not a registered <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a>).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Socket file descriptor being closed. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -186,14 +194,13 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>find a free slot to save a file </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">void</td><td></td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>the index of the first free slot, -1 if the array is full </dd></dl>
+<p>Find the first free slot in the Coordinator file index. </p>
+<p>Find the first free slot in the file metadata index.</p>
+<p>Caller must hold state_mutex.</p>
+<dl class="section return"><dt>Returns</dt><dd>Free slot index in [0, MAX_FILES - 1], or -1 if full.</dd></dl>
+<p>Find the first free slot in the Coordinator file index.</p>
+<p>Caller must hold state_mutex.</p>
+<dl class="section return"><dt>Returns</dt><dd>Index of the first free slot, or -1 if the index is full. </dd></dl>
 
 </div>
 </div>
@@ -212,14 +219,13 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>find a free slot in the storage array </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">void</td><td></td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>int the index of the first free slot, -1 if the array is full </dd></dl>
+<p>Find the first free slot in the Coordinator active <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> table. </p>
+<p>Find the first free slot in the active <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> table.</p>
+<p>Caller must hold state_mutex.</p>
+<dl class="section return"><dt>Returns</dt><dd>Free slot index in [0, MAX_STORAGES - 1], or -1 if full.</dd></dl>
+<p>Find the first free slot in the Coordinator active <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> table.</p>
+<p>Caller must hold state_mutex.</p>
+<dl class="section return"><dt>Returns</dt><dd>Index of the first free slot, or -1 if the table is full. </dd></dl>
 
 </div>
 </div>
@@ -238,14 +244,73 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>returs the index of a storage based on its file descriptor </p>
+<p>Find the storage table index associated with a persistent socket fd. </p>
+<p>Find the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> table index corresponding to a socket file descriptor.</p>
+<p>Caller must hold state_mutex.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int storage file descriptor </td></tr>
+    <tr><td class="paramname">fd</td><td>Persistent control socket file descriptor. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>int the index of the storage, -1 if it's not found </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Slot index in [0, MAX_STORAGES - 1], or -1 if not found.</dd></dl>
+<p>Find the storage table index associated with a persistent socket fd.</p>
+<p>Caller must hold state_mutex.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Persistent <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> socket file descriptor. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Index in storage[], or -1 if not found. </dd></dl>
+
+</div>
+</div>
+<a id="a12a8f49d923d73d079c7aa399f722078" name="a12a8f49d923d73d079c7aa399f722078"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12a8f49d923d73d079c7aa399f722078">&#9670;&#160;</a></span>handle_client()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int handle_client </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>client_fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>coordinator_fd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>storage_dir</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serve a single Client UPLOAD or DOWNLOAD connection on a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> server. </p>
+<p>Read one control request from a Client and dispatch to UPLOAD or DOWNLOAD.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client_fd</td><td>Accepted Client socket file descriptor. </td></tr>
+    <tr><td class="paramname">coordinator_fd</td><td>Persistent control socket to the Coordinator. </td></tr>
+    <tr><td class="paramname">storage_dir</td><td>Local directory where files are stored. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the Coordinator connection is still healthy, 0 if it died.</dd></dl>
+<p>Serve a single Client UPLOAD or DOWNLOAD connection on a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> server.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client_fd</td><td>Accepted Client socket file descriptor. </td></tr>
+    <tr><td class="paramname">coordinator_fd</td><td>Persistent control socket to the Coordinator. </td></tr>
+    <tr><td class="paramname">storage_dir</td><td>Root directory for stored files. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if the Coordinator connection is still healthy, 0 if it dropped. </dd></dl>
 
 </div>
 </div>
@@ -256,7 +321,7 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError handle_get </td>
+          <td class="memname"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> handle_get </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -268,15 +333,25 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>send back the id, address, and port of the storage containing the file remote_name </p>
+<p>Handle a Client GET command and reply FOUND &lt;id&gt; 127.0.0.1 &lt;port&gt; &lt;size&gt;. </p>
+<p>Handle a Client GET request and return the hosting <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> endpoint and size.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int receiver file descriptor </td></tr>
-    <tr><td class="paramname">remote_name</td><td>const char * pointer to the file name </td></tr>
+    <tr><td class="paramname">fd</td><td>Client socket file descriptor. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Validated remote file name. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or an error code on failure.</dd></dl>
+<p>Handle a Client GET command and reply FOUND &lt;id&gt; 127.0.0.1 &lt;port&gt; &lt;size&gt;.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Client socket file descriptor. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Validated remote file name. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, PROTO_ERR_NOT_FOUND if absent, or PROTO_ERR_IO. </dd></dl>
 
 </div>
 </div>
@@ -287,7 +362,7 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError handle_list </td>
+          <td class="memname"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> handle_list </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
           <td></td>
@@ -295,14 +370,24 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>list allt he files </p>
+<p>Handle a Client LIST command and send the lexicographically sorted index. </p>
+<p>Handle a Client LIST request by sending all indexed files sorted by remote_name.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int receiver file descriptor </td></tr>
+    <tr><td class="paramname">fd</td><td>Client socket file descriptor. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, !=PROTO_OK on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or PROTO_ERR_IO on failure.</dd></dl>
+<p>Handle a Client LIST command and send the lexicographically sorted index.</p>
+<p>Copies a snapshot of the index under state_mutex, then sorts and streams the response outside the lock.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Client socket file descriptor. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, PROTO_ERR_IO on allocation or send error. </dd></dl>
 
 </div>
 </div>
@@ -313,7 +398,7 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError handle_put </td>
+          <td class="memname"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> handle_put </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -325,15 +410,26 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>send back the id, address, and port of the storage that will contain the file remote_name </p>
+<p>Handle a Client PUT command and reply STORE &lt;id&gt; 127.0.0.1 &lt;port&gt;. </p>
+<p>Handle a Client PUT request by selecting the active <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> with lowest ID.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int receiver file descriptor </td></tr>
-    <tr><td class="paramname">remote_name</td><td>const char * pointer to the file name </td></tr>
+    <tr><td class="paramname">fd</td><td>Client socket file descriptor. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Validated remote file name. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or an error code on failure.</dd></dl>
+<p>Handle a Client PUT command and reply STORE &lt;id&gt; 127.0.0.1 &lt;port&gt;.</p>
+<p>Does not reserve remote_name; the index is updated only upon STORED from <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Client socket file descriptor. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Validated remote file name. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or PROTO_ERR_FILE_EXISTS / PROTO_ERR_NO_STORAGE / PROTO_ERR_IO. </dd></dl>
 
 </div>
 </div>
@@ -344,7 +440,7 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError handle_register </td>
+          <td class="memname"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> handle_register </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -361,27 +457,39 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
       </table>
 </div><div class="memdoc">
 
-<p>register a new storage </p>
+<p>Handle a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> REGISTER command and reply with REGISTERED &lt;id&gt;. </p>
+<p>Register a new <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> server and send back REGISTERED &lt;storage_id&gt;.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int storage file descriptor </td></tr>
-    <tr><td class="paramname">port</td><td>uint16_t storage port </td></tr>
-    <tr><td class="paramname">out_id</td><td>uint32_t* a pointer to storage's id assigned by the coordinator </td></tr>
+    <tr><td class="paramname">fd</td><td>Persistent <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> socket file descriptor. </td></tr>
+    <tr><td class="paramname">port</td><td>Listening TCP port advertised by the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a>. </td></tr>
+    <tr><td class="paramname">out_id</td><td>Output pointer receiving the newly assigned storage_id. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or an error code on failure.</dd></dl>
+<p>Handle a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> REGISTER command and reply with REGISTERED &lt;id&gt;.</p>
+<p>Assigns a strictly increasing storage_id starting at 1 (never reused).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Persistent <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> socket file descriptor. </td></tr>
+    <tr><td class="paramname">port</td><td>Listening TCP port advertised by the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a>. </td></tr>
+    <tr><td class="paramname">out_id</td><td>Output pointer receiving the assigned storage_id on success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, PROTO_ERR_IO if table full or send fails. </dd></dl>
 
 </div>
 </div>
-<a id="a974318446ee410662b5d51c9173917fe" name="a974318446ee410662b5d51c9173917fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a974318446ee410662b5d51c9173917fe">&#9670;&#160;</a></span>handle_stored()</h2>
+<a id="a2890ff2c044d67893eabeba201bd47a7" name="a2890ff2c044d67893eabeba201bd47a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2890ff2c044d67893eabeba201bd47a7">&#9670;&#160;</a></span>handle_stored()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError handle_stored </td>
+          <td class="memname"><a class="el" href="common_8h.html#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> handle_stored </td>
           <td>(</td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span>, </td>
         </tr>
@@ -398,22 +506,34 @@ int&#160;</td><td class="memItemRight"><b>handle_client</b> (int client_fd, int 
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span>&#160;)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>handles a stored message </p>
+<p>Handle a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> STORED notification, update the index, and reply ACK. </p>
+<p>Process a STORED notification from a registered <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> and reply ACK.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fd</td><td>int storage file descriptor </td></tr>
-    <tr><td class="paramname">uint32_t</td><td>sid storage id </td></tr>
-    <tr><td class="paramname">size</td><td>size_t file size </td></tr>
-    <tr><td class="paramname">remote_name</td><td>char * file name </td></tr>
+    <tr><td class="paramname">fd</td><td>Persistent <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> socket file descriptor. </td></tr>
+    <tr><td class="paramname">sid</td><td><a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> ID of the sender. </td></tr>
+    <tr><td class="paramname">size</td><td>Size of the stored file in bytes. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Validated remote file name. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>ProtocolError PROTO_OK on success, != PROTO_OK on failure </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or an error code on failure.</dd></dl>
+<p>Handle a <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> STORED notification, update the index, and reply ACK.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fd</td><td>Persistent <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> socket file descriptor. </td></tr>
+    <tr><td class="paramname">sid</td><td>ID of the <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> sending the notification. </td></tr>
+    <tr><td class="paramname">size</td><td>Size of the stored file in bytes. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Validated remote file name. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, PROTO_ERR_FILE_EXISTS if duplicate, or PROTO_ERR_IO. </dd></dl>
 
 </div>
 </div>

@@ -7,7 +7,7 @@ var annotated_dup =
       [ "TestResult", "classvalidator__studente_1_1_test_result.html", null ],
       [ "ManagedProcess", "classvalidator__studente_1_1_managed_process.html", null ]
     ] ],
-    [ "File", "struct_file.html", null ],
-    [ "Request", "struct_request.html", null ],
-    [ "Storage", "struct_storage.html", null ]
+    [ "File", "struct_file.html", "struct_file" ],
+    [ "Request", "struct_request.html", "struct_request" ],
+    [ "Storage", "struct_storage.html", "struct_storage" ]
 ];

@@ -1,0 +1,90 @@
+\doxysection{storage.\+c File Reference}
+\hypertarget{storage_8c}{}\label{storage_8c}\index{storage.c@{storage.c}}
+
+
+Mini\+Store \doxylink{struct_storage}{Storage} server: registers with Coordinator and serves UPLOAD/\+\+DOWNLOAD.  
+
+
+{\ttfamily \+\#include "{}storage.\+h"{}}\newline
+{\ttfamily \+\#include "{}common/\+common.\+h"{}}\newline
+{\ttfamily \+\#include "{}io/\+io.\+h"{}}\newline
+{\ttfamily \+\#include "{}handlers/\+handlers.\+h"{}}\newline
+{\ttfamily \+\#include $<$arpa/\+inet.\+h$>$}\newline
+{\ttfamily \+\#include $<$errno.\+h$>$}\newline
+{\ttfamily \+\#include $<$signal.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+select.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+stat.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{storage_8c_a3c04138a5bfe5d72780bb7e82a18e627}{main}} (int argc, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}argv)
+\begin{DoxyCompactList}\small\item\em Entry point for the \doxylink{struct_storage}{Storage} process. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{storage_8c_ab3cdcc12b3bc92a382784027c94a2027}{directory\+\_\+exists}} (const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Check whether path exists and is a directory. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Mini\+Store \doxylink{struct_storage}{Storage} server: registers with Coordinator and serves UPLOAD/\+\+DOWNLOAD. 
+
+
+
+\label{storage_8c_doc-func-members}
+\Hypertarget{storage_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{storage_8c_ab3cdcc12b3bc92a382784027c94a2027}\index{storage.c@{storage.c}!directory\_exists@{directory\_exists}}
+\index{directory\_exists@{directory\_exists}!storage.c@{storage.c}}
+\doxysubsubsection{\texorpdfstring{directory\_exists()}{directory\_exists()}}
+{\footnotesize\ttfamily \label{storage_8c_ab3cdcc12b3bc92a382784027c94a2027} 
+int directory\+\_\+exists (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+
+
+Check whether path exists and is a directory. 
+
+Check whether path exists and refers to a directory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Filesystem path to inspect. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if path is an existing directory, 0 otherwise.
+\end{DoxyReturn}
+Check whether path exists and is a directory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Filesystem path to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if path exists and is a directory, 0 otherwise. 
+\end{DoxyReturn}
+\Hypertarget{storage_8c_a3c04138a5bfe5d72780bb7e82a18e627}\index{storage.c@{storage.c}!main@{main}}
+\index{main@{main}!storage.c@{storage.c}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{storage_8c_a3c04138a5bfe5d72780bb7e82a18e627} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{argv}{}\end{DoxyParamCaption})}
+
+
+
+Entry point for the \doxylink{struct_storage}{Storage} process. 
+
+Validates CLI arguments and storage directory, binds the data listening socket, registers with the Coordinator over a persistent TCP connection, and then enters a select() loop monitoring both incoming Client connections and Coordinator liveness.
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Argument count (must be 4). \\
+\hline
+{\em argv} & {\ttfamily \texorpdfstring{$<$}{<}coordinator\+\_\+port\texorpdfstring{$>$}{>} \texorpdfstring{$<$}{<}storage\+\_\+port\texorpdfstring{$>$}{>} \texorpdfstring{$<$}{<}storage\+\_\+directory\texorpdfstring{$>$}{>}}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+EXIT\+\_\+\+FAILURE on error or Coordinator disconnect. 
+\end{DoxyReturn}

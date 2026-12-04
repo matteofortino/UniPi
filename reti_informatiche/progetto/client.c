@@ -1,5 +1,5 @@
 /**
- * @file
+ * @file client.c
  * @brief MiniStore CLI client supporting put, get, and list operations.
  */
 #include "client.h"
@@ -21,47 +21,10 @@
 #define MAX_PATH_LEN 4096
 
 /**
- * @brief Parse an unsigned decimal ASCII integer strictly within [0, max_val].
- */
-static int parse_uint_strict(const char *s, size_t max_val, size_t *out) {
-    if (s == NULL || *s == '\0' || out == NULL)
-        return -1;
-
-    size_t val = 0;
-    for (const char *p = s; *p != '\0'; p++) {
-        if (*p < '0' || *p > '9')
-            return -1;
-        size_t digit = (size_t)(*p - '0');
-        if (val > (max_val - digit) / 10)
-            return -1;
-        val = val * 10 + digit;
-    }
-
-    *out = val;
-    return 0;
-}
-
-/**
- * @brief Write all len bytes to a local file descriptor, handling partial writes and EINTR.
- */
-static int write_all_fd(int fd, const void *buf, size_t len) {
-    const unsigned char *p = buf;
-    size_t written = 0;
-    while (written < len) {
-        ssize_t n = write(fd, p + written, len - written);
-        if (n < 0) {
-            if (errno == EINTR)
-                continue;
-            return -1;
-        }
-        written += (size_t)n;
-    }
-    return 0;
-}
-
-/**
- * @brief Open a TCP IPv4 connection to ip:port.
+ * @brief Open a TCP/IPv4 connection to ip:port.
  *
+ * @param ip Dotted-quad IPv4 address string.
+ * @param port Destination TCP port.
  * @return Connected socket file descriptor, or -1 on failure.
  */
 int connect_tcp(const char *ip, uint16_t port) {
@@ -92,9 +55,17 @@ int connect_tcp(const char *ip, uint16_t port) {
 
 /**
  * @brief Upload a local file to MiniStore under remote_name.
+ *
+ * Validates remote_name and local file metadata before contacting the
+ * Coordinator, requests a target Storage via PUT, and streams the file
+ * directly to that Storage in chunks of at most 4096 bytes.
+ *
+ * @param coord_port Coordinator TCP port.
+ * @param local_file Path to the local file to upload.
+ * @param remote_name Desired remote name in MiniStore.
+ * @return EXIT_SUCCESS on success, EXIT_FAILURE on error.
  */
-int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
-    // 1. Validate remote_name and local file BEFORE contacting Coordinator
+int client_put(uint16_t coord_port, const char *local_file, const char *remote_name) {
     if (validate_remote_name(remote_name) != PROTO_OK) {
         fprintf(stderr, "Invalid remote_name: %s\n", remote_name);
         return EXIT_FAILURE;
@@ -119,7 +90,7 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
     }
     size_t file_size = (size_t)st.st_size;
 
-    // 2. Ask Coordinator where to store the file: PUT <remote_name> <size>
+    /* Control plane: ask Coordinator where to store the file */
     int coord_fd = connect_tcp(LOCALHOST, coord_port);
     if (coord_fd < 0) {
         close(local_fd);
@@ -128,8 +99,8 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
 
     char line[MAX_LINE_LENGTH];
     int len = snprintf(line, sizeof(line), "PUT %s %zu\n", remote_name, file_size);
-    if (len < 0 || (size_t)len >= sizeof(line) ||
-        send_all(coord_fd, line, (size_t)len) != IO_OK ||
+    printf("[Client] -> Coordinator: %s", line);
+    if (len < 0 || (size_t)len >= sizeof(line) || send_all(coord_fd, line, (size_t)len) != IO_OK ||
         recv_line(coord_fd, line, sizeof(line)) != IO_OK) {
         fprintf(stderr, "Communication error with Coordinator\n");
         close(coord_fd);
@@ -137,8 +108,8 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
         return EXIT_FAILURE;
     }
     close(coord_fd);
+    printf("[Client] <- Coordinator: %s\n", line);
 
-    // Expected: STORE <storage_id> <ip> <storage_port>
     char *fields[MAX_FIELDS] = {NULL};
     int count = 0;
     if (split_fields(line, fields, &count) != PROTO_OK || count != 4 ||
@@ -150,7 +121,7 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
 
     size_t sid = 0;
     uint16_t storage_port = 0;
-    if (parse_uint_strict(fields[1], UINT32_MAX, &sid) < 0 || sid == 0 ||
+    if (parse_uint_bounded(fields[1], UINT32_MAX, &sid) < 0 || sid == 0 ||
         parse_port(fields[3], &storage_port) != PROTO_OK) {
         fprintf(stderr, "Malformed STORE response from Coordinator\n");
         close(local_fd);
@@ -158,7 +129,7 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
     }
     const char *storage_ip = fields[2];
 
-    // 3. Connect directly to the assigned Storage and perform UPLOAD
+    /* Data plane: connect directly to assigned Storage */
     int storage_fd = connect_tcp(storage_ip, storage_port);
     if (storage_fd < 0) {
         close(local_fd);
@@ -167,8 +138,8 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
 
     char req[MAX_LINE_LENGTH];
     len = snprintf(req, sizeof(req), "UPLOAD %s %zu\n", remote_name, file_size);
-    if (len < 0 || (size_t)len >= sizeof(req) ||
-        send_all(storage_fd, req, (size_t)len) != IO_OK) {
+    printf("[Client] -> Storage: %s", req);
+    if (len < 0 || (size_t)len >= sizeof(req) || send_all(storage_fd, req, (size_t)len) != IO_OK) {
         fprintf(stderr, "Failed to send UPLOAD header to Storage\n");
         close(storage_fd);
         close(local_fd);
@@ -182,6 +153,7 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
         close(local_fd);
         return EXIT_FAILURE;
     }
+    printf("[Client] <- Storage: %s\n", resp);
     if (strcmp(resp, "READY") != 0) {
         fprintf(stderr, "Storage rejected UPLOAD: %s\n", resp);
         close(storage_fd);
@@ -189,7 +161,6 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
         return EXIT_FAILURE;
     }
 
-    // 4. Stream file content in chunks of at most 4096 bytes
     unsigned char buf[IO_CHUNK_SIZE];
     size_t remaining = file_size;
     while (remaining > 0) {
@@ -219,20 +190,20 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
     }
     close(local_fd);
 
-    // 5. Wait for final confirmation: STORED <remote_name> <size>
     if (recv_line(storage_fd, resp, sizeof(resp)) != IO_OK) {
         fprintf(stderr, "No STORED confirmation from Storage\n");
         close(storage_fd);
         return EXIT_FAILURE;
     }
     close(storage_fd);
+    printf("[Client] <- Storage: %s\n", resp);
 
     char *sfields[MAX_FIELDS] = {NULL};
     int scount = 0;
     size_t stored_size = 0;
     if (split_fields(resp, sfields, &scount) != PROTO_OK || scount != 3 ||
         strcmp(sfields[0], "STORED") != 0 || strcmp(sfields[1], remote_name) != 0 ||
-        parse_uint_strict(sfields[2], MAX_FILE_SIZE, &stored_size) < 0 ||
+        parse_uint_bounded(sfields[2], MAX_FILE_SIZE, &stored_size) < 0 ||
         stored_size != file_size) {
         fprintf(stderr, "Storage failed to finalize upload: %s\n", resp);
         return EXIT_FAILURE;
@@ -243,12 +214,25 @@ int client_put(uint16_t coord_port, const char *local_file, char *remote_name) {
 }
 
 /**
- * @brief Download remote_name from MiniStore and save it atomically to local_file.
+ * @brief Download remote_name from MiniStore and atomically write it to local_file.
+ *
+ * Validates remote_name locally, queries the Coordinator via GET, connects to
+ * the indicated Storage, verifies that DATA size matches FOUND size, streams
+ * bytes into `<local_file>.part`, and renames to `local_file` on completion.
+ *
+ * @param coord_port Coordinator TCP port.
+ * @param remote_name Remote file name to download.
+ * @param local_file Destination local path (overwritten if it already exists).
+ * @return EXIT_SUCCESS on success, EXIT_FAILURE on error.
  */
-int client_get(uint16_t coord_port, char *remote_name, const char *local_file) {
-    // 1. Validate remote_name locally BEFORE contacting Coordinator
+int client_get(uint16_t coord_port, const char *remote_name, const char *local_file) {
     if (validate_remote_name(remote_name) != PROTO_OK) {
         fprintf(stderr, "Invalid remote_name: %s\n", remote_name);
+        return EXIT_FAILURE;
+    }
+
+    if (local_file == NULL || local_file[0] == '\0') {
+        fprintf(stderr, "Invalid local_file path\n");
         return EXIT_FAILURE;
     }
 
@@ -259,23 +243,23 @@ int client_get(uint16_t coord_port, char *remote_name, const char *local_file) {
         return EXIT_FAILURE;
     }
 
-    // 2. Ask Coordinator where the file is located: GET <remote_name>
+    /* Control plane: locate file on Coordinator */
     int coord_fd = connect_tcp(LOCALHOST, coord_port);
     if (coord_fd < 0)
         return EXIT_FAILURE;
 
     char line[MAX_LINE_LENGTH];
     int len = snprintf(line, sizeof(line), "GET %s\n", remote_name);
-    if (len < 0 || (size_t)len >= sizeof(line) ||
-        send_all(coord_fd, line, (size_t)len) != IO_OK ||
+    printf("[Client] -> Coordinator: %s", line);
+    if (len < 0 || (size_t)len >= sizeof(line) || send_all(coord_fd, line, (size_t)len) != IO_OK ||
         recv_line(coord_fd, line, sizeof(line)) != IO_OK) {
         fprintf(stderr, "Communication error with Coordinator\n");
         close(coord_fd);
         return EXIT_FAILURE;
     }
     close(coord_fd);
+    printf("[Client] <- Coordinator: %s\n", line);
 
-    // Expected: FOUND <storage_id> <ip> <storage_port> <size>
     char *fields[MAX_FIELDS] = {NULL};
     int count = 0;
     if (split_fields(line, fields, &count) != PROTO_OK || count != 5 ||
@@ -287,48 +271,47 @@ int client_get(uint16_t coord_port, char *remote_name, const char *local_file) {
     size_t sid = 0;
     uint16_t storage_port = 0;
     size_t expected_size = 0;
-    if (parse_uint_strict(fields[1], UINT32_MAX, &sid) < 0 || sid == 0 ||
+    if (parse_uint_bounded(fields[1], UINT32_MAX, &sid) < 0 || sid == 0 ||
         parse_port(fields[3], &storage_port) != PROTO_OK ||
-        parse_uint_strict(fields[4], MAX_FILE_SIZE, &expected_size) < 0) {
+        parse_uint_bounded(fields[4], MAX_FILE_SIZE, &expected_size) < 0) {
         fprintf(stderr, "Malformed FOUND response from Coordinator\n");
         return EXIT_FAILURE;
     }
     const char *storage_ip = fields[2];
 
-    // 3. Connect directly to the Storage and send DOWNLOAD <remote_name>
+    /* Data plane: connect directly to Storage and download */
     int storage_fd = connect_tcp(storage_ip, storage_port);
     if (storage_fd < 0)
         return EXIT_FAILURE;
 
     char req[MAX_LINE_LENGTH];
     len = snprintf(req, sizeof(req), "DOWNLOAD %s\n", remote_name);
-    if (len < 0 || (size_t)len >= sizeof(req) ||
-        send_all(storage_fd, req, (size_t)len) != IO_OK) {
+    printf("[Client] -> Storage: %s", req);
+    if (len < 0 || (size_t)len >= sizeof(req) || send_all(storage_fd, req, (size_t)len) != IO_OK) {
         fprintf(stderr, "Failed to send DOWNLOAD header to Storage\n");
         close(storage_fd);
         return EXIT_FAILURE;
     }
 
-    // Expected: DATA <size>
     char resp[MAX_LINE_LENGTH];
     if (recv_line(storage_fd, resp, sizeof(resp)) != IO_OK) {
         fprintf(stderr, "Failed to read DATA header from Storage\n");
         close(storage_fd);
         return EXIT_FAILURE;
     }
+    printf("[Client] <- Storage: %s\n", resp);
 
     char *dfields[MAX_FIELDS] = {NULL};
     int dcount = 0;
     size_t announced_size = 0;
     if (split_fields(resp, dfields, &dcount) != PROTO_OK || dcount != 2 ||
         strcmp(dfields[0], "DATA") != 0 ||
-        parse_uint_strict(dfields[1], MAX_FILE_SIZE, &announced_size) < 0) {
+        parse_uint_bounded(dfields[1], MAX_FILE_SIZE, &announced_size) < 0) {
         fprintf(stderr, "Storage rejected DOWNLOAD: %s\n", resp);
         close(storage_fd);
         return EXIT_FAILURE;
     }
 
-    // Verify DATA size matches FOUND size (mandatory per specification)
     if (announced_size != expected_size) {
         fprintf(stderr, "Size mismatch: Coordinator=%zu, Storage=%zu\n", expected_size,
                 announced_size);
@@ -336,7 +319,6 @@ int client_get(uint16_t coord_port, char *remote_name, const char *local_file) {
         return EXIT_FAILURE;
     }
 
-    // 4. Receive payload into <local_file>.part in chunks of at most 4096 bytes
     int part_fd = open(part_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
     if (part_fd < 0) {
         perror("open");
@@ -366,7 +348,6 @@ int client_get(uint16_t coord_port, char *remote_name, const char *local_file) {
     }
     close(storage_fd);
 
-    // 5. Close and atomically rename <local_file>.part -> <local_file> (overwrites if present)
     if (close(part_fd) < 0) {
         perror("close");
         unlink(part_path);
@@ -383,33 +364,36 @@ int client_get(uint16_t coord_port, char *remote_name, const char *local_file) {
 }
 
 /**
- * @brief Request and display the sorted list of available files from the Coordinator.
+ * @brief Request the sorted list of available files from the Coordinator and print it.
+ *
+ * @param coord_port Coordinator TCP port.
+ * @return EXIT_SUCCESS on success, EXIT_FAILURE on error.
  */
 int client_list(uint16_t coord_port) {
     int coord_fd = connect_tcp(LOCALHOST, coord_port);
     if (coord_fd < 0)
         return EXIT_FAILURE;
 
+    printf("[Client] -> Coordinator: LIST\n");
     if (send_all(coord_fd, "LIST\n", 5) != IO_OK) {
         fprintf(stderr, "Failed to send LIST to Coordinator\n");
         close(coord_fd);
         return EXIT_FAILURE;
     }
 
-    // Expected first line: FILES <n>
     char line[MAX_LINE_LENGTH];
     if (recv_line(coord_fd, line, sizeof(line)) != IO_OK) {
         fprintf(stderr, "Failed to read FILES header from Coordinator\n");
         close(coord_fd);
         return EXIT_FAILURE;
     }
+    printf("[Client] <- Coordinator: %s\n", line);
 
     char *fields[MAX_FIELDS] = {NULL};
     int count = 0;
     size_t n_files = 0;
     if (split_fields(line, fields, &count) != PROTO_OK || count != 2 ||
-        strcmp(fields[0], "FILES") != 0 ||
-        parse_uint_strict(fields[1], SIZE_MAX, &n_files) < 0) {
+        strcmp(fields[0], "FILES") != 0 || parse_uint_bounded(fields[1], SIZE_MAX, &n_files) < 0) {
         fprintf(stderr, "Invalid LIST response: %s\n", line);
         close(coord_fd);
         return EXIT_FAILURE;
@@ -435,11 +419,17 @@ int client_list(uint16_t coord_port) {
         close(coord_fd);
         return EXIT_FAILURE;
     }
+    printf("[Client] <- Coordinator: %s\n", line);
 
     close(coord_fd);
     return EXIT_SUCCESS;
 }
 
+/**
+ * @brief Print CLI usage instructions to stderr.
+ *
+ * @param prog Executable name (argv[0]).
+ */
 static void print_usage(const char *prog) {
     fprintf(stderr,
             "Usage:\n"
@@ -449,8 +439,16 @@ static void print_usage(const char *prog) {
             prog, prog, prog);
 }
 
+/**
+ * @brief Entry point for the MiniStore CLI client.
+ *
+ * @param argc Argument count.
+ * @param argv Argument vector.
+ * @return EXIT_SUCCESS (0) on success, EXIT_FAILURE (non-zero) on error.
+ */
 int main(int argc, char *argv[]) {
     signal(SIGPIPE, SIG_IGN);
+    setvbuf(stdout, NULL, _IOLBF, 0);
 
     if (argc < 3) {
         print_usage(argv[0]);
@@ -464,15 +462,12 @@ int main(int argc, char *argv[]) {
     }
 
     const char *op = argv[2];
-    if (strcmp(op, "put") == 0 && argc == 5) {
+    if (strcmp(op, "put") == 0 && argc == 5)
         return client_put(coord_port, argv[3], argv[4]);
-    }
-    if (strcmp(op, "get") == 0 && argc == 5) {
+    if (strcmp(op, "get") == 0 && argc == 5)
         return client_get(coord_port, argv[3], argv[4]);
-    }
-    if (strcmp(op, "list") == 0 && argc == 3) {
+    if (strcmp(op, "list") == 0 && argc == 3)
         return client_list(coord_port);
-    }
 
     print_usage(argv[0]);
     return EXIT_FAILURE;

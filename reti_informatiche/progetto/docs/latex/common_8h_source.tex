@@ -6,59 +6,72 @@
 \DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ COMMON\_H}}
 \DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ COMMON\_H}}
 \DoxyCodeLine{00007\ }
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
 \DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
 \DoxyCodeLine{00010\ }
 \DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ LOCALHOST\ "{}127.0.0.1"{}}}
 \DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ MAX\_LINE\_LENGTH\ 512}}
 \DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ MAX\_FIELDS\ 6}}
 \DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ MAX\_NAME\_LENGTH\ 64}}
-\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ MAX\_FILE\_SIZE\ (10u\ *\ 1024u\ *\ 1024u)\ }\textcolor{comment}{//\ 10\ 485\ 760\ bytes}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ MAX\_FILE\_SIZE\ (10u\ *\ 1024u\ *\ 1024u)\ }\textcolor{comment}{/*\ 10\ 485\ 760\ bytes\ */}\textcolor{preprocessor}{}}
 \DoxyCodeLine{00016\ }
-\DoxyCodeLine{00017\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
-\DoxyCodeLine{00018\ \ \ \ \ IO\_OK\ =\ 0,}
-\DoxyCodeLine{00019\ \ \ \ \ IO\_EOF\ =\ -\/1,\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ex\ CONNECTION\_CLOSED}}
-\DoxyCodeLine{00020\ \ \ \ \ IO\_ERR\ =\ -\/2,\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ex\ LINE\_RECV\_FAILED\ /\ errore\ send\ o\ recv}}
-\DoxyCodeLine{00021\ \ \ \ \ IO\_LINE\_TOO\_LONG\ =\ -\/3,\ \textcolor{comment}{//\ >=\ 512\ byte\ senza\ '\(\backslash\)n'\ -\/>\ il\ chiamante\ risponde\ ERR\ BAD\_REQUEST}}
-\DoxyCodeLine{00022\ \ \ \ \ IO\_BAD\_CHAR\ =\ -\/4,\ \ \ \ \ \ \textcolor{comment}{//\ byte\ non\ ASCII\ valido\ -\/>\ il\ chiamante\ risponde\ ERR\ BAD\_REQUEST}}
-\DoxyCodeLine{00023\ \ \ \ \ IO\_BAD\_PARAM\ =\ -\/5\ \ \ \ \ \ \textcolor{comment}{//\ ex\ ERR\_BAD\_PARAMETERS}}
-\DoxyCodeLine{00024\ \}\ IoStatus;}
-\DoxyCodeLine{00025\ }
-\DoxyCodeLine{00026\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
-\DoxyCodeLine{00027\ \ \ \ \ PROTO\_OK\ =\ 0,}
-\DoxyCodeLine{00028\ \ \ \ \ PROTO\_ERR\_BAD\_REQUEST,\ \ \textcolor{comment}{//\ "{}ERR\ BAD\_REQUEST\(\backslash\)n"{}}}
-\DoxyCodeLine{00029\ \ \ \ \ PROTO\_ERR\_INVALID\_NAME,\ \textcolor{comment}{//\ "{}ERR\ INVALID\_NAME\(\backslash\)n"{}}}
-\DoxyCodeLine{00030\ \ \ \ \ PROTO\_ERR\_INVALID\_SIZE,\ \textcolor{comment}{//\ "{}ERR\ INVALID\_SIZE\(\backslash\)n"{}}}
-\DoxyCodeLine{00031\ \ \ \ \ PROTO\_ERR\_INVALID\_PORT,\ \textcolor{comment}{//\ "{}ERR\ INVALID\_PORT\(\backslash\)n"{}}}
-\DoxyCodeLine{00032\ \ \ \ \ PROTO\_ERR\_NO\_STORAGE,\ \ \ \textcolor{comment}{//\ "{}ERR\ NO\_STORAGE\(\backslash\)n"{}}}
-\DoxyCodeLine{00033\ \ \ \ \ PROTO\_ERR\_FILE\_EXISTS,\ \ \textcolor{comment}{//\ "{}ERR\ FILE\_EXISTS\(\backslash\)n"{}}}
-\DoxyCodeLine{00034\ \ \ \ \ PROTO\_ERR\_NOT\_FOUND,\ \ \ \ \textcolor{comment}{//\ "{}ERR\ NOT\_FOUND\(\backslash\)n"{}}}
-\DoxyCodeLine{00035\ \ \ \ \ PROTO\_ERR\_IO\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ "{}ERR\ IO\(\backslash\)n"{}}}
-\DoxyCodeLine{00036\ \}\ ProtocolError;}
-\DoxyCodeLine{00037\ }
-\DoxyCodeLine{00038\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
-\DoxyCodeLine{00039\ \ \ \ \ CMD\_UNKNOWN\ =\ -\/1,\ \textcolor{comment}{//\ Unknown\ command}}
-\DoxyCodeLine{00040\ \ \ \ \ CMD\_REGISTER,\ \ \ \ \ \textcolor{comment}{//\ REGISTER\ <port>}}
-\DoxyCodeLine{00041\ \ \ \ \ CMD\_STORED,\ \ \ \ \ \ \ \textcolor{comment}{//\ STORED\ <remote\ name>\ <size>}}
-\DoxyCodeLine{00042\ \ \ \ \ CMD\_PUT,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ PUT\ <remote\ name>\ <size>}}
-\DoxyCodeLine{00043\ \ \ \ \ CMD\_GET,\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ GET\ <remote\ name>}}
-\DoxyCodeLine{00044\ \ \ \ \ CMD\_LIST,\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ LIST}}
-\DoxyCodeLine{00045\ \ \ \ \ CMD\_UPLOAD,\ \ \ \ \ \ \ \textcolor{comment}{//\ UPLOAD\ <remote\ name>\ <size>}}
-\DoxyCodeLine{00046\ \ \ \ \ CMD\_DOWNLOAD\ \ \ \ \ \ \textcolor{comment}{//\ DOWNLOAD\ <remote\ name>}}
-\DoxyCodeLine{00047\ \}\ Command;}
-\DoxyCodeLine{00048\ }
-\DoxyCodeLine{00049\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{char}\ remote\_name[MAX\_NAME\_LENGTH\ +\ 1];}
-\DoxyCodeLine{00051\ \ \ \ \ uint16\_t\ storage\_port;}
-\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ size;}
-\DoxyCodeLine{00053\ \ \ \ \ Command\ command;}
-\DoxyCodeLine{00054\ \}\ \doxymbox{\hyperlink{struct_request}{Request}};}
-\DoxyCodeLine{00055\ }
-\DoxyCodeLine{00056\ ProtocolError\ \doxymbox{\hyperlink{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\_fields}}(\textcolor{keywordtype}{char}\ *line,\ \textcolor{keywordtype}{char}\ **fields,\ \textcolor{keywordtype}{int}\ *count\_out);}
-\DoxyCodeLine{00057\ ProtocolError\ \doxymbox{\hyperlink{common_8c_ac4f7a430de92a371221c8c32f8e5a7d9}{validate\_remote\_name}}(\textcolor{keywordtype}{char}\ *remote\_name);}
-\DoxyCodeLine{00058\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{common_8c_aeb978ce3d3096dc05dcd5db27dbab8cb}{protocol\_error\_str}}(ProtocolError\ err);}
-\DoxyCodeLine{00059\ ProtocolError\ \doxymbox{\hyperlink{common_8c_af5723f12d756f3707c837b181cec175d}{parse\_request}}(\textcolor{keywordtype}{char}\ **fields,\ \textcolor{keywordtype}{int}\ count,\ \doxymbox{\hyperlink{struct_request}{Request}}\ *out);}
-\DoxyCodeLine{00060\ ProtocolError\ \doxymbox{\hyperlink{common_8c_aaa1e1de967b10fbe0c1aaabfaf385c3e}{parse\_port}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s,\ uint16\_t\ *out);}
-\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9aa6b41a08abdf8420fc2b364bd34be652}{IO\_OK}}\ =\ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a152fa4fc68e4ce306ce252d8033eb4d8}{IO\_EOF}}\ =\ -\/1,\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a797c479165a055a4dc7775b8b6e8630a}{IO\_ERR}}\ =\ -\/2,\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a6a52496c4c9a6bd2cc48bd1bf5b8d694}{IO\_LINE\_TOO\_LONG}}\ =\ -\/3,\ }
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a4c4c18a7a9e2cc3b42e01604b0f2eed5}{IO\_BAD\_CHAR}}\ =\ -\/4,\ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a13dc993d5dd6eba9afefb888270226db}{IO\_BAD\_PARAM}}\ =\ -\/5\ \ \ \ \ \ }
+\DoxyCodeLine{00027\ \}\ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{IoStatus}};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a579bdbc8d58b3dc8d402158a36ff8490}{PROTO\_OK}}\ =\ 0,\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00034\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a567e2c4836b17fc7c436ae9c7464528e}{PROTO\_ERR\_BAD\_REQUEST}},\ \ }
+\DoxyCodeLine{00035\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abd31eb5b24134e176688fa80d0f25356}{PROTO\_ERR\_INVALID\_NAME}},\ }
+\DoxyCodeLine{00036\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a1f37ec2ed8a6cdf2f602cc1692778f51}{PROTO\_ERR\_INVALID\_SIZE}},\ }
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a5e7a134ea332e9ddee66c555f938653b}{PROTO\_ERR\_INVALID\_PORT}},\ }
+\DoxyCodeLine{00038\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abbb67240ce07931fb1d415f1af4a682e}{PROTO\_ERR\_NO\_STORAGE}},\ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae7ed88a8b7d8091b62859ac40e91f75f}{PROTO\_ERR\_FILE\_EXISTS}},\ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737af38ff1ca790b286e489f3f1abe9d1bd1}{PROTO\_ERR\_NOT\_FOUND}},\ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae07ac411199e4549b550d138f469f9a5}{PROTO\_ERR\_IO}}\ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \}\ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{ProtocolError}};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a59c51f88aeda3ea6351f01c9c70b9ac7}{CMD\_UNKNOWN}}\ =\ -\/1,\ }
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a8bf0c0bd99c5e66992fbe791c7d557b0}{CMD\_REGISTER}},\ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a5c0d6a7958da1b852f2a224c5902634c}{CMD\_STORED}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00051\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a38fa335acc4f2bc115476ffa52d2f804}{CMD\_PUT}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00052\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a45c21ca83f2e20fbfd255d9c23552b48}{CMD\_GET}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a3e98c17356a41ea6840cd0241211d99d}{CMD\_LIST}},\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00054\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a4c0b6f89a5b863c2018575337156e873}{CMD\_UPLOAD}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00055\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153ab4b81de3deb1ea7fcc043e2ae34ca91c}{CMD\_DOWNLOAD}}\ \ \ \ \ \ }
+\DoxyCodeLine{00056\ \}\ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153}{Command}};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00061\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865ad0d916eb38a91dfe5cd4842360c97112}{ROLE\_COORDINATOR\_NEW}},\ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865a590019bd390bdeb6ba24202d32a12b04}{ROLE\_COORDINATOR\_STORAGE}},\ }
+\DoxyCodeLine{00064\ \ \ \ \ \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865a467f9c025a7eb337e19ed87725726347}{ROLE\_STORAGE}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \}\ \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865}{EndpointRole}};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{struct_request_a6e20746840e2a197ed47e88d15893892}{remote\_name}}[MAX\_NAME\_LENGTH\ +\ 1];\ }
+\DoxyCodeLine{00072\ \ \ \ \ uint16\_t\ \doxymbox{\hyperlink{struct_request_a3c80ebf357c8bc4e97fbd12cca8a3eff}{storage\_port}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{struct_request_a8d93768bdfc381973d53d7334aa683be}{size}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00074\ \ \ \ \ \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}\ \doxymbox{\hyperlink{struct_request_a4f9fb031a5ed01079faf849cf46e6324}{command}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00075\ \}\ \doxymbox{\hyperlink{struct_request}{Request}};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00088\ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{ProtocolError}}\ \doxymbox{\hyperlink{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\_fields}}(\textcolor{keywordtype}{char}\ *line,\ \textcolor{keywordtype}{char}\ **fields,\ \textcolor{keywordtype}{int}\ *count\_out);}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00096\ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{ProtocolError}}\ \doxymbox{\hyperlink{common_8c_aaf5b80367c2dc942dd131d45db1faa04}{validate\_remote\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *remote\_name);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00104\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{common_8c_aeb978ce3d3096dc05dcd5db27dbab8cb}{protocol\_error\_str}}(\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{ProtocolError}}\ err);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00116\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{common_8c_a9f3df941b75864ba54341b5920531b97}{parse\_uint\_bounded}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s,\ \textcolor{keywordtype}{size\_t}\ max\_val,\ \textcolor{keywordtype}{size\_t}\ *out);}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00125\ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{ProtocolError}}\ \doxymbox{\hyperlink{common_8c_aaa1e1de967b10fbe0c1aaabfaf385c3e}{parse\_port}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *s,\ uint16\_t\ *out);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00140\ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{ProtocolError}}\ \doxymbox{\hyperlink{common_8c_a849622a7c571c64018ca447308aaed57}{parse\_request}}(\textcolor{keywordtype}{char}\ **fields,\ \textcolor{keywordtype}{int}\ count,\ \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865}{EndpointRole}}\ role,\ \doxymbox{\hyperlink{struct_request}{Request}}\ *out);}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

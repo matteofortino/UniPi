@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep, leftmargin=1.2em}
+
+\title{\vspace{-1.2cm}\textbf{MiniStore --- Relazione di Progetto}\\[0.2em]
+\large Reti Informatiche (cod. 545II) --- A.A. 2026/2027}
+\author{Matteo Fortino}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.0cm}
+
+\section{Architettura e scelte progettuali}
+Il sistema \textbf{MiniStore} \`e realizzato in C11 con socket TCP/IPv4 su \texttt{127.0.0.1}, mantenendo separati il piano di controllo (\texttt{Client <-> Coordinator}, \texttt{Storage <-> Coordinator}) e il piano dati (\texttt{Client <-> Storage}). Il codice \`e organizzato in moduli: \texttt{common/} (validazione nomi, porte, dimensioni e parsing delle richieste), \texttt{io/} (framing TCP con \texttt{send\_all}, \texttt{recv\_exact}, \texttt{recv\_line} e scrittura su file), \texttt{handlers/} (gestori dei comandi) e i tre eseguibili \texttt{coordinator}, \texttt{storage} e \texttt{client}.
+
+\textbf{Modello di concorrenza del Coordinator.} \`E stato scelto un modello \emph{thread-per-connection} con thread \texttt{detached} (\texttt{pthread\_create} + \texttt{pthread\_detach}) e un singolo \texttt{pthread\_mutex\_t} (\texttt{state\_mutex}) a protezione delle tabelle in memoria (\texttt{storage[100]} e \texttt{files[1024]}). Questa scelta semplifica la gestione simultanea di pi\`u Storage persistenti e di almeno 5 Client concorrenti: ogni connessione blocca solo il proprio thread, mentre tutte le operazioni di I/O di rete (\texttt{recv\_line}, \texttt{send\_all}) avvengono \emph{fuori} dal mutex. Di conseguenza, un Client lento che invia un byte alla volta non blocca n\'e gli altri Client n\'e la rilevazione dell'EOF sugli Storage.
+
+\textbf{Gestione dello Storage.} Lo Storage \`e un server dati iterativo che utilizza \texttt{select()} su \texttt{listen\_fd} e \texttt{coordinator\_fd}: mentre attende nuovi Client monitora la connessione persistente verso il Coordinator e termina con exit status diverso da 0 se la connessione cade. I file vengono trasferiti in streaming a blocchi di al pi\`u 4096 byte su un file temporaneo \texttt{.part}, rinominato solo al completamento della scrittura e notificato al Coordinator con \texttt{STORED} prima di rispondere al Client.
+
+\section{Interazioni significative con strumenti AI}
+
+\subsection*{Interazione 1: Framing TCP e separazione tra righe di controllo e payload binario}
+\begin{tabular}{@{}p{3.0cm}p{13.8cm}@{}}
+\toprule
+\textbf{Obiettivo} & Implementare la lettura delle righe di controllo terminate da \texttt{\textbackslash n} (max 512 byte) e del payload binario di lunghezza \texttt{size} senza assumere corrispondenza 1:1 tra \texttt{send()} e \texttt{recv()}. \\
+\textbf{Prompt} & \textit{``Scrivi in C le funzioni \texttt{recv\_line}, \texttt{recv\_exact} e \texttt{send\_all} per un protocollo TCP con header ASCII terminati da \texttt{\textbackslash n} (max 512 byte) seguiti immediatamente da payload binario di lunghezza nota \texttt{size}.''} \\
+\textbf{Output rilevante} & L'AI ha proposto una \texttt{recv\_line} che chiamava \texttt{recv(fd, buf, 512, 0)} cercando poi \texttt{\textbackslash n} nel buffer locale e restituendo la riga, insieme ai cicli di \texttt{send\_all}/\texttt{recv\_exact} con gestione di \texttt{EINTR} e \texttt{MSG\_NOSIGNAL}. \\
+\textbf{Rischio / assunzione} & La \texttt{recv\_line} proposta assumeva che i byte dopo \texttt{\textbackslash n} non arrivassero nella stessa \texttt{recv()}. In TCP, se header \texttt{DATA <size>\textbackslash n} (o \texttt{UPLOAD}) e primi byte del payload arrivano nello stesso segmento, i byte residui nel buffer locale verrebbero scartati corrompendo il file. \\
+\textbf{Validazione} & Ispezione del codice rispetto alla sezione ``Framing TCP'' della specifica e test \texttt{FRAGMENTED TCP CONTROL + PAYLOAD} del validatore, oltre a test mirati con header e payload coalescenti in un'unica \texttt{send()}. \\
+\textbf{Decisione finale} & \textbf{Modificato.} Accettati i cicli \texttt{send\_all}/\texttt{recv\_exact} (con fallback portabile su \texttt{MSG\_NOSIGNAL} e \texttt{signal(SIGPIPE, SIG\_IGN)}); riscritta \texttt{recv\_line} leggendo un byte alla volta via \texttt{recv\_exact(fd, \&byte, 1)} e validando il limite di 512 byte e i caratteri ASCII stampabili (escludendo \texttt{\textbackslash r}), cos\`i da lasciare intatto nel buffer del kernel l'eventuale payload successivo. \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Interazione 2: Precedenza degli errori di protocollo e monitoraggio \texttt{coordinator\_fd}}
+\begin{tabular}{@{}p{3.0cm}p{13.8cm}@{}}
+\toprule
+\textbf{Obiettivo} & Unificare il parsing dei comandi in \texttt{common.c} tra Coordinator e Storage rispettando rigorosamente l'ordine di precedenza degli errori, e rilevare la caduta del Coordinator nello Storage. \\
+\textbf{Prompt} & \textit{``Progetta una funzione \texttt{parse\_request} condivisa tra Coordinator e Storage che validi campi, \texttt{remote\_name}, porta e dimensione, e un ciclo \texttt{select()} nello Storage che rilevi la chiusura di \texttt{coordinator\_fd}.''} \\
+\textbf{Output rilevante} & L'AI ha generato un unico \texttt{switch} in \texttt{parse\_request} che validava gli argomenti di tutti e 7 i comandi prima che il chiamante verificasse se il comando fosse lecito per quell'entit\`a; nello Storage ha usato \texttt{recv(..., MSG\_PEEK)} uscendo solo per \texttt{n <= 0}. \\
+\textbf{Rischio / assunzione} & Output incompleto e fragile: (1) inviare \texttt{UPLOAD bad..name 10} al Coordinator o \texttt{REGISTER 99999} allo Storage restituiva \texttt{ERR INVALID\_NAME}/\texttt{ERR INVALID\_PORT} invece di \texttt{ERR BAD\_REQUEST}; (2) se arrivassero byte inattesi su \texttt{coordinator\_fd} (\texttt{n > 0}), \texttt{MSG\_PEEK} non li consumerebbe causando un busy-loop al 100\% di CPU, e \texttt{EINTR} non veniva gestito. \\
+\textbf{Validazione} & Revisione critica riga per riga rispetto alla tabella errori (pag. 6 della specifica) e test automatici dedicati con comandi cross-entit\`a, porte/nomi malformati e terminazione improvvisa del Coordinator. \\
+\textbf{Decisione finale} & \textbf{Modificato.} Introdotto l'enum \texttt{EndpointRole} (\texttt{ROLE\_COORDINATOR\_NEW}, \texttt{ROLE\_COORDINATOR\_STORAGE}, \texttt{ROLE\_STORAGE}) controllato in testa a \texttt{parse\_request} prima di qualsiasi validazione degli argomenti; corretto il ramo \texttt{select()} in \texttt{storage.c} gestendo \texttt{EINTR} e terminando con errore su EOF, errore o dati inattesi. \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Interazione 3: Concorrenza nel Coordinator, gestione di \texttt{LIST} e portabilit\`a Ubuntu 24}
+\begin{tabular}{@{}p{3.0cm}p{13.8cm}@{}}
+\toprule
+\textbf{Obiettivo} & Rendere thread-safe gli handler del Coordinator evitando blocchi su Client lenti, stack overflow sui thread worker e problemi di compilazione su Ubuntu 24 con \texttt{-std=c11 -Wall}. \\
+\textbf{Prompt} & \textit{``Verifica la thread-safety di \texttt{handle\_list}, \texttt{handle\_put} e \texttt{handle\_get} nel Coordinator con \texttt{pthread} e controlla eventuali problemi di portabilit\`a compilando con \texttt{gcc -std=c11 -Wall -Wextra -Wpedantic}.''} \\
+\textbf{Output rilevante} & L'AI ha suggerito di copiare uno snapshot dell'indice sotto \texttt{state\_mutex} in un array locale \texttt{File snapshot[MAX\_FILES]}, ordinarlo con \texttt{qsort} e inviarlo fuori dal lock. \\
+\textbf{Rischio / assunzione} & Allocare \texttt{File snapshot[1024]} sullo stack di un thread worker occupa circa 90\,KB per thread (rischio di stack overflow su sistemi con stack ridotto). Inoltre \texttt{-std=c11} senza \texttt{-D\_POSIX\_C\_SOURCE=200809L} pu\`o nascondere dichiarazioni POSIX sotto glibc su Ubuntu 24, e il vincolo \texttt{port < 1024} in \texttt{coordinator.c}/\texttt{storage.c} restringeva inutilmente l'intervallo 1--65535 previsto dalla specifica. \\
+\textbf{Validazione} & Compilazione con \texttt{-std=c11 -D\_POSIX\_C\_SOURCE=200809L -Wall -Wextra -Wpedantic} (0 warning), test con 6 Client concorrenti lenti e test di disconnessione Storage durante richieste attive. \\
+\textbf{Decisione finale} & \textbf{Modificato.} Mantenuto lo snapshot fuori dal lock ma allocato dinamicamente con \texttt{malloc}/\texttt{free}; aggiunta la macro \texttt{-D\_POSIX\_C\_SOURCE=200809L} nel \texttt{Makefile}; allineata la validazione delle porte a 1--65535 in tutti gli eseguibili. \\
+\bottomrule
+\end{tabular}
+
+\section{Risultati della validazione e analisi dei test}
+{\sloppy Lo script pubblico \texttt{validator\_studente.py} eseguito sulla versione finale del progetto ha riportato \textbf{7/7 test superati}:
+\texttt{BUILD}, \texttt{STORAGE REGISTRATION / PUT ROUTING}, \texttt{END-TO-END PUT/GET + FILE INTEGRITY}, \texttt{FILE SIZES 0/1/4095/4096/4097}, \texttt{FRAGMENTED TCP CONTROL + PAYLOAD}, \texttt{LIST} e \texttt{NOT\_FOUND ERROR}.\par}
+
+\textbf{Commento su un test significativo (\texttt{FRAGMENTED TCP CONTROL + PAYLOAD}).} Questo test verifica che lo Storage e il Coordinator non dipendano dai confini delle singole \texttt{send()}: spezza l'header \texttt{UPLOAD} e il payload in molte chiamate \texttt{send()} da pochi byte, oppure invia nello stesso flusso la fine dell'header e l'inizio del file. Il superamento dimostra che il framing basato su \texttt{recv\_line()} (delimitatore \texttt{\textbackslash n}) seguito da \texttt{recv\_exact()} per esattamente \texttt{size} byte ricostruisce correttamente lo stream TCP senza perdere o reinterpretare byte, anche in corrispondenza dei casi limite sul blocco da 4096 byte (\texttt{0, 1, 4095, 4096, 4097}).
+
+Oltre al validatore pubblico, sono stati eseguiti test aggiuntivi su casi non coperti: precedenza errori (\texttt{BAD\_REQUEST}, \texttt{INVALID\_NAME}, \texttt{INVALID\_SIZE}, \texttt{INVALID\_PORT}, \texttt{FILE\_EXISTS}, \texttt{NO\_STORAGE}), righe da 512 byte senza \texttt{\textbackslash n}, terminatori \texttt{\textbackslash r\textbackslash n}, disconnessione prematura durante \texttt{UPLOAD}/\texttt{DOWNLOAD} con rimozione dei file \texttt{.part}, selezione dello Storage con \texttt{storage\_id} minimo, rimozione dei file alla caduta di uno Storage e concorrenza con Client lenti.
+
+\section{Compilazione ed esecuzione}
+{\sloppy Il progetto si compila dalla directory radice tramite il \texttt{Makefile} fornito, utilizzando \texttt{gcc} con i flag \texttt{-std=c11}, \texttt{-D\_POSIX\_C\_SOURCE=200809L}, \texttt{-Wall}, \texttt{-Wextra}, \texttt{-Wpedantic}, \texttt{-O2} e \texttt{-pthread} (0 warning su tutti i sorgenti):\par}
+\begin{itemize}
+    \item \texttt{make} (oppure \texttt{make all}): compila i tre eseguibili \texttt{./coordinator}, \texttt{./storage} e \texttt{./client}.
+    \item \texttt{make clean}: rimuove gli eseguibili compilati e i file ausiliari LaTeX (\texttt{.aux}, \texttt{.log}, \texttt{.out}), preservando \texttt{report.pdf}.
+    \item \texttt{make report}: compila \texttt{report.tex} in \texttt{report.pdf} tramite \texttt{pdflatex}.
+    \item \texttt{make doxy}: genera la documentazione Doxygen a partire dai commenti nel codice sorgente (\texttt{Doxyfile}).
+\end{itemize}
+
+\textbf{Avvio dei processi e validazione:}
+\begin{verbatim}
+./coordinator <coordinator_port>
+./storage <coordinator_port> <storage_port> <storage_directory>
+./client <coordinator_port> put <local_file> <remote_name>
+./client <coordinator_port> get <remote_name> <local_file>
+./client <coordinator_port> list
+python3 validator_studente.py
+\end{verbatim}
+
+\end{document}

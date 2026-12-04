@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_8h.html
 </div><!--header-->
 <div class="contents">
 
-<p>Client declarations for MiniStore.  
+<p>MiniStore CLI client declarations.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
 </div>
@@ -121,20 +121,150 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('client_8h.html
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a2bfaaa43d87f25469a1645f29a956c79" id="r_a2bfaaa43d87f25469a1645f29a956c79"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a2bfaaa43d87f25469a1645f29a956c79">connect_tcp</a> (const char *ip, uint16_t port)</td></tr>
-<tr class="memdesc:a2bfaaa43d87f25469a1645f29a956c79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open a TCP IPv4 connection to ip:port.  <br /></td></tr>
-<tr class="memitem:ad709f64e0a1d844229e6812b44a73817" id="r_ad709f64e0a1d844229e6812b44a73817"><td class="memItemLeft"><a id="ad709f64e0a1d844229e6812b44a73817" name="ad709f64e0a1d844229e6812b44a73817"></a>
-int&#160;</td><td class="memItemRight"><b>client_put</b> (uint16_t coord_port, const char *local_file, char *remote_name)</td></tr>
-<tr class="memdesc:ad709f64e0a1d844229e6812b44a73817"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upload a local file to MiniStore under remote_name. <br /></td></tr>
-<tr class="memitem:ae771643c98fe651515627f74b42bcda1" id="r_ae771643c98fe651515627f74b42bcda1"><td class="memItemLeft"><a id="ae771643c98fe651515627f74b42bcda1" name="ae771643c98fe651515627f74b42bcda1"></a>
-int&#160;</td><td class="memItemRight"><b>client_get</b> (uint16_t coord_port, char *remote_name, const char *local_file)</td></tr>
-<tr class="memdesc:ae771643c98fe651515627f74b42bcda1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Download remote_name from MiniStore and save it atomically to local_file. <br /></td></tr>
-<tr class="memitem:ab76423504607f4f84dfc046e8faf3954" id="r_ab76423504607f4f84dfc046e8faf3954"><td class="memItemLeft"><a id="ab76423504607f4f84dfc046e8faf3954" name="ab76423504607f4f84dfc046e8faf3954"></a>
-int&#160;</td><td class="memItemRight"><b>client_list</b> (uint16_t coord_port)</td></tr>
-<tr class="memdesc:ab76423504607f4f84dfc046e8faf3954"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_request.html">Request</a> and display the sorted list of available files from the Coordinator. <br /></td></tr>
+<tr class="memdesc:a2bfaaa43d87f25469a1645f29a956c79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open a TCP/IPv4 connection to ip:port.  <br /></td></tr>
+<tr class="memitem:a118ad25726bb586027f0cb6935e468e5" id="r_a118ad25726bb586027f0cb6935e468e5"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a118ad25726bb586027f0cb6935e468e5">client_put</a> (uint16_t coord_port, const char *local_file, const char *remote_name)</td></tr>
+<tr class="memdesc:a118ad25726bb586027f0cb6935e468e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upload local_file to MiniStore under remote_name.  <br /></td></tr>
+<tr class="memitem:a4d22fc0e903e400aa73123064b0b1adf" id="r_a4d22fc0e903e400aa73123064b0b1adf"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4d22fc0e903e400aa73123064b0b1adf">client_get</a> (uint16_t coord_port, const char *remote_name, const char *local_file)</td></tr>
+<tr class="memdesc:a4d22fc0e903e400aa73123064b0b1adf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Download remote_name from MiniStore into local_file.  <br /></td></tr>
+<tr class="memitem:ab76423504607f4f84dfc046e8faf3954" id="r_ab76423504607f4f84dfc046e8faf3954"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab76423504607f4f84dfc046e8faf3954">client_list</a> (uint16_t coord_port)</td></tr>
+<tr class="memdesc:ab76423504607f4f84dfc046e8faf3954"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the Coordinator for the list of available files and print them.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Client declarations for MiniStore. </p>
+<div class="textblock"><p>MiniStore CLI client declarations. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a4d22fc0e903e400aa73123064b0b1adf" name="a4d22fc0e903e400aa73123064b0b1adf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d22fc0e903e400aa73123064b0b1adf">&#9670;&#160;</a></span>client_get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int client_get </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>coord_port</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>local_file</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Download remote_name from MiniStore into local_file. </p>
+<p>Download remote_name from MiniStore and atomically write it to local_file.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coord_port</td><td>Coordinator TCP port. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Remote file name to retrieve. </td></tr>
+    <tr><td class="paramname">local_file</td><td>Destination local file path. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>EXIT_SUCCESS on success, EXIT_FAILURE on any error.</dd></dl>
+<p>Download remote_name from MiniStore into local_file.</p>
+<p>Validates remote_name locally, queries the Coordinator via GET, connects to the indicated <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a>, verifies that DATA size matches FOUND size, streams bytes into <span class="tt">&lt;local_file&gt;.part</span>, and renames to <span class="tt">local_file</span> on completion.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coord_port</td><td>Coordinator TCP port. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Remote file name to download. </td></tr>
+    <tr><td class="paramname">local_file</td><td>Destination local path (overwritten if it already exists). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>EXIT_SUCCESS on success, EXIT_FAILURE on error. </dd></dl>
+
+</div>
+</div>
+<a id="ab76423504607f4f84dfc046e8faf3954" name="ab76423504607f4f84dfc046e8faf3954"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab76423504607f4f84dfc046e8faf3954">&#9670;&#160;</a></span>client_list()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int client_list </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>coord_port</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Query the Coordinator for the list of available files and print them. </p>
+<p><a class="el" href="struct_request.html" title="Parsed representation of a validated control request.">Request</a> the sorted list of available files from the Coordinator and print it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coord_port</td><td>Coordinator TCP port. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>EXIT_SUCCESS on success, EXIT_FAILURE on any error.</dd></dl>
+<p>Query the Coordinator for the list of available files and print them.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coord_port</td><td>Coordinator TCP port. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>EXIT_SUCCESS on success, EXIT_FAILURE on error. </dd></dl>
+
+</div>
+</div>
+<a id="a118ad25726bb586027f0cb6935e468e5" name="a118ad25726bb586027f0cb6935e468e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a118ad25726bb586027f0cb6935e468e5">&#9670;&#160;</a></span>client_put()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int client_put </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>coord_port</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>local_file</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Upload local_file to MiniStore under remote_name. </p>
+<p>Upload a local file to MiniStore under remote_name.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coord_port</td><td>Coordinator TCP port. </td></tr>
+    <tr><td class="paramname">local_file</td><td>Path to the local source file. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Target remote file name in MiniStore. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>EXIT_SUCCESS on success, EXIT_FAILURE on any error.</dd></dl>
+<p>Upload local_file to MiniStore under remote_name.</p>
+<p>Validates remote_name and local file metadata before contacting the Coordinator, requests a target <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> via PUT, and streams the file directly to that <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> in chunks of at most 4096 bytes.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">coord_port</td><td>Coordinator TCP port. </td></tr>
+    <tr><td class="paramname">local_file</td><td>Path to the local file to upload. </td></tr>
+    <tr><td class="paramname">remote_name</td><td>Desired remote name in MiniStore. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>EXIT_SUCCESS on success, EXIT_FAILURE on error. </dd></dl>
+
+</div>
+</div>
 <a id="a2bfaaa43d87f25469a1645f29a956c79" name="a2bfaaa43d87f25469a1645f29a956c79"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2bfaaa43d87f25469a1645f29a956c79">&#9670;&#160;</a></span>connect_tcp()</h2>
 
@@ -154,7 +284,22 @@ int&#160;</td><td class="memItemRight"><b>client_list</b> (uint16_t coord_port)<
       </table>
 </div><div class="memdoc">
 
-<p>Open a TCP IPv4 connection to ip:port. </p>
+<p>Open a TCP/IPv4 connection to ip:port. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ip</td><td>Dotted-quad IPv4 address string (e.g., "127.0.0.1"). </td></tr>
+    <tr><td class="paramname">port</td><td>Destination TCP port in host byte order. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Connected socket file descriptor, or -1 on error.</dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">ip</td><td>Dotted-quad IPv4 address string. </td></tr>
+    <tr><td class="paramname">port</td><td>Destination TCP port. </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section return"><dt>Returns</dt><dd>Connected socket file descriptor, or -1 on failure. </dd></dl>
 
 </div>

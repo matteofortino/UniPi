@@ -1,10 +1,13 @@
 var indexSectionsWithContent =
 {
-  0: "_bcfghimprstv",
+  0: "_bcdefghimprstvw",
   1: "_bfmrstv",
   2: "v",
-  3: "chi",
-  4: "cfghprsv"
+  3: "chis",
+  4: "cdfghimprsvw",
+  5: "cfiprsv",
+  6: "ceip",
+  7: "cipr"
 };
 
 var indexSectionNames =
@@ -13,7 +16,10 @@ var indexSectionNames =
   1: "classes",
   2: "namespaces",
   3: "files",
-  4: "functions"
+  4: "functions",
+  5: "variables",
+  6: "enums",
+  7: "enumvalues"
 };
 
 var indexSectionLabels =
@@ -22,6 +28,9 @@ var indexSectionLabels =
   1: "Data Structures",
   2: "Namespaces",
   3: "Files",
-  4: "Functions"
+  4: "Functions",
+  5: "Variables",
+  6: "Enumerations",
+  7: "Enumerator"
 };
 

@@ -112,9 +112,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('common_8h.html
 </div><!--header-->
 <div class="contents">
 
-<p>commom functions and data structure header file  
+<p>Shared protocol constants, types, and parsing/validation helpers.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<div class="textblock"><code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
 </div>
 <p><a href="common_8h_source.html">Go to the source code of this file.</a></p>
@@ -122,6 +122,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('common_8h.html
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Data Structures</h2></td></tr>
 <tr class="memitem:Request" id="r_Request"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_request.html">Request</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parsed representation of a validated control request.  <a href="struct_request.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -138,59 +139,195 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9" id="r_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9"><td class="memItemLeft"><a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9"></a>enum &#160;</td><td class="memItemRight"><b>IoStatus</b> { <br />
-&#160;&#160;<b>IO_OK</b> = 0
-, <b>IO_EOF</b> = -1
-, <b>IO_ERR</b> = -2
-, <b>IO_LINE_TOO_LONG</b> = -3
+<tr class="memitem:a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9" id="r_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a> { <br />
+&#160;&#160;<a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9aa6b41a08abdf8420fc2b364bd34be652">IO_OK</a> = 0
+, <a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a152fa4fc68e4ce306ce252d8033eb4d8">IO_EOF</a> = -1
+, <a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a797c479165a055a4dc7775b8b6e8630a">IO_ERR</a> = -2
+, <a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a6a52496c4c9a6bd2cc48bd1bf5b8d694">IO_LINE_TOO_LONG</a> = -3
 , <br />
-&#160;&#160;<b>IO_BAD_CHAR</b> = -4
-, <b>IO_BAD_PARAM</b> = -5
+&#160;&#160;<a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a4c4c18a7a9e2cc3b42e01604b0f2eed5">IO_BAD_CHAR</a> = -4
+, <a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a13dc993d5dd6eba9afefb888270226db">IO_BAD_PARAM</a> = -5
 <br />
  }</td></tr>
-<tr class="memitem:acf3b9efa3978a6d6a9fd6d911ec8e737" id="r_acf3b9efa3978a6d6a9fd6d911ec8e737"><td class="memItemLeft"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737" name="acf3b9efa3978a6d6a9fd6d911ec8e737"></a>enum &#160;</td><td class="memItemRight"><b>ProtocolError</b> { <br />
-&#160;&#160;<b>PROTO_OK</b> = 0
-, <b>PROTO_ERR_BAD_REQUEST</b>
-, <b>PROTO_ERR_INVALID_NAME</b>
-, <b>PROTO_ERR_INVALID_SIZE</b>
+<tr class="memdesc:a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Status codes returned by low-level socket and file I/O helpers.  <a href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">More...</a><br /></td></tr>
+<tr class="memitem:acf3b9efa3978a6d6a9fd6d911ec8e737" id="r_acf3b9efa3978a6d6a9fd6d911ec8e737"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> { <br />
+&#160;&#160;<a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737a579bdbc8d58b3dc8d402158a36ff8490">PROTO_OK</a> = 0
+, <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737a567e2c4836b17fc7c436ae9c7464528e">PROTO_ERR_BAD_REQUEST</a>
+, <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737abd31eb5b24134e176688fa80d0f25356">PROTO_ERR_INVALID_NAME</a>
+, <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737a1f37ec2ed8a6cdf2f602cc1692778f51">PROTO_ERR_INVALID_SIZE</a>
 , <br />
-&#160;&#160;<b>PROTO_ERR_INVALID_PORT</b>
-, <b>PROTO_ERR_NO_STORAGE</b>
-, <b>PROTO_ERR_FILE_EXISTS</b>
-, <b>PROTO_ERR_NOT_FOUND</b>
+&#160;&#160;<a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737a5e7a134ea332e9ddee66c555f938653b">PROTO_ERR_INVALID_PORT</a>
+, <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737abbb67240ce07931fb1d415f1af4a682e">PROTO_ERR_NO_STORAGE</a>
+, <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737ae7ed88a8b7d8091b62859ac40e91f75f">PROTO_ERR_FILE_EXISTS</a>
+, <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737af38ff1ca790b286e489f3f1abe9d1bd1">PROTO_ERR_NOT_FOUND</a>
 , <br />
-&#160;&#160;<b>PROTO_ERR_IO</b>
+&#160;&#160;<a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737ae07ac411199e4549b550d138f469f9a5">PROTO_ERR_IO</a>
 <br />
  }</td></tr>
-<tr class="memitem:a2afce0a47a93eee73a314d53e4890153" id="r_a2afce0a47a93eee73a314d53e4890153"><td class="memItemLeft"><a id="a2afce0a47a93eee73a314d53e4890153" name="a2afce0a47a93eee73a314d53e4890153"></a>enum &#160;</td><td class="memItemRight"><b>Command</b> { <br />
-&#160;&#160;<b>CMD_UNKNOWN</b> = -1
-, <b>CMD_REGISTER</b>
-, <b>CMD_STORED</b>
-, <b>CMD_PUT</b>
+<tr class="memdesc:acf3b9efa3978a6d6a9fd6d911ec8e737"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application-level protocol error codes.  <a href="#acf3b9efa3978a6d6a9fd6d911ec8e737">More...</a><br /></td></tr>
+<tr class="memitem:a2afce0a47a93eee73a314d53e4890153" id="r_a2afce0a47a93eee73a314d53e4890153"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a2afce0a47a93eee73a314d53e4890153">Command</a> { <br />
+&#160;&#160;<a class="el" href="#a2afce0a47a93eee73a314d53e4890153a59c51f88aeda3ea6351f01c9c70b9ac7">CMD_UNKNOWN</a> = -1
+, <a class="el" href="#a2afce0a47a93eee73a314d53e4890153a8bf0c0bd99c5e66992fbe791c7d557b0">CMD_REGISTER</a>
+, <a class="el" href="#a2afce0a47a93eee73a314d53e4890153a5c0d6a7958da1b852f2a224c5902634c">CMD_STORED</a>
+, <a class="el" href="#a2afce0a47a93eee73a314d53e4890153a38fa335acc4f2bc115476ffa52d2f804">CMD_PUT</a>
 , <br />
-&#160;&#160;<b>CMD_GET</b>
-, <b>CMD_LIST</b>
-, <b>CMD_UPLOAD</b>
-, <b>CMD_DOWNLOAD</b>
+&#160;&#160;<a class="el" href="#a2afce0a47a93eee73a314d53e4890153a45c21ca83f2e20fbfd255d9c23552b48">CMD_GET</a>
+, <a class="el" href="#a2afce0a47a93eee73a314d53e4890153a3e98c17356a41ea6840cd0241211d99d">CMD_LIST</a>
+, <a class="el" href="#a2afce0a47a93eee73a314d53e4890153a4c0b6f89a5b863c2018575337156e873">CMD_UPLOAD</a>
+, <a class="el" href="#a2afce0a47a93eee73a314d53e4890153ab4b81de3deb1ea7fcc043e2ae34ca91c">CMD_DOWNLOAD</a>
 <br />
  }</td></tr>
+<tr class="memdesc:a2afce0a47a93eee73a314d53e4890153"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supported MiniStore control commands.  <a href="#a2afce0a47a93eee73a314d53e4890153">More...</a><br /></td></tr>
+<tr class="memitem:ac43965384f19d812962428d158d46865" id="r_ac43965384f19d812962428d158d46865"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#ac43965384f19d812962428d158d46865">EndpointRole</a> { <a class="el" href="#ac43965384f19d812962428d158d46865ad0d916eb38a91dfe5cd4842360c97112">ROLE_COORDINATOR_NEW</a>
+, <a class="el" href="#ac43965384f19d812962428d158d46865a590019bd390bdeb6ba24202d32a12b04">ROLE_COORDINATOR_STORAGE</a>
+, <a class="el" href="#ac43965384f19d812962428d158d46865a467f9c025a7eb337e19ed87725726347">ROLE_STORAGE</a>
+ }</td></tr>
+<tr class="memdesc:ac43965384f19d812962428d158d46865"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connection context used to enforce which commands are legal on a socket.  <a href="#ac43965384f19d812962428d158d46865">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a6f8fbe5bf87d3dd01ac7f1c05519acca" id="r_a6f8fbe5bf87d3dd01ac7f1c05519acca"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#a6f8fbe5bf87d3dd01ac7f1c05519acca">split_fields</a> (char *line, char **fields, int *count_out)</td></tr>
+<tr class="memitem:a6f8fbe5bf87d3dd01ac7f1c05519acca" id="r_a6f8fbe5bf87d3dd01ac7f1c05519acca"><td class="memItemLeft"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6f8fbe5bf87d3dd01ac7f1c05519acca">split_fields</a> (char *line, char **fields, int *count_out)</td></tr>
 <tr class="memdesc:a6f8fbe5bf87d3dd01ac7f1c05519acca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split a control line in-place into space-separated fields.  <br /></td></tr>
-<tr class="memitem:ac4f7a430de92a371221c8c32f8e5a7d9" id="r_ac4f7a430de92a371221c8c32f8e5a7d9"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#ac4f7a430de92a371221c8c32f8e5a7d9">validate_remote_name</a> (char *remote_name)</td></tr>
-<tr class="memdesc:ac4f7a430de92a371221c8c32f8e5a7d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if a remote file name satisfies the protocol constraints.  <br /></td></tr>
-<tr class="memitem:aeb978ce3d3096dc05dcd5db27dbab8cb" id="r_aeb978ce3d3096dc05dcd5db27dbab8cb"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aeb978ce3d3096dc05dcd5db27dbab8cb">protocol_error_str</a> (ProtocolError err)</td></tr>
-<tr class="memdesc:aeb978ce3d3096dc05dcd5db27dbab8cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the wire-format error message corresponding to a protocol error code.  <br /></td></tr>
-<tr class="memitem:af5723f12d756f3707c837b181cec175d" id="r_af5723f12d756f3707c837b181cec175d"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#af5723f12d756f3707c837b181cec175d">parse_request</a> (char **fields, int count, <a class="el" href="struct_request.html">Request</a> *out)</td></tr>
-<tr class="memdesc:af5723f12d756f3707c837b181cec175d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse and validate tokenized control-line fields into a <a class="el" href="struct_request.html">Request</a> struct.  <br /></td></tr>
-<tr class="memitem:aaa1e1de967b10fbe0c1aaabfaf385c3e" id="r_aaa1e1de967b10fbe0c1aaabfaf385c3e"><td class="memItemLeft">ProtocolError&#160;</td><td class="memItemRight"><a class="el" href="#aaa1e1de967b10fbe0c1aaabfaf385c3e">parse_port</a> (const char *s, uint16_t *out)</td></tr>
-<tr class="memdesc:aaa1e1de967b10fbe0c1aaabfaf385c3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse and validate a TCP port number in the range 1..65535.  <br /></td></tr>
+<tr class="memitem:aaf5b80367c2dc942dd131d45db1faa04" id="r_aaf5b80367c2dc942dd131d45db1faa04"><td class="memItemLeft"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaf5b80367c2dc942dd131d45db1faa04">validate_remote_name</a> (const char *remote_name)</td></tr>
+<tr class="memdesc:aaf5b80367c2dc942dd131d45db1faa04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a remote file name against protocol rules.  <br /></td></tr>
+<tr class="memitem:aeb978ce3d3096dc05dcd5db27dbab8cb" id="r_aeb978ce3d3096dc05dcd5db27dbab8cb"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="#aeb978ce3d3096dc05dcd5db27dbab8cb">protocol_error_str</a> (<a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> err)</td></tr>
+<tr class="memdesc:aeb978ce3d3096dc05dcd5db27dbab8cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> value to its wire-format error line.  <br /></td></tr>
+<tr class="memitem:a9f3df941b75864ba54341b5920531b97" id="r_a9f3df941b75864ba54341b5920531b97"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a9f3df941b75864ba54341b5920531b97">parse_uint_bounded</a> (const char *s, size_t max_val, size_t *out)</td></tr>
+<tr class="memdesc:a9f3df941b75864ba54341b5920531b97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse an unsigned decimal ASCII integer strictly within [0, max_val].  <br /></td></tr>
+<tr class="memitem:aaa1e1de967b10fbe0c1aaabfaf385c3e" id="r_aaa1e1de967b10fbe0c1aaabfaf385c3e"><td class="memItemLeft"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaa1e1de967b10fbe0c1aaabfaf385c3e">parse_port</a> (const char *s, uint16_t *out)</td></tr>
+<tr class="memdesc:aaa1e1de967b10fbe0c1aaabfaf385c3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse and validate a TCP port in the range 1..65535.  <br /></td></tr>
+<tr class="memitem:a849622a7c571c64018ca447308aaed57" id="r_a849622a7c571c64018ca447308aaed57"><td class="memItemLeft"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a>&#160;</td><td class="memItemRight"><a class="el" href="#a849622a7c571c64018ca447308aaed57">parse_request</a> (char **fields, int count, <a class="el" href="#ac43965384f19d812962428d158d46865">EndpointRole</a> role, <a class="el" href="struct_request.html">Request</a> *out)</td></tr>
+<tr class="memdesc:a849622a7c571c64018ca447308aaed57"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse and validate tokenized fields for a given endpoint role.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>commom functions and data structure header file </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<div class="textblock"><p>Shared protocol constants, types, and parsing/validation helpers. </p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="a2afce0a47a93eee73a314d53e4890153" name="a2afce0a47a93eee73a314d53e4890153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2afce0a47a93eee73a314d53e4890153">&#9670;&#160;</a></span>Command</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a2afce0a47a93eee73a314d53e4890153">Command</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Supported MiniStore control commands. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153a59c51f88aeda3ea6351f01c9c70b9ac7" name="a2afce0a47a93eee73a314d53e4890153a59c51f88aeda3ea6351f01c9c70b9ac7"></a>CMD_UNKNOWN&#160;</td><td class="fielddoc"><p>Unrecognized command. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153a8bf0c0bd99c5e66992fbe791c7d557b0" name="a2afce0a47a93eee73a314d53e4890153a8bf0c0bd99c5e66992fbe791c7d557b0"></a>CMD_REGISTER&#160;</td><td class="fielddoc"><p>REGISTER &lt;storage_port&gt; </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153a5c0d6a7958da1b852f2a224c5902634c" name="a2afce0a47a93eee73a314d53e4890153a5c0d6a7958da1b852f2a224c5902634c"></a>CMD_STORED&#160;</td><td class="fielddoc"><p>STORED &lt;remote_name&gt; &lt;size&gt; </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153a38fa335acc4f2bc115476ffa52d2f804" name="a2afce0a47a93eee73a314d53e4890153a38fa335acc4f2bc115476ffa52d2f804"></a>CMD_PUT&#160;</td><td class="fielddoc"><p>PUT &lt;remote_name&gt; &lt;size&gt; </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153a45c21ca83f2e20fbfd255d9c23552b48" name="a2afce0a47a93eee73a314d53e4890153a45c21ca83f2e20fbfd255d9c23552b48"></a>CMD_GET&#160;</td><td class="fielddoc"><p>GET &lt;remote_name&gt; </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153a3e98c17356a41ea6840cd0241211d99d" name="a2afce0a47a93eee73a314d53e4890153a3e98c17356a41ea6840cd0241211d99d"></a>CMD_LIST&#160;</td><td class="fielddoc"><p>LIST </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153a4c0b6f89a5b863c2018575337156e873" name="a2afce0a47a93eee73a314d53e4890153a4c0b6f89a5b863c2018575337156e873"></a>CMD_UPLOAD&#160;</td><td class="fielddoc"><p>UPLOAD &lt;remote_name&gt; &lt;size&gt; </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2afce0a47a93eee73a314d53e4890153ab4b81de3deb1ea7fcc043e2ae34ca91c" name="a2afce0a47a93eee73a314d53e4890153ab4b81de3deb1ea7fcc043e2ae34ca91c"></a>CMD_DOWNLOAD&#160;</td><td class="fielddoc"><p>DOWNLOAD &lt;remote_name&gt; </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="ac43965384f19d812962428d158d46865" name="ac43965384f19d812962428d158d46865"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac43965384f19d812962428d158d46865">&#9670;&#160;</a></span>EndpointRole</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#ac43965384f19d812962428d158d46865">EndpointRole</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Connection context used to enforce which commands are legal on a socket. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac43965384f19d812962428d158d46865ad0d916eb38a91dfe5cd4842360c97112" name="ac43965384f19d812962428d158d46865ad0d916eb38a91dfe5cd4842360c97112"></a>ROLE_COORDINATOR_NEW&#160;</td><td class="fielddoc"><p>First line on Coordinator: REGISTER, PUT, GET, or LIST. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac43965384f19d812962428d158d46865a590019bd390bdeb6ba24202d32a12b04" name="ac43965384f19d812962428d158d46865a590019bd390bdeb6ba24202d32a12b04"></a>ROLE_COORDINATOR_STORAGE&#160;</td><td class="fielddoc"><p>Registered <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a> connection on Coordinator: STORED only. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac43965384f19d812962428d158d46865a467f9c025a7eb337e19ed87725726347" name="ac43965384f19d812962428d158d46865a467f9c025a7eb337e19ed87725726347"></a>ROLE_STORAGE&#160;</td><td class="fielddoc"><p>Client connection on <a class="el" href="struct_storage.html" title="Represents an active Storage server registered with the Coordinator.">Storage</a>: UPLOAD or DOWNLOAD. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">&#9670;&#160;</a></span>IoStatus</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9">IoStatus</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Status codes returned by low-level socket and file I/O helpers. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9aa6b41a08abdf8420fc2b364bd34be652" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9aa6b41a08abdf8420fc2b364bd34be652"></a>IO_OK&#160;</td><td class="fielddoc"><p>Operation completed successfully. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a152fa4fc68e4ce306ce252d8033eb4d8" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a152fa4fc68e4ce306ce252d8033eb4d8"></a>IO_EOF&#160;</td><td class="fielddoc"><p>Peer closed the connection. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a797c479165a055a4dc7775b8b6e8630a" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a797c479165a055a4dc7775b8b6e8630a"></a>IO_ERR&#160;</td><td class="fielddoc"><p>Underlying send/recv/write error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a6a52496c4c9a6bd2cc48bd1bf5b8d694" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a6a52496c4c9a6bd2cc48bd1bf5b8d694"></a>IO_LINE_TOO_LONG&#160;</td><td class="fielddoc"><p>Control line reached 512 bytes without '<br  />
+'. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a4c4c18a7a9e2cc3b42e01604b0f2eed5" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a4c4c18a7a9e2cc3b42e01604b0f2eed5"></a>IO_BAD_CHAR&#160;</td><td class="fielddoc"><p>Control line contained a non-printable or non-ASCII byte. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a13dc993d5dd6eba9afefb888270226db" name="a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a13dc993d5dd6eba9afefb888270226db"></a>IO_BAD_PARAM&#160;</td><td class="fielddoc"><p>Invalid buffer or capacity argument. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="acf3b9efa3978a6d6a9fd6d911ec8e737" name="acf3b9efa3978a6d6a9fd6d911ec8e737"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf3b9efa3978a6d6a9fd6d911ec8e737">&#9670;&#160;</a></span>ProtocolError</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Application-level protocol error codes. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737a579bdbc8d58b3dc8d402158a36ff8490" name="acf3b9efa3978a6d6a9fd6d911ec8e737a579bdbc8d58b3dc8d402158a36ff8490"></a>PROTO_OK&#160;</td><td class="fielddoc"><p>No error. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737a567e2c4836b17fc7c436ae9c7464528e" name="acf3b9efa3978a6d6a9fd6d911ec8e737a567e2c4836b17fc7c436ae9c7464528e"></a>PROTO_ERR_BAD_REQUEST&#160;</td><td class="fielddoc"><p>"ERR BAD_REQUEST\n" </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737abd31eb5b24134e176688fa80d0f25356" name="acf3b9efa3978a6d6a9fd6d911ec8e737abd31eb5b24134e176688fa80d0f25356"></a>PROTO_ERR_INVALID_NAME&#160;</td><td class="fielddoc"><p>"ERR INVALID_NAME\n" </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737a1f37ec2ed8a6cdf2f602cc1692778f51" name="acf3b9efa3978a6d6a9fd6d911ec8e737a1f37ec2ed8a6cdf2f602cc1692778f51"></a>PROTO_ERR_INVALID_SIZE&#160;</td><td class="fielddoc"><p>"ERR INVALID_SIZE\n" </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737a5e7a134ea332e9ddee66c555f938653b" name="acf3b9efa3978a6d6a9fd6d911ec8e737a5e7a134ea332e9ddee66c555f938653b"></a>PROTO_ERR_INVALID_PORT&#160;</td><td class="fielddoc"><p>"ERR INVALID_PORT\n" </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737abbb67240ce07931fb1d415f1af4a682e" name="acf3b9efa3978a6d6a9fd6d911ec8e737abbb67240ce07931fb1d415f1af4a682e"></a>PROTO_ERR_NO_STORAGE&#160;</td><td class="fielddoc"><p>"ERR NO_STORAGE\n" </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737ae7ed88a8b7d8091b62859ac40e91f75f" name="acf3b9efa3978a6d6a9fd6d911ec8e737ae7ed88a8b7d8091b62859ac40e91f75f"></a>PROTO_ERR_FILE_EXISTS&#160;</td><td class="fielddoc"><p>"ERR FILE_EXISTS\n" </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737af38ff1ca790b286e489f3f1abe9d1bd1" name="acf3b9efa3978a6d6a9fd6d911ec8e737af38ff1ca790b286e489f3f1abe9d1bd1"></a>PROTO_ERR_NOT_FOUND&#160;</td><td class="fielddoc"><p>"ERR NOT_FOUND\n" </p>
+</td></tr>
+<tr><td class="fieldname"><a id="acf3b9efa3978a6d6a9fd6d911ec8e737ae07ac411199e4549b550d138f469f9a5" name="acf3b9efa3978a6d6a9fd6d911ec8e737ae07ac411199e4549b550d138f469f9a5"></a>PROTO_ERR_IO&#160;</td><td class="fielddoc"><p>"ERR IO\n" </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aaa1e1de967b10fbe0c1aaabfaf385c3e" name="aaa1e1de967b10fbe0c1aaabfaf385c3e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa1e1de967b10fbe0c1aaabfaf385c3e">&#9670;&#160;</a></span>parse_port()</h2>
 
@@ -198,7 +335,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError parse_port </td>
+          <td class="memname"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> parse_port </td>
           <td>(</td>
           <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
@@ -210,7 +347,17 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Parse and validate a TCP port number in the range 1..65535. </p>
+<p>Parse and validate a TCP port in the range 1..65535. </p>
+<p>Parse and validate a TCP port number in the range 1..65535.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>Null-terminated decimal string. </td></tr>
+    <tr><td class="paramname">out</td><td>Output pointer receiving the parsed port on success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, PROTO_ERR_INVALID_PORT otherwise.</dd></dl>
+<p>Parse and validate a TCP port in the range 1..65535.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">s</td><td>Null-terminated decimal string representing the port. </td></tr>
@@ -222,14 +369,14 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="af5723f12d756f3707c837b181cec175d" name="af5723f12d756f3707c837b181cec175d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af5723f12d756f3707c837b181cec175d">&#9670;&#160;</a></span>parse_request()</h2>
+<a id="a849622a7c571c64018ca447308aaed57" name="a849622a7c571c64018ca447308aaed57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a849622a7c571c64018ca447308aaed57">&#9670;&#160;</a></span>parse_request()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError parse_request </td>
+          <td class="memname"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> parse_request </td>
           <td>(</td>
           <td class="paramtype">char **</td>          <td class="paramname"><span class="paramname"><em>fields</em></span>, </td>
         </tr>
@@ -241,22 +388,90 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="#ac43965384f19d812962428d158d46865">EndpointRole</a></td>          <td class="paramname"><span class="paramname"><em>role</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="struct_request.html">Request</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Parse and validate tokenized control-line fields into a <a class="el" href="struct_request.html">Request</a> struct. </p>
-<p>Checks command validity, field count, remote name, port, and size in the protocol-mandated error precedence order.</p>
+<p>Parse and validate tokenized fields for a given endpoint role. </p>
+<p>Parse and validate tokenized control-line fields into a <a class="el" href="struct_request.html" title="Parsed representation of a validated control request.">Request</a> struct.</p>
+<p>Checks command eligibility for the endpoint role first (returning PROTO_ERR_BAD_REQUEST if disallowed), then field count, remote name, and numeric arguments in the protocol-mandated error precedence order.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fields</td><td>Array of null-terminated field strings produced by <a class="el" href="common_8c.html#a6f8fbe5bf87d3dd01ac7f1c05519acca" title="Split a control line in-place into space-separated fields.">split_fields()</a>. </td></tr>
-    <tr><td class="paramname">count</td><td>Number of fields in the array. </td></tr>
-    <tr><td class="paramname">out</td><td>Output pointer to the <a class="el" href="struct_request.html">Request</a> structure to populate. </td></tr>
+    <tr><td class="paramname">fields</td><td>Array of null-terminated field strings from <a class="el" href="#a6f8fbe5bf87d3dd01ac7f1c05519acca" title="Split a control line in-place into space-separated fields.">split_fields()</a>. </td></tr>
+    <tr><td class="paramname">count</td><td>Number of tokens in fields. </td></tr>
+    <tr><td class="paramname">role</td><td>Connection role restricting which commands are accepted. </td></tr>
+    <tr><td class="paramname">out</td><td>Output <a class="el" href="struct_request.html" title="Parsed representation of a validated control request.">Request</a> structure populated on success. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or the first applicable ProtocolError code. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or the first applicable <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a>.</dd></dl>
+<p>Parse and validate tokenized fields for a given endpoint role.</p>
+<p>Enforces endpoint role eligibility before argument checks so commands belonging to another entity always produce ERR BAD_REQUEST.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fields</td><td>Array of null-terminated field strings produced by <a class="el" href="#a6f8fbe5bf87d3dd01ac7f1c05519acca" title="Split a control line in-place into space-separated fields.">split_fields()</a>. </td></tr>
+    <tr><td class="paramname">count</td><td>Number of fields in the array. </td></tr>
+    <tr><td class="paramname">role</td><td>Endpoint role restricting valid commands on this connection. </td></tr>
+    <tr><td class="paramname">out</td><td>Output pointer to the <a class="el" href="struct_request.html" title="Parsed representation of a validated control request.">Request</a> structure to populate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, or the first applicable <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code. </dd></dl>
+
+</div>
+</div>
+<a id="a9f3df941b75864ba54341b5920531b97" name="a9f3df941b75864ba54341b5920531b97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f3df941b75864ba54341b5920531b97">&#9670;&#160;</a></span>parse_uint_bounded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int parse_uint_bounded </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_val</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parse an unsigned decimal ASCII integer strictly within [0, max_val]. </p>
+<p>Parse an unsigned decimal ASCII integer bounded by a maximum value.</p>
+<p>Accepts only ASCII digits '0'-'9' with no sign or whitespace.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>Null-terminated decimal string. </td></tr>
+    <tr><td class="paramname">max_val</td><td>Maximum allowed value (inclusive). </td></tr>
+    <tr><td class="paramname">out</td><td>Output pointer receiving the parsed integer on success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on invalid format or overflow.</dd></dl>
+<p>Parse an unsigned decimal ASCII integer strictly within [0, max_val].</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">s</td><td>Null-terminated decimal string containing only digits '0'-'9'. </td></tr>
+    <tr><td class="paramname">max_val</td><td>Maximum allowed value (inclusive). </td></tr>
+    <tr><td class="paramname">out</td><td>Output pointer receiving the parsed integer on success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if empty, non-digit, or exceeding max_val. </dd></dl>
 
 </div>
 </div>
@@ -269,20 +484,30 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">const char * protocol_error_str </td>
           <td>(</td>
-          <td class="paramtype">ProtocolError</td>          <td class="paramname"><span class="paramname"><em>err</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a></td>          <td class="paramname"><span class="paramname"><em>err</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Return the wire-format error message corresponding to a protocol error code. </p>
+<p>Convert a <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> value to its wire-format error line. </p>
+<p>Return the wire-format error line corresponding to a protocol error code.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">err</td><td>ProtocolError code to convert. </td></tr>
+    <tr><td class="paramname">err</td><td><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Null-terminated protocol error string ending with '<br  />
+<dl class="section return"><dt>Returns</dt><dd>Null-terminated string ending with '<br  />
+', or "" for PROTO_OK.</dd></dl>
+<p>Convert a <a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> value to its wire-format error line.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">err</td><td><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737" title="Application-level protocol error codes.">ProtocolError</a> code to convert. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Null-terminated error string ending with '<br  />
 ', or "" for PROTO_OK/unknown. </dd></dl>
 
 </div>
@@ -294,7 +519,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError split_fields </td>
+          <td class="memname"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> split_fields </td>
           <td>(</td>
           <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
         </tr>
@@ -312,6 +537,16 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Split a control line in-place into space-separated fields. </p>
+<p>Rejects empty lines, leading/trailing/multiple spaces, non-printable ASCII characters, and lines exceeding MAX_FIELDS tokens.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">line</td><td>Null-terminated line buffer (modified in place). </td></tr>
+    <tr><td class="paramname">fields</td><td>Output array of pointers to each token (size at least MAX_FIELDS). </td></tr>
+    <tr><td class="paramname">count_out</td><td>Output pointer receiving the number of parsed fields. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK on success, PROTO_ERR_BAD_REQUEST otherwise.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">line</td><td>Null-terminated line buffer (modified in place). </td></tr>
@@ -324,22 +559,30 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ac4f7a430de92a371221c8c32f8e5a7d9" name="ac4f7a430de92a371221c8c32f8e5a7d9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac4f7a430de92a371221c8c32f8e5a7d9">&#9670;&#160;</a></span>validate_remote_name()</h2>
+<a id="aaf5b80367c2dc942dd131d45db1faa04" name="aaf5b80367c2dc942dd131d45db1faa04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf5b80367c2dc942dd131d45db1faa04">&#9670;&#160;</a></span>validate_remote_name()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">ProtocolError validate_remote_name </td>
+          <td class="memname"><a class="el" href="#acf3b9efa3978a6d6a9fd6d911ec8e737">ProtocolError</a> validate_remote_name </td>
           <td>(</td>
-          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span></td><td>)</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>remote_name</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Check if a remote file name satisfies the protocol constraints. </p>
+<p>Validate a remote file name against protocol rules. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">remote_name</td><td>Null-terminated remote file name. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>PROTO_OK if valid, PROTO_ERR_INVALID_NAME otherwise.</dd></dl>
+<p>Allowed characters: [A-Za-z0-9._-], length 1..64. Disallowed: ".", any substring "..", and suffix ".part".</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">remote_name</td><td>Null-terminated remote file name to validate. </td></tr>

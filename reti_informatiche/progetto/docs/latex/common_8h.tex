@@ -2,16 +2,16 @@
 \hypertarget{common_8h}{}\label{common_8h}\index{common/common.h@{common/common.h}}
 
 
-commom functions and data structure header file  
+Shared protocol constants, types, and parsing/\+validation helpers.  
 
 
-{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$stddef.\+h$>$}\newline
 {\ttfamily \+\#include $<$stdint.\+h$>$}\newline
 \doxysubsubsection*{Data Structures}
 \begin{DoxyCompactItemize}
 \item 
 struct \doxymbox{\hyperlink{struct_request}{Request}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Parsed representation of a validated control request. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Macros}
 \begin{DoxyCompactItemize}
 \item 
@@ -33,63 +33,277 @@ struct \doxymbox{\hyperlink{struct_request}{Request}}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9} 
-enum {\bfseries Io\+Status} \{ \newline
-{\bfseries IO\+\_\+\+OK} = 0
-, {\bfseries IO\+\_\+\+EOF} = -\/1
-, {\bfseries IO\+\_\+\+ERR} = -\/2
-, {\bfseries IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG} = -\/3
+enum \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} \{ \newline
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9aa6b41a08abdf8420fc2b364bd34be652}{IO\+\_\+\+OK}} = 0
+, \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a152fa4fc68e4ce306ce252d8033eb4d8}{IO\+\_\+\+EOF}} = -\/1
+, \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a797c479165a055a4dc7775b8b6e8630a}{IO\+\_\+\+ERR}} = -\/2
+, \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a6a52496c4c9a6bd2cc48bd1bf5b8d694}{IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG}} = -\/3
 , \newline
-{\bfseries IO\+\_\+\+BAD\+\_\+\+CHAR} = -\/4
-, {\bfseries IO\+\_\+\+BAD\+\_\+\+PARAM} = -\/5
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a4c4c18a7a9e2cc3b42e01604b0f2eed5}{IO\+\_\+\+BAD\+\_\+\+CHAR}} = -\/4
+, \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a13dc993d5dd6eba9afefb888270226db}{IO\+\_\+\+BAD\+\_\+\+PARAM}} = -\/5
  \}
-\item 
-\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737} 
-enum {\bfseries Protocol\+Error} \{ \newline
-{\bfseries PROTO\+\_\+\+OK} = 0
-, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST}
-, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+NAME}
-, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+SIZE}
+\begin{DoxyCompactList}\small\item\em Status codes returned by low-\/level socket and file I/\+O helpers. \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \{ \newline
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a579bdbc8d58b3dc8d402158a36ff8490}{PROTO\+\_\+\+OK}} = 0
+, \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a567e2c4836b17fc7c436ae9c7464528e}{PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST}}
+, \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abd31eb5b24134e176688fa80d0f25356}{PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+NAME}}
+, \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a1f37ec2ed8a6cdf2f602cc1692778f51}{PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+SIZE}}
 , \newline
-{\bfseries PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+PORT}
-, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+NO\+\_\+\+STORAGE}
-, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+FILE\+\_\+\+EXISTS}
-, {\bfseries PROTO\+\_\+\+ERR\+\_\+\+NOT\+\_\+\+FOUND}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a5e7a134ea332e9ddee66c555f938653b}{PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+PORT}}
+, \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abbb67240ce07931fb1d415f1af4a682e}{PROTO\+\_\+\+ERR\+\_\+\+NO\+\_\+\+STORAGE}}
+, \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae7ed88a8b7d8091b62859ac40e91f75f}{PROTO\+\_\+\+ERR\+\_\+\+FILE\+\_\+\+EXISTS}}
+, \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737af38ff1ca790b286e489f3f1abe9d1bd1}{PROTO\+\_\+\+ERR\+\_\+\+NOT\+\_\+\+FOUND}}
 , \newline
-{\bfseries PROTO\+\_\+\+ERR\+\_\+\+IO}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae07ac411199e4549b550d138f469f9a5}{PROTO\+\_\+\+ERR\+\_\+\+IO}}
  \}
-\item 
-\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153}\label{common_8h_a2afce0a47a93eee73a314d53e4890153} 
-enum {\bfseries Command} \{ \newline
-{\bfseries CMD\+\_\+\+UNKNOWN} = -\/1
-, {\bfseries CMD\+\_\+\+REGISTER}
-, {\bfseries CMD\+\_\+\+STORED}
-, {\bfseries CMD\+\_\+\+PUT}
+\begin{DoxyCompactList}\small\item\em Application-\/level protocol error codes. \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153}{Command}} \{ \newline
+\doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a59c51f88aeda3ea6351f01c9c70b9ac7}{CMD\+\_\+\+UNKNOWN}} = -\/1
+, \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a8bf0c0bd99c5e66992fbe791c7d557b0}{CMD\+\_\+\+REGISTER}}
+, \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a5c0d6a7958da1b852f2a224c5902634c}{CMD\+\_\+\+STORED}}
+, \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a38fa335acc4f2bc115476ffa52d2f804}{CMD\+\_\+\+PUT}}
 , \newline
-{\bfseries CMD\+\_\+\+GET}
-, {\bfseries CMD\+\_\+\+LIST}
-, {\bfseries CMD\+\_\+\+UPLOAD}
-, {\bfseries CMD\+\_\+\+DOWNLOAD}
+\doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a45c21ca83f2e20fbfd255d9c23552b48}{CMD\+\_\+\+GET}}
+, \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a3e98c17356a41ea6840cd0241211d99d}{CMD\+\_\+\+LIST}}
+, \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153a4c0b6f89a5b863c2018575337156e873}{CMD\+\_\+\+UPLOAD}}
+, \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153ab4b81de3deb1ea7fcc043e2ae34ca91c}{CMD\+\_\+\+DOWNLOAD}}
  \}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Supported Mini\+Store control commands. \end{DoxyCompactList}\item 
+enum \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865}{Endpoint\+Role}} \{ \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865ad0d916eb38a91dfe5cd4842360c97112}{ROLE\+\_\+\+COORDINATOR\+\_\+\+NEW}}
+, \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865a590019bd390bdeb6ba24202d32a12b04}{ROLE\+\_\+\+COORDINATOR\+\_\+\+STORAGE}}
+, \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865a467f9c025a7eb337e19ed87725726347}{ROLE\+\_\+\+STORAGE}}
+ \}
+\begin{DoxyCompactList}\small\item\em Connection context used to enforce which commands are legal on a socket. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-Protocol\+Error \doxymbox{\hyperlink{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields}} (char \texorpdfstring{$\ast$}{*}line, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int \texorpdfstring{$\ast$}{*}count\+\_\+out)
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields}} (char \texorpdfstring{$\ast$}{*}line, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int \texorpdfstring{$\ast$}{*}count\+\_\+out)
 \begin{DoxyCompactList}\small\item\em Split a control line in-\/place into space-\/separated fields. \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{common_8h_ac4f7a430de92a371221c8c32f8e5a7d9}{validate\+\_\+remote\+\_\+name}} (char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
-\begin{DoxyCompactList}\small\item\em Check if a remote file name satisfies the protocol constraints. \end{DoxyCompactList}\item 
-const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb}{protocol\+\_\+error\+\_\+str}} (Protocol\+Error err)
-\begin{DoxyCompactList}\small\item\em Return the wire-\/format error message corresponding to a protocol error code. \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{common_8h_af5723f12d756f3707c837b181cec175d}{parse\+\_\+request}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int count, \doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}out)
-\begin{DoxyCompactList}\small\item\em Parse and validate tokenized control-\/line fields into a \doxylink{struct_request}{Request} struct. \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e}{parse\+\_\+port}} (const char \texorpdfstring{$\ast$}{*}s, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out)
-\begin{DoxyCompactList}\small\item\em Parse and validate a TCP port number in the range 1..65535. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{common_8h_aaf5b80367c2dc942dd131d45db1faa04}{validate\+\_\+remote\+\_\+name}} (const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Validate a remote file name against protocol rules. \end{DoxyCompactList}\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb}{protocol\+\_\+error\+\_\+str}} (\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} err)
+\begin{DoxyCompactList}\small\item\em Convert a \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} value to its wire-\/format error line. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{common_8h_a9f3df941b75864ba54341b5920531b97}{parse\+\_\+uint\+\_\+bounded}} (const char \texorpdfstring{$\ast$}{*}s, size\+\_\+t max\+\_\+val, size\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Parse an unsigned decimal ASCII integer strictly within \+[0, max\+\_\+val]. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e}{parse\+\_\+port}} (const char \texorpdfstring{$\ast$}{*}s, uint16\+\_\+t \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Parse and validate a TCP port in the range 1..65535. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{common_8h_a849622a7c571c64018ca447308aaed57}{parse\+\_\+request}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}fields, int count, \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865}{Endpoint\+Role}} role, \doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}out)
+\begin{DoxyCompactList}\small\item\em Parse and validate tokenized fields for a given endpoint role. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-commom functions and data structure header file 
+Shared protocol constants, types, and parsing/\+validation helpers. 
 
+
+
+\label{common_8h_doc-enum-members}
+\Hypertarget{common_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153}\index{common.h@{common.h}!Command@{Command}}
+\index{Command@{Command}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{Command}{Command}}
+{\footnotesize\ttfamily \label{common_8h_a2afce0a47a93eee73a314d53e4890153} 
+enum \doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153}{Command}}}
+
+
+
+Supported Mini\+Store control commands. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_UNKNOWN@{CMD\_UNKNOWN}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_UNKNOWN@{CMD\_UNKNOWN}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153a59c51f88aeda3ea6351f01c9c70b9ac7}\label{common_8h_a2afce0a47a93eee73a314d53e4890153a59c51f88aeda3ea6351f01c9c70b9ac7} 
+CMD\+\_\+\+UNKNOWN&Unrecognized command. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_REGISTER@{CMD\_REGISTER}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_REGISTER@{CMD\_REGISTER}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153a8bf0c0bd99c5e66992fbe791c7d557b0}\label{common_8h_a2afce0a47a93eee73a314d53e4890153a8bf0c0bd99c5e66992fbe791c7d557b0} 
+CMD\+\_\+\+REGISTER&REGISTER $<$storage\+\_\+port$>$ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_STORED@{CMD\_STORED}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_STORED@{CMD\_STORED}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153a5c0d6a7958da1b852f2a224c5902634c}\label{common_8h_a2afce0a47a93eee73a314d53e4890153a5c0d6a7958da1b852f2a224c5902634c} 
+CMD\+\_\+\+STORED&STORED $<$remote\+\_\+name$>$ $<$size$>$ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_PUT@{CMD\_PUT}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_PUT@{CMD\_PUT}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153a38fa335acc4f2bc115476ffa52d2f804}\label{common_8h_a2afce0a47a93eee73a314d53e4890153a38fa335acc4f2bc115476ffa52d2f804} 
+CMD\+\_\+\+PUT&PUT $<$remote\+\_\+name$>$ $<$size$>$ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_GET@{CMD\_GET}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_GET@{CMD\_GET}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153a45c21ca83f2e20fbfd255d9c23552b48}\label{common_8h_a2afce0a47a93eee73a314d53e4890153a45c21ca83f2e20fbfd255d9c23552b48} 
+CMD\+\_\+\+GET&GET $<$remote\+\_\+name$>$ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_LIST@{CMD\_LIST}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_LIST@{CMD\_LIST}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153a3e98c17356a41ea6840cd0241211d99d}\label{common_8h_a2afce0a47a93eee73a314d53e4890153a3e98c17356a41ea6840cd0241211d99d} 
+CMD\+\_\+\+LIST&LIST \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_UPLOAD@{CMD\_UPLOAD}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_UPLOAD@{CMD\_UPLOAD}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153a4c0b6f89a5b863c2018575337156e873}\label{common_8h_a2afce0a47a93eee73a314d53e4890153a4c0b6f89a5b863c2018575337156e873} 
+CMD\+\_\+\+UPLOAD&UPLOAD $<$remote\+\_\+name$>$ $<$size$>$ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CMD\_DOWNLOAD@{CMD\_DOWNLOAD}!common.h@{common.h}}
+\index{common.h@{common.h}!CMD\_DOWNLOAD@{CMD\_DOWNLOAD}}
+}\Hypertarget{common_8h_a2afce0a47a93eee73a314d53e4890153ab4b81de3deb1ea7fcc043e2ae34ca91c}\label{common_8h_a2afce0a47a93eee73a314d53e4890153ab4b81de3deb1ea7fcc043e2ae34ca91c} 
+CMD\+\_\+\+DOWNLOAD&DOWNLOAD $<$remote\+\_\+name$>$ \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{common_8h_ac43965384f19d812962428d158d46865}\index{common.h@{common.h}!EndpointRole@{EndpointRole}}
+\index{EndpointRole@{EndpointRole}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{EndpointRole}{EndpointRole}}
+{\footnotesize\ttfamily \label{common_8h_ac43965384f19d812962428d158d46865} 
+enum \doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865}{Endpoint\+Role}}}
+
+
+
+Connection context used to enforce which commands are legal on a socket. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ROLE\_COORDINATOR\_NEW@{ROLE\_COORDINATOR\_NEW}!common.h@{common.h}}
+\index{common.h@{common.h}!ROLE\_COORDINATOR\_NEW@{ROLE\_COORDINATOR\_NEW}}
+}\Hypertarget{common_8h_ac43965384f19d812962428d158d46865ad0d916eb38a91dfe5cd4842360c97112}\label{common_8h_ac43965384f19d812962428d158d46865ad0d916eb38a91dfe5cd4842360c97112} 
+ROLE\+\_\+\+COORDINATOR\+\_\+\+NEW&First line on Coordinator: REGISTER, PUT, GET, or LIST. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ROLE\_COORDINATOR\_STORAGE@{ROLE\_COORDINATOR\_STORAGE}!common.h@{common.h}}
+\index{common.h@{common.h}!ROLE\_COORDINATOR\_STORAGE@{ROLE\_COORDINATOR\_STORAGE}}
+}\Hypertarget{common_8h_ac43965384f19d812962428d158d46865a590019bd390bdeb6ba24202d32a12b04}\label{common_8h_ac43965384f19d812962428d158d46865a590019bd390bdeb6ba24202d32a12b04} 
+ROLE\+\_\+\+COORDINATOR\+\_\+\+STORAGE&Registered \doxylink{struct_storage}{Storage} connection on Coordinator: STORED only. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ROLE\_STORAGE@{ROLE\_STORAGE}!common.h@{common.h}}
+\index{common.h@{common.h}!ROLE\_STORAGE@{ROLE\_STORAGE}}
+}\Hypertarget{common_8h_ac43965384f19d812962428d158d46865a467f9c025a7eb337e19ed87725726347}\label{common_8h_ac43965384f19d812962428d158d46865a467f9c025a7eb337e19ed87725726347} 
+ROLE\+\_\+\+STORAGE&Client connection on \doxylink{struct_storage}{Storage}: UPLOAD or DOWNLOAD. \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}\index{common.h@{common.h}!IoStatus@{IoStatus}}
+\index{IoStatus@{IoStatus}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{IoStatus}{IoStatus}}
+{\footnotesize\ttfamily \label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9} 
+enum \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}}}
+
+
+
+Status codes returned by low-\/level socket and file I/\+O helpers. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IO\_OK@{IO\_OK}!common.h@{common.h}}
+\index{common.h@{common.h}!IO\_OK@{IO\_OK}}
+}\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9aa6b41a08abdf8420fc2b364bd34be652}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9aa6b41a08abdf8420fc2b364bd34be652} 
+IO\+\_\+\+OK&Operation completed successfully. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IO\_EOF@{IO\_EOF}!common.h@{common.h}}
+\index{common.h@{common.h}!IO\_EOF@{IO\_EOF}}
+}\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a152fa4fc68e4ce306ce252d8033eb4d8}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a152fa4fc68e4ce306ce252d8033eb4d8} 
+IO\+\_\+\+EOF&Peer closed the connection. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IO\_ERR@{IO\_ERR}!common.h@{common.h}}
+\index{common.h@{common.h}!IO\_ERR@{IO\_ERR}}
+}\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a797c479165a055a4dc7775b8b6e8630a}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a797c479165a055a4dc7775b8b6e8630a} 
+IO\+\_\+\+ERR&Underlying send/\+recv/\+write error. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IO\_LINE\_TOO\_LONG@{IO\_LINE\_TOO\_LONG}!common.h@{common.h}}
+\index{common.h@{common.h}!IO\_LINE\_TOO\_LONG@{IO\_LINE\_TOO\_LONG}}
+}\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a6a52496c4c9a6bd2cc48bd1bf5b8d694}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a6a52496c4c9a6bd2cc48bd1bf5b8d694} 
+IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG&Control line reached 512 bytes without \textquotesingle{}~\newline
+\textquotesingle{}. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IO\_BAD\_CHAR@{IO\_BAD\_CHAR}!common.h@{common.h}}
+\index{common.h@{common.h}!IO\_BAD\_CHAR@{IO\_BAD\_CHAR}}
+}\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a4c4c18a7a9e2cc3b42e01604b0f2eed5}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a4c4c18a7a9e2cc3b42e01604b0f2eed5} 
+IO\+\_\+\+BAD\+\_\+\+CHAR&Control line contained a non-\/printable or non-\/\+ASCII byte. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{IO\_BAD\_PARAM@{IO\_BAD\_PARAM}!common.h@{common.h}}
+\index{common.h@{common.h}!IO\_BAD\_PARAM@{IO\_BAD\_PARAM}}
+}\Hypertarget{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a13dc993d5dd6eba9afefb888270226db}\label{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9a13dc993d5dd6eba9afefb888270226db} 
+IO\+\_\+\+BAD\+\_\+\+PARAM&Invalid buffer or capacity argument. \\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}\index{common.h@{common.h}!ProtocolError@{ProtocolError}}
+\index{ProtocolError@{ProtocolError}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{ProtocolError}{ProtocolError}}
+{\footnotesize\ttfamily \label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737} 
+enum \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}}}
+
+
+
+Application-\/level protocol error codes. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_OK@{PROTO\_OK}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_OK@{PROTO\_OK}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a579bdbc8d58b3dc8d402158a36ff8490}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a579bdbc8d58b3dc8d402158a36ff8490} 
+PROTO\+\_\+\+OK&No error. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_BAD\_REQUEST@{PROTO\_ERR\_BAD\_REQUEST}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_BAD\_REQUEST@{PROTO\_ERR\_BAD\_REQUEST}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a567e2c4836b17fc7c436ae9c7464528e}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a567e2c4836b17fc7c436ae9c7464528e} 
+PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST&"{}\+ERR BAD\+\_\+\+REQUEST\textbackslash{}n"{} \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_INVALID\_NAME@{PROTO\_ERR\_INVALID\_NAME}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_INVALID\_NAME@{PROTO\_ERR\_INVALID\_NAME}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abd31eb5b24134e176688fa80d0f25356}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abd31eb5b24134e176688fa80d0f25356} 
+PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+NAME&"{}\+ERR INVALID\+\_\+\+NAME\textbackslash{}n"{} \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_INVALID\_SIZE@{PROTO\_ERR\_INVALID\_SIZE}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_INVALID\_SIZE@{PROTO\_ERR\_INVALID\_SIZE}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a1f37ec2ed8a6cdf2f602cc1692778f51}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a1f37ec2ed8a6cdf2f602cc1692778f51} 
+PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+SIZE&"{}\+ERR INVALID\+\_\+\+SIZE\textbackslash{}n"{} \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_INVALID\_PORT@{PROTO\_ERR\_INVALID\_PORT}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_INVALID\_PORT@{PROTO\_ERR\_INVALID\_PORT}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a5e7a134ea332e9ddee66c555f938653b}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737a5e7a134ea332e9ddee66c555f938653b} 
+PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+PORT&"{}\+ERR INVALID\+\_\+\+PORT\textbackslash{}n"{} \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_NO\_STORAGE@{PROTO\_ERR\_NO\_STORAGE}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_NO\_STORAGE@{PROTO\_ERR\_NO\_STORAGE}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abbb67240ce07931fb1d415f1af4a682e}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737abbb67240ce07931fb1d415f1af4a682e} 
+PROTO\+\_\+\+ERR\+\_\+\+NO\+\_\+\+STORAGE&"{}\+ERR NO\+\_\+\+STORAGE\textbackslash{}n"{} \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_FILE\_EXISTS@{PROTO\_ERR\_FILE\_EXISTS}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_FILE\_EXISTS@{PROTO\_ERR\_FILE\_EXISTS}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae7ed88a8b7d8091b62859ac40e91f75f}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae7ed88a8b7d8091b62859ac40e91f75f} 
+PROTO\+\_\+\+ERR\+\_\+\+FILE\+\_\+\+EXISTS&"{}\+ERR FILE\+\_\+\+EXISTS\textbackslash{}n"{} \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_NOT\_FOUND@{PROTO\_ERR\_NOT\_FOUND}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_NOT\_FOUND@{PROTO\_ERR\_NOT\_FOUND}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737af38ff1ca790b286e489f3f1abe9d1bd1}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737af38ff1ca790b286e489f3f1abe9d1bd1} 
+PROTO\+\_\+\+ERR\+\_\+\+NOT\+\_\+\+FOUND&"{}\+ERR NOT\+\_\+\+FOUND\textbackslash{}n"{} \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PROTO\_ERR\_IO@{PROTO\_ERR\_IO}!common.h@{common.h}}
+\index{common.h@{common.h}!PROTO\_ERR\_IO@{PROTO\_ERR\_IO}}
+}\Hypertarget{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae07ac411199e4549b550d138f469f9a5}\label{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737ae07ac411199e4549b550d138f469f9a5} 
+PROTO\+\_\+\+ERR\+\_\+\+IO&"{}\+ERR IO\textbackslash{}n"{} \\
+\hline
+
+\end{DoxyEnumFields}
 
 
 \label{common_8h_doc-func-members}
@@ -99,11 +313,25 @@ commom functions and data structure header file
 \index{parse\_port@{parse\_port}!common.h@{common.h}}
 \doxysubsubsection{\texorpdfstring{parse\_port()}{parse\_port()}}
 {\footnotesize\ttfamily \label{common_8h_aaa1e1de967b10fbe0c1aaabfaf385c3e} 
-Protocol\+Error parse\+\_\+port (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} parse\+\_\+port (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
 
 
 
-Parse and validate a TCP port number in the range 1..65535. 
+Parse and validate a TCP port in the range 1..65535. 
+
+Parse and validate a TCP port number in the range 1..65535.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Null-\/terminated decimal string. \\
+\hline
+{\em out} & Output pointer receiving the parsed port on success. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+PORT otherwise.
+\end{DoxyReturn}
+Parse and validate a TCP port in the range 1..65535.
 
 
 \begin{DoxyParams}{Parameters}
@@ -115,59 +343,148 @@ Parse and validate a TCP port number in the range 1..65535.
 \begin{DoxyReturn}{Returns}
 PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+PORT otherwise. 
 \end{DoxyReturn}
-\Hypertarget{common_8h_af5723f12d756f3707c837b181cec175d}\index{common.h@{common.h}!parse\_request@{parse\_request}}
+\Hypertarget{common_8h_a849622a7c571c64018ca447308aaed57}\index{common.h@{common.h}!parse\_request@{parse\_request}}
 \index{parse\_request@{parse\_request}!common.h@{common.h}}
 \doxysubsubsection{\texorpdfstring{parse\_request()}{parse\_request()}}
-{\footnotesize\ttfamily \label{common_8h_af5723f12d756f3707c837b181cec175d} 
-Protocol\+Error parse\+\_\+request (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{fields}{, }\item[{int}]{count}{, }\item[{\doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{common_8h_a849622a7c571c64018ca447308aaed57} 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} parse\+\_\+request (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{fields}{, }\item[{int}]{count}{, }\item[{\doxymbox{\hyperlink{common_8h_ac43965384f19d812962428d158d46865}{Endpoint\+Role}}}]{role}{, }\item[{\doxymbox{\hyperlink{struct_request}{Request}} \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
 
 
 
-Parse and validate tokenized control-\/line fields into a \doxylink{struct_request}{Request} struct. 
+Parse and validate tokenized fields for a given endpoint role. 
 
-Checks command validity, field count, remote name, port, and size in the protocol-\/mandated error precedence order.
+Parse and validate tokenized control-\/line fields into a \doxylink{struct_request}{Request} struct.
+
+Checks command eligibility for the endpoint role first (returning PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST if disallowed), then field count, remote name, and numeric arguments in the protocol-\/mandated error precedence order.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fields} & Array of null-\/terminated field strings produced by \doxylink{common_8c_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields()}. \\
+{\em fields} & Array of null-\/terminated field strings from \doxylink{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields()}. \\
+\hline
+{\em count} & Number of tokens in fields. \\
+\hline
+{\em role} & Connection role restricting which commands are accepted. \\
+\hline
+{\em out} & Output \doxylink{struct_request}{Request} structure populated on success. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, or the first applicable \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}.
+\end{DoxyReturn}
+Parse and validate tokenized fields for a given endpoint role.
+
+Enforces endpoint role eligibility before argument checks so commands belonging to another entity always produce ERR BAD\+\_\+\+REQUEST.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fields} & Array of null-\/terminated field strings produced by \doxylink{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}{split\+\_\+fields()}. \\
 \hline
 {\em count} & Number of fields in the array. \\
+\hline
+{\em role} & Endpoint role restricting valid commands on this connection. \\
 \hline
 {\em out} & Output pointer to the \doxylink{struct_request}{Request} structure to populate. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-PROTO\+\_\+\+OK on success, or the first applicable Protocol\+Error code. 
+PROTO\+\_\+\+OK on success, or the first applicable \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code. 
+\end{DoxyReturn}
+\Hypertarget{common_8h_a9f3df941b75864ba54341b5920531b97}\index{common.h@{common.h}!parse\_uint\_bounded@{parse\_uint\_bounded}}
+\index{parse\_uint\_bounded@{parse\_uint\_bounded}!common.h@{common.h}}
+\doxysubsubsection{\texorpdfstring{parse\_uint\_bounded()}{parse\_uint\_bounded()}}
+{\footnotesize\ttfamily \label{common_8h_a9f3df941b75864ba54341b5920531b97} 
+int parse\+\_\+uint\+\_\+bounded (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{s}{, }\item[{size\+\_\+t}]{max\+\_\+val}{, }\item[{size\+\_\+t \texorpdfstring{$\ast$}{*}}]{out}{}\end{DoxyParamCaption})}
+
+
+
+Parse an unsigned decimal ASCII integer strictly within \+[0, max\+\_\+val]. 
+
+Parse an unsigned decimal ASCII integer bounded by a maximum value.
+
+Accepts only ASCII digits \textquotesingle{}0\textquotesingle{}-\/\textquotesingle{}9\textquotesingle{} with no sign or whitespace.
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Null-\/terminated decimal string. \\
+\hline
+{\em max\+\_\+val} & Maximum allowed value (inclusive). \\
+\hline
+{\em out} & Output pointer receiving the parsed integer on success. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, -\/1 on invalid format or overflow.
+\end{DoxyReturn}
+Parse an unsigned decimal ASCII integer strictly within \+[0, max\+\_\+val].
+
+
+\begin{DoxyParams}{Parameters}
+{\em s} & Null-\/terminated decimal string containing only digits \textquotesingle{}0\textquotesingle{}-\/\textquotesingle{}9\textquotesingle{}. \\
+\hline
+{\em max\+\_\+val} & Maximum allowed value (inclusive). \\
+\hline
+{\em out} & Output pointer receiving the parsed integer on success. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, -\/1 if empty, non-\/digit, or exceeding max\+\_\+val. 
 \end{DoxyReturn}
 \Hypertarget{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb}\index{common.h@{common.h}!protocol\_error\_str@{protocol\_error\_str}}
 \index{protocol\_error\_str@{protocol\_error\_str}!common.h@{common.h}}
 \doxysubsubsection{\texorpdfstring{protocol\_error\_str()}{protocol\_error\_str()}}
 {\footnotesize\ttfamily \label{common_8h_aeb978ce3d3096dc05dcd5db27dbab8cb} 
-const char \texorpdfstring{$\ast$}{*} protocol\+\_\+error\+\_\+str (\begin{DoxyParamCaption}\item[{Protocol\+Error}]{err}{}\end{DoxyParamCaption})}
+const char \texorpdfstring{$\ast$}{*} protocol\+\_\+error\+\_\+str (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}}}]{err}{}\end{DoxyParamCaption})}
 
 
 
-Return the wire-\/format error message corresponding to a protocol error code. 
+Convert a \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} value to its wire-\/format error line. 
+
+Return the wire-\/format error line corresponding to a protocol error code.
 
 
 \begin{DoxyParams}{Parameters}
-{\em err} & Protocol\+Error code to convert. \\
+{\em err} & \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Null-\/terminated protocol error string ending with \textquotesingle{}~\newline
+Null-\/terminated string ending with \textquotesingle{}~\newline
+\textquotesingle{}, or "{}"{} for PROTO\+\_\+\+OK.
+\end{DoxyReturn}
+Convert a \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} value to its wire-\/format error line.
+
+
+\begin{DoxyParams}{Parameters}
+{\em err} & \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code to convert. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Null-\/terminated error string ending with \textquotesingle{}~\newline
 \textquotesingle{}, or "{}"{} for PROTO\+\_\+\+OK/\+unknown. 
 \end{DoxyReturn}
 \Hypertarget{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca}\index{common.h@{common.h}!split\_fields@{split\_fields}}
 \index{split\_fields@{split\_fields}!common.h@{common.h}}
 \doxysubsubsection{\texorpdfstring{split\_fields()}{split\_fields()}}
 {\footnotesize\ttfamily \label{common_8h_a6f8fbe5bf87d3dd01ac7f1c05519acca} 
-Protocol\+Error split\+\_\+fields (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{line}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{fields}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{count\+\_\+out}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} split\+\_\+fields (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{line}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{fields}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{count\+\_\+out}{}\end{DoxyParamCaption})}
 
 
 
 Split a control line in-\/place into space-\/separated fields. 
 
+Rejects empty lines, leading/\+trailing/\+multiple spaces, non-\/printable ASCII characters, and lines exceeding MAX\+\_\+\+FIELDS tokens.
+
+
+\begin{DoxyParams}{Parameters}
+{\em line} & Null-\/terminated line buffer (modified in place). \\
+\hline
+{\em fields} & Output array of pointers to each token (size at least MAX\+\_\+\+FIELDS). \\
+\hline
+{\em count\+\_\+out} & Output pointer receiving the number of parsed fields. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST otherwise.
+\end{DoxyReturn}
 
 \begin{DoxyParams}{Parameters}
 {\em line} & Null-\/terminated line buffer (modified in place). \\
@@ -180,15 +497,25 @@ Split a control line in-\/place into space-\/separated fields.
 \begin{DoxyReturn}{Returns}
 PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+BAD\+\_\+\+REQUEST if malformed or too many fields. 
 \end{DoxyReturn}
-\Hypertarget{common_8h_ac4f7a430de92a371221c8c32f8e5a7d9}\index{common.h@{common.h}!validate\_remote\_name@{validate\_remote\_name}}
+\Hypertarget{common_8h_aaf5b80367c2dc942dd131d45db1faa04}\index{common.h@{common.h}!validate\_remote\_name@{validate\_remote\_name}}
 \index{validate\_remote\_name@{validate\_remote\_name}!common.h@{common.h}}
 \doxysubsubsection{\texorpdfstring{validate\_remote\_name()}{validate\_remote\_name()}}
-{\footnotesize\ttfamily \label{common_8h_ac4f7a430de92a371221c8c32f8e5a7d9} 
-Protocol\+Error validate\+\_\+remote\+\_\+name (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{common_8h_aaf5b80367c2dc942dd131d45db1faa04} 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} validate\+\_\+remote\+\_\+name (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
 
 
 
-Check if a remote file name satisfies the protocol constraints. 
+Validate a remote file name against protocol rules. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em remote\+\_\+name} & Null-\/terminated remote file name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK if valid, PROTO\+\_\+\+ERR\+\_\+\+INVALID\+\_\+\+NAME otherwise.
+\end{DoxyReturn}
+Allowed characters: \+[A-\/\+Za-\/z0-\/9.\_-\/], length 1..64. Disallowed: "{}."{}, any substring "{}.."{}, and suffix "{}.\+part"{}.
 
 
 \begin{DoxyParams}{Parameters}

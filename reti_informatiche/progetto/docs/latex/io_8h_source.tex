@@ -5,15 +5,21 @@
 \DoxyCodeLine{00001\ }
 \DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ IO\_H}}
 \DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ IO\_H}}
-\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
-\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <sys/socket.h>}}
-\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{common_8h}{../common/common.h}}"{}}}
-\DoxyCodeLine{00010\ }
-\DoxyCodeLine{00011\ IoStatus\ \doxymbox{\hyperlink{io_8c_a656a5b90498f020233d81a23dc8f639d}{send\_all}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *data,\ \textcolor{keywordtype}{size\_t}\ len);}
-\DoxyCodeLine{00012\ IoStatus\ \doxymbox{\hyperlink{io_8c_a5fd719befcaa2da401670bcfeb2a98a6}{recv\_exact}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keywordtype}{void}\ *data,\ \textcolor{keywordtype}{size\_t}\ len);}
-\DoxyCodeLine{00013\ IoStatus\ \doxymbox{\hyperlink{io_8c_a39c1366e2a664a3d5a603f09599d6407}{recv\_line}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keywordtype}{char}\ *data,\ \textcolor{keywordtype}{size\_t}\ capacity);}
-\DoxyCodeLine{00014\ IoStatus\ \doxymbox{\hyperlink{io_8c_a4735231f3b1fdad1f3eb9d5e41b9b4f3}{send\_error}}(\textcolor{keywordtype}{int}\ fd,\ ProtocolError\ err);}
-\DoxyCodeLine{00015\ }
-\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <sys/socket.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{common_8h}{../common/common.h}}"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00020\ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{IoStatus}}\ \doxymbox{\hyperlink{io_8c_a656a5b90498f020233d81a23dc8f639d}{send\_all}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *data,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00030\ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{IoStatus}}\ \doxymbox{\hyperlink{io_8c_a5fd719befcaa2da401670bcfeb2a98a6}{recv\_exact}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keywordtype}{void}\ *data,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00040\ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{IoStatus}}\ \doxymbox{\hyperlink{io_8c_a39c1366e2a664a3d5a603f09599d6407}{recv\_line}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keywordtype}{char}\ *data,\ \textcolor{keywordtype}{size\_t}\ capacity);}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00049\ \doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{IoStatus}}\ \doxymbox{\hyperlink{io_8c_a4735231f3b1fdad1f3eb9d5e41b9b4f3}{send\_error}}(\textcolor{keywordtype}{int}\ fd,\ \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{ProtocolError}}\ err);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00059\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{io_8c_a49fae6a1e37daa0b8733e1fd7eb2d8a4}{write\_all\_fd}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *buf,\ \textcolor{keywordtype}{size\_t}\ len);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

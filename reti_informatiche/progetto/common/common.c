@@ -1,24 +1,25 @@
 /**
- *  @file
- *  @brief Shared protocol parsing and validation helpers.
+ * @file common.c
+ * @brief Shared protocol parsing and validation helpers.
  */
 #include "common.h"
-#include <stdio.h>
+
 #include <string.h>
 
 /**
- * @brief Check if a remote file name satisfies the protocol constraints.
+ * @brief Validate a remote file name against protocol rules.
+ *
+ * Allowed characters: [A-Za-z0-9._-], length 1..64.
+ * Disallowed: ".", any substring "..", and suffix ".part".
  *
  * @param remote_name Null-terminated remote file name to validate.
  * @return PROTO_OK if valid, PROTO_ERR_INVALID_NAME otherwise.
  */
-ProtocolError validate_remote_name(char *remote_name) {
-
+ProtocolError validate_remote_name(const char *remote_name) {
     if (remote_name == NULL)
         return PROTO_ERR_INVALID_NAME;
 
     size_t length = strlen(remote_name);
-
     if (length < 1 || length > MAX_NAME_LENGTH)
         return PROTO_ERR_INVALID_NAME;
 
@@ -48,7 +49,7 @@ ProtocolError validate_remote_name(char *remote_name) {
  * @return PROTO_OK on success, PROTO_ERR_BAD_REQUEST if malformed or too many fields.
  */
 ProtocolError split_fields(char *line, char **fields, int *count_out) {
-    if (line == NULL || fields == NULL)
+    if (line == NULL || fields == NULL || count_out == NULL)
         return PROTO_ERR_BAD_REQUEST;
 
     if (*line == '\0')
@@ -58,10 +59,9 @@ ProtocolError split_fields(char *line, char **fields, int *count_out) {
     size_t count = 0;
 
     for (char *p = line;; p++) {
-
         if (*p != '\0' && *p != ' ') {
-            // controllo se sono caratteri ASCII scrivibili
-            if (*p < 0x21 || *p > 0x7e)
+            unsigned char c = (unsigned char)*p;
+            if (c < 0x21 || c > 0x7e)
                 return PROTO_ERR_BAD_REQUEST;
             continue;
         }
@@ -77,15 +77,16 @@ ProtocolError split_fields(char *line, char **fields, int *count_out) {
         *p = '\0';
         field_start = p + 1;
     }
+
     *count_out = (int)count;
     return PROTO_OK;
 }
 
 /**
- * @brief Return the wire-format error message corresponding to a protocol error code.
+ * @brief Return the wire-format error line corresponding to a protocol error code.
  *
  * @param err ProtocolError code to convert.
- * @return Null-terminated protocol error string ending with '\n', or "" for PROTO_OK/unknown.
+ * @return Null-terminated error string ending with '\n', or "" for PROTO_OK/unknown.
  */
 const char *protocol_error_str(ProtocolError err) {
     switch (err) {
@@ -117,10 +118,10 @@ const char *protocol_error_str(ProtocolError err) {
  * @param s Null-terminated decimal string containing only digits '0'-'9'.
  * @param max_val Maximum allowed value (inclusive).
  * @param out Output pointer receiving the parsed integer on success.
- * @return 0 on success, -1 if the string is empty, contains non-digits, or exceeds max_val.
+ * @return 0 on success, -1 if empty, non-digit, or exceeding max_val.
  */
-static int parse_uint_bounded(const char *s, size_t max_val, size_t *out) {
-    if (s == NULL || *s == '\0')
+int parse_uint_bounded(const char *s, size_t max_val, size_t *out) {
+    if (s == NULL || *s == '\0' || out == NULL)
         return -1;
 
     size_t val = 0;
@@ -128,7 +129,7 @@ static int parse_uint_bounded(const char *s, size_t max_val, size_t *out) {
         if (*p < '0' || *p > '9')
             return -1;
         size_t digit = (size_t)(*p - '0');
-        if (val > (max_val - digit) / 10)
+        if (digit > max_val || val > (max_val - digit) / 10)
             return -1;
         val = val * 10 + digit;
     }
@@ -146,7 +147,7 @@ static int parse_uint_bounded(const char *s, size_t max_val, size_t *out) {
  */
 ProtocolError parse_port(const char *s, uint16_t *out) {
     size_t val = 0;
-    if (parse_uint_bounded(s, 65535, &val) < 0 || val == 0)
+    if (out == NULL || parse_uint_bounded(s, 65535, &val) < 0 || val == 0)
         return PROTO_ERR_INVALID_PORT;
     *out = (uint16_t)val;
     return PROTO_OK;
@@ -192,22 +193,46 @@ static Command parse_command(const char *cmd) {
 }
 
 /**
+ * @brief Check whether a command is permitted for the given endpoint role.
+ *
+ * @param cmd Parsed command identifier.
+ * @param role Connection role on the receiving server.
+ * @return 1 if allowed, 0 otherwise.
+ */
+static int command_allowed_for_role(Command cmd, EndpointRole role) {
+    switch (role) {
+    case ROLE_COORDINATOR_NEW:
+        return cmd == CMD_REGISTER || cmd == CMD_PUT || cmd == CMD_GET || cmd == CMD_LIST;
+    case ROLE_COORDINATOR_STORAGE:
+        return cmd == CMD_STORED;
+    case ROLE_STORAGE:
+        return cmd == CMD_UPLOAD || cmd == CMD_DOWNLOAD;
+    default:
+        return 0;
+    }
+}
+
+/**
  * @brief Parse and validate tokenized control-line fields into a Request struct.
  *
- * Checks command validity, field count, remote name, port, and size in the
- * protocol-mandated error precedence order.
+ * Enforces endpoint role eligibility before argument checks so commands
+ * belonging to another entity always produce ERR BAD_REQUEST.
  *
  * @param fields Array of null-terminated field strings produced by split_fields().
  * @param count Number of fields in the array.
+ * @param role Endpoint role restricting valid commands on this connection.
  * @param out Output pointer to the Request structure to populate.
  * @return PROTO_OK on success, or the first applicable ProtocolError code.
  */
-ProtocolError parse_request(char **fields, int count, Request *out) {
+ProtocolError parse_request(char **fields, int count, EndpointRole role, Request *out) {
     if (fields == NULL || out == NULL || count <= 0)
         return PROTO_ERR_BAD_REQUEST;
 
     memset(out, 0, sizeof(*out));
     out->command = parse_command(fields[0]);
+
+    if (!command_allowed_for_role(out->command, role))
+        return PROTO_ERR_BAD_REQUEST;
 
     switch (out->command) {
     case CMD_REGISTER:

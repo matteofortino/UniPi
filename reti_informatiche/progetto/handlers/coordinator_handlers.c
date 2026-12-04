@@ -1,21 +1,21 @@
 /**
- * @file
- * @brief contains handler functions
+ * @file coordinator_handlers.c
+ * @brief Coordinator request handlers for REGISTER, STORED, PUT, GET, and LIST.
  */
 #include "handlers.h"
 #include "../io/io.h"
-#include <errno.h>
-#include <sys/stat.h>
-#include <stdio.h>
+
 #include <pthread.h>
-#include <unistd.h>
-#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 /**
- * @brief find a free slot in the storage array
- * @param void
- * @return int the index of the first free slot, -1 if the array is full
+ * @brief Find the first free slot in the active Storage table.
+ *
+ * Caller must hold state_mutex.
+ *
+ * @return Index of the first free slot, or -1 if the table is full.
  */
 int find_storage_slot(void) {
     for (int i = 0; i < MAX_STORAGES; i++) {
@@ -26,9 +26,12 @@ int find_storage_slot(void) {
 }
 
 /**
- * @brief returs the index of a storage based on its file descriptor
- * @param fd int storage file descriptor
- * @return int the index of the storage, -1 if it's not found
+ * @brief Find the Storage table index corresponding to a socket file descriptor.
+ *
+ * Caller must hold state_mutex.
+ *
+ * @param fd Persistent Storage socket file descriptor.
+ * @return Index in storage[], or -1 if not found.
  */
 int get_storage_slot_by_fd(int fd) {
     for (int i = 0; i < MAX_STORAGES; i++) {
@@ -39,10 +42,11 @@ int get_storage_slot_by_fd(int fd) {
 }
 
 /**
- * @brief frees the index in the storage array of the storage with file desctiptor fd
- *        and clears the file associated with that storage
- * @param fd int storage's file descriptor
- * @return void
+ * @brief Deregister the Storage owning fd and remove all files hosted on it.
+ *
+ * Safe to call on Client descriptors (no-op if fd is not a registered Storage).
+ *
+ * @param fd Socket file descriptor being closed.
  */
 void clear_storage(int fd) {
     pthread_mutex_lock(&state_mutex);
@@ -53,7 +57,6 @@ void clear_storage(int fd) {
     }
 
     uint32_t sid = storage[slot].id;
-
     storage[slot].port = 0;
     storage[slot].valid = 0;
     storage[slot].id = 0;
@@ -65,14 +68,16 @@ void clear_storage(int fd) {
         }
     }
 
-    printf("Storage %u disconnected\n", sid);
-
     pthread_mutex_unlock(&state_mutex);
+    printf("[Coordinator fd=%d] Storage %u disconnected\n", fd, sid);
 }
+
 /**
- * @brief find a free slot to save a file
- * @param void
- * @return the index of the first free slot, -1 if the array is full
+ * @brief Find the first free slot in the file metadata index.
+ *
+ * Caller must hold state_mutex.
+ *
+ * @return Index of the first free slot, or -1 if the index is full.
  */
 int find_file_slot(void) {
     for (int i = 0; i < MAX_FILES; i++) {
@@ -83,11 +88,32 @@ int find_file_slot(void) {
 }
 
 /**
- * @brief register a new storage
- * @param fd int storage file descriptor
- * @param port uint16_t storage port
- * @param out_id uint32_t* a pointer to storage's id assigned by the coordinator
- * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
+ * @brief Check whether a remote_name is currently present in the file index.
+ *
+ * Caller must hold state_mutex.
+ *
+ * @param remote_name Null-terminated remote file name.
+ * @return 1 if present, 0 otherwise.
+ */
+static int find_file(const char *remote_name) {
+    if (remote_name == NULL)
+        return 0;
+    for (int i = 0; i < MAX_FILES; i++) {
+        if (files[i].valid && strcmp(remote_name, files[i].remote_name) == 0)
+            return 1;
+    }
+    return 0;
+}
+
+/**
+ * @brief Register a new Storage server and send back REGISTERED <storage_id>.
+ *
+ * Assigns a strictly increasing storage_id starting at 1 (never reused).
+ *
+ * @param fd Persistent Storage socket file descriptor.
+ * @param port Listening TCP port advertised by the Storage.
+ * @param out_id Output pointer receiving the assigned storage_id on success.
+ * @return PROTO_OK on success, PROTO_ERR_IO if table full or send fails.
  */
 ProtocolError handle_register(int fd, uint16_t port, uint32_t *out_id) {
     pthread_mutex_lock(&state_mutex);
@@ -95,59 +121,48 @@ ProtocolError handle_register(int fd, uint16_t port, uint32_t *out_id) {
     int slot = find_storage_slot();
     if (slot < 0) {
         pthread_mutex_unlock(&state_mutex);
-        const char *err = protocol_error_str(PROTO_ERR_IO);
-        send_all(fd, err, strlen(err));
+        send_error(fd, PROTO_ERR_IO);
         return PROTO_ERR_IO;
     }
+
     uint32_t id = storage_id++;
     storage[slot].valid = 1;
     storage[slot].id = id;
     storage[slot].port = port;
     storage[slot].fd = fd;
     pthread_mutex_unlock(&state_mutex);
+
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "REGISTERED %u\n", id);
+    printf("[Coordinator fd=%d] -> %s", fd, resp);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
         clear_storage(fd);
         return PROTO_ERR_IO;
     }
+
     *out_id = id;
     return PROTO_OK;
 }
-/**
- * @brief find a file by its remote_name
- * @param remote_name const char * file name
- * @return int 1 if the file exists, 0 if the file doesn't exists
- */
-int find_file(const char *remote_name) {
-    if (remote_name == NULL)
-        return 0;
-    for (int i = 0; i < MAX_FILES; i++) {
-        if (!files[i].valid)
-            continue;
-        if (strcmp(remote_name, files[i].remote_name) == 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
 
 /**
- * @brief handles a stored message
- * @param fd int storage file descriptor
- * @param uint32_t sid storage id
- * @param size size_t file size
- * @param remote_name char * file name
- * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
+ * @brief Process a STORED notification from a registered Storage and reply ACK.
+ *
+ * @param fd Persistent Storage socket file descriptor.
+ * @param sid ID of the Storage sending the notification.
+ * @param size Size of the stored file in bytes.
+ * @param remote_name Validated remote file name.
+ * @return PROTO_OK on success, PROTO_ERR_FILE_EXISTS if duplicate, or PROTO_ERR_IO.
  */
-ProtocolError handle_stored(int fd, uint32_t sid, size_t size, char *remote_name) {
+ProtocolError handle_stored(int fd, uint32_t sid, size_t size, const char *remote_name) {
     pthread_mutex_lock(&state_mutex);
     if (sid == 0 || remote_name == NULL) {
         pthread_mutex_unlock(&state_mutex);
         return PROTO_ERR_BAD_REQUEST;
     }
-    if (find_file(remote_name) == 1) {
+
+    if (find_file(remote_name)) {
         pthread_mutex_unlock(&state_mutex);
+        printf("[Coordinator fd=%d] -> %s", fd, protocol_error_str(PROTO_ERR_FILE_EXISTS));
         send_error(fd, PROTO_ERR_FILE_EXISTS);
         return PROTO_ERR_FILE_EXISTS;
     }
@@ -155,6 +170,7 @@ ProtocolError handle_stored(int fd, uint32_t sid, size_t size, char *remote_name
     int slot = find_file_slot();
     if (slot < 0) {
         pthread_mutex_unlock(&state_mutex);
+        printf("[Coordinator fd=%d] -> %s", fd, protocol_error_str(PROTO_ERR_IO));
         send_error(fd, PROTO_ERR_IO);
         return PROTO_ERR_IO;
     }
@@ -163,22 +179,24 @@ ProtocolError handle_stored(int fd, uint32_t sid, size_t size, char *remote_name
     files[slot].size = size;
     files[slot].storage_id = sid;
     strcpy(files[slot].remote_name, remote_name);
-
     pthread_mutex_unlock(&state_mutex);
 
-    char resp[] = "ACK\n";
-    int len = strlen(resp);
-    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
+    printf("[Coordinator fd=%d] -> ACK\n", fd);
+    if (send_all(fd, "ACK\n", 4) != IO_OK) {
         clear_storage(fd);
         return PROTO_ERR_IO;
     }
     return PROTO_OK;
 }
+
 /**
- * @brief send back the id, address, and port of the storage that will contain the file remote_name
- * @param fd int receiver file descriptor
- * @param remote_name const char * pointer to the file name
- * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
+ * @brief Handle a Client PUT request by selecting the active Storage with lowest ID.
+ *
+ * Does not reserve remote_name; the index is updated only upon STORED from Storage.
+ *
+ * @param fd Client socket file descriptor.
+ * @param remote_name Validated remote file name.
+ * @return PROTO_OK on success, or PROTO_ERR_FILE_EXISTS / PROTO_ERR_NO_STORAGE / PROTO_ERR_IO.
  */
 ProtocolError handle_put(int fd, const char *remote_name) {
     pthread_mutex_lock(&state_mutex);
@@ -191,17 +209,16 @@ ProtocolError handle_put(int fd, const char *remote_name) {
 
     if (find_file(remote_name)) {
         pthread_mutex_unlock(&state_mutex);
+        printf("[Coordinator fd=%d] -> %s", fd, protocol_error_str(PROTO_ERR_FILE_EXISTS));
         send_error(fd, PROTO_ERR_FILE_EXISTS);
         return PROTO_ERR_FILE_EXISTS;
     }
 
     uint32_t min_id = 0;
     uint16_t port = 0;
-
     for (int i = 0; i < MAX_STORAGES; i++) {
         if (!storage[i].valid)
             continue;
-
         if (min_id == 0 || storage[i].id < min_id) {
             min_id = storage[i].id;
             port = storage[i].port;
@@ -211,27 +228,30 @@ ProtocolError handle_put(int fd, const char *remote_name) {
     pthread_mutex_unlock(&state_mutex);
 
     if (min_id == 0 || port == 0) {
+        printf("[Coordinator fd=%d] -> %s", fd, protocol_error_str(PROTO_ERR_NO_STORAGE));
         send_error(fd, PROTO_ERR_NO_STORAGE);
         return PROTO_ERR_NO_STORAGE;
     }
 
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "STORE %u %s %u\n", min_id, LOCALHOST, port);
-    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        // clear_storage(fd);
+    printf("[Coordinator fd=%d] -> %s", fd, resp);
+    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK)
         return PROTO_ERR_IO;
-    }
 
     return PROTO_OK;
 }
+
 /**
- * @brief send back the id, address, and port of the storage containing the file remote_name
- * @param fd int receiver file descriptor
- * @param remote_name const char * pointer to the file name
- * @return ProtocolError PROTO_OK on success, != PROTO_OK on failure
+ * @brief Handle a Client GET request and return the hosting Storage endpoint and size.
+ *
+ * @param fd Client socket file descriptor.
+ * @param remote_name Validated remote file name.
+ * @return PROTO_OK on success, PROTO_ERR_NOT_FOUND if absent, or PROTO_ERR_IO.
  */
 ProtocolError handle_get(int fd, const char *remote_name) {
     pthread_mutex_lock(&state_mutex);
+
     if (remote_name == NULL) {
         pthread_mutex_unlock(&state_mutex);
         send_error(fd, PROTO_ERR_BAD_REQUEST);
@@ -241,97 +261,103 @@ ProtocolError handle_get(int fd, const char *remote_name) {
     uint32_t sid = 0;
     uint16_t port = 0;
     size_t size = 0;
-    for (int i = 0; i < MAX_STORAGES; i++) {
-        if (!storage[i].valid)
+
+    for (int j = 0; j < MAX_FILES; j++) {
+        if (!files[j].valid || strcmp(remote_name, files[j].remote_name) != 0)
             continue;
 
-        for (int j = 0; j < MAX_FILES; j++) {
-            if (!files[j].valid)
-                continue;
-
-            if (storage[i].id == files[j].storage_id &&
-                strcmp(remote_name, files[j].remote_name) == 0) {
+        for (int i = 0; i < MAX_STORAGES; i++) {
+            if (storage[i].valid && storage[i].id == files[j].storage_id) {
                 sid = storage[i].id;
                 port = storage[i].port;
                 size = files[j].size;
                 break;
             }
         }
+        break;
     }
 
     pthread_mutex_unlock(&state_mutex);
+
     if (sid == 0 || port == 0) {
+        printf("[Coordinator fd=%d] -> %s", fd, protocol_error_str(PROTO_ERR_NOT_FOUND));
         send_error(fd, PROTO_ERR_NOT_FOUND);
         return PROTO_ERR_NOT_FOUND;
     }
 
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "FOUND %u %s %u %zu\n", sid, LOCALHOST, port, size);
-    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        // clear_storage(fd);
+    printf("[Coordinator fd=%d] -> %s", fd, resp);
+    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK)
         return PROTO_ERR_IO;
-    }
+
     return PROTO_OK;
 }
+
 /**
- * @brief helper to sort the files alphabetically by remote name
- * @param file1 const void * pointer to first file
- * @param file2 const void * pointer to second file
- * @return int, same as strcmp
+ * @brief Comparator for qsort() ordering File entries byte-by-byte by remote_name.
+ *
+ * @param file1 Pointer to first File entry.
+ * @param file2 Pointer to second File entry.
+ * @return Result of strcmp(a->remote_name, b->remote_name).
  */
-int cmp_files(const void *file1, const void *file2) {
+static int cmp_files(const void *file1, const void *file2) {
     const File *a = (const File *)file1;
     const File *b = (const File *)file2;
     return strcmp(a->remote_name, b->remote_name);
 }
+
 /**
- * @brief list allt he files
- * @param fd int receiver file descriptor
- * @return ProtocolError PROTO_OK on success, !=PROTO_OK on failure
+ * @brief Handle a Client LIST request by sending all indexed files sorted by remote_name.
+ *
+ * Copies a snapshot of the index under state_mutex, then sorts and streams
+ * the response outside the lock.
+ *
+ * @param fd Client socket file descriptor.
+ * @return PROTO_OK on success, PROTO_ERR_IO on allocation or send error.
  */
 ProtocolError handle_list(int fd) {
-    pthread_mutex_lock(&state_mutex);
+    File *snapshot = malloc(MAX_FILES * sizeof(File));
+    if (snapshot == NULL) {
+        send_error(fd, PROTO_ERR_IO);
+        return PROTO_ERR_IO;
+    }
 
-    File snapshot[MAX_FILES];
+    pthread_mutex_lock(&state_mutex);
     int count = 0;
     for (int i = 0; i < MAX_FILES; i++) {
         if (!files[i].valid)
             continue;
-        snapshot[count] = files[i];
-        count++;
+        snapshot[count++] = files[i];
     }
     pthread_mutex_unlock(&state_mutex);
-    qsort(snapshot, count, sizeof(File), cmp_files);
+
+    if (count > 1)
+        qsort(snapshot, (size_t)count, sizeof(File), cmp_files);
 
     char resp[MAX_LINE_LENGTH];
     int len = snprintf(resp, sizeof(resp), "FILES %d\n", count);
+    printf("[Coordinator fd=%d] -> %s", fd, resp);
     if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        // clear_storage(fd);
+        free(snapshot);
         return PROTO_ERR_IO;
     }
-    for (int i = 0; i < count; i++) {
 
+    for (int i = 0; i < count; i++) {
         len = snprintf(resp, sizeof(resp), "FILE %s %zu %u\n", snapshot[i].remote_name,
                        snapshot[i].size, snapshot[i].storage_id);
+        printf("[Coordinator fd=%d] -> %s", fd, resp);
         if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-            // clear_storage(fd);
+            free(snapshot);
             return PROTO_ERR_IO;
         }
     }
-    len = snprintf(resp, sizeof(resp), "END\n");
-    if (len < 0 || (size_t)len >= sizeof(resp) || send_all(fd, resp, (size_t)len) != IO_OK) {
-        // clear_storage(fd);
+
+    free(snapshot);
+
+    printf("[Coordinator fd=%d] -> END\n", fd);
+    if (send_all(fd, "END\n", 4) != IO_OK)
         return PROTO_ERR_IO;
-    }
 
     return PROTO_OK;
 }
-
-//
-//
-//
-//
-//
-//
-//
-//

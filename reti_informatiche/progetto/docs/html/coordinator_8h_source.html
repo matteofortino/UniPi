@@ -111,51 +111,65 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('coordinator_8h
   <div class="headertitle"><div class="title">coordinator.h</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef COORDINATOR_H</span></div>
-<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define COORDINATOR_H</span></div>
-<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="common_8h.html">common/common.h</a>&quot;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;pthread.h&gt;</span></div>
+<a href="coordinator_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef COORDINATOR_H</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define COORDINATOR_H</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define MAX_STORAGES 100</span></div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define MAX_FILES 1024</span></div>
-<div class="foldopen" id="foldopen00010" data-start="{" data-end="};">
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="struct_storage.html">   10</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    int8_t valid;</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    uint32_t id;</div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    uint16_t port;</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordtype">int</span> fd;</div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>} <a class="code hl_struct" href="struct_storage.html">Storage</a>;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="common_8h.html">common/common.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;pthread.h&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#define MAX_STORAGES 100</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#define MAX_FILES 1024</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="struct_storage.html">   18</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="struct_storage.html#a0807bf52c15c3fcb820d3c1f3b0dffbd">   19</a></span>    int8_t <a class="code hl_variable" href="struct_storage.html#a0807bf52c15c3fcb820d3c1f3b0dffbd">valid</a>;  </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="struct_storage.html#ae9a319efd50d89a79f43b27399f4692b">   20</a></span>    uint32_t <a class="code hl_variable" href="struct_storage.html#ae9a319efd50d89a79f43b27399f4692b">id</a>;   </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="struct_storage.html#ac3966588880c0f98cea7300118a1d230">   21</a></span>    uint16_t <a class="code hl_variable" href="struct_storage.html#ac3966588880c0f98cea7300118a1d230">port</a>; </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="struct_storage.html#a7f2cf3cfff95b387fe251c38a297145f">   22</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_storage.html#a7f2cf3cfff95b387fe251c38a297145f">fd</a>;        </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>} <a class="code hl_struct" href="struct_storage.html">Storage</a>;</div>
 </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="struct_file.html">   17</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    int8_t valid;</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordtype">size_t</span> size;</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordtype">char</span> remote_name[MAX_NAME_LENGTH + 1];</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    uint32_t storage_id;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>} <a class="code hl_struct" href="struct_file.html">File</a>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="struct_file.html">   28</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="struct_file.html#a2ec7e0751eed74f7022e53e79266d292">   29</a></span>    int8_t <a class="code hl_variable" href="struct_file.html#a2ec7e0751eed74f7022e53e79266d292">valid</a>;                          </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="struct_file.html#a5346cfe206ddc7284e4b1e44ad476a18">   30</a></span>    <span class="keywordtype">size_t</span> <a class="code hl_variable" href="struct_file.html#a5346cfe206ddc7284e4b1e44ad476a18">size</a>;                           </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="struct_file.html#a2dadafaa543dfb4fad9eb8c171585cdf">   31</a></span>    <span class="keywordtype">char</span> <a class="code hl_variable" href="struct_file.html#a2dadafaa543dfb4fad9eb8c171585cdf">remote_name</a>[MAX_NAME_LENGTH + 1]; </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="struct_file.html#a83cf4bc6aaed9f6bc09a289fc47ab838">   32</a></span>    uint32_t <a class="code hl_variable" href="struct_file.html#a83cf4bc6aaed9f6bc09a289fc47ab838">storage_id</a>;                   </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>} <a class="code hl_struct" href="struct_file.html">File</a>;</div>
 </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">extern</span> pthread_mutex_t state_mutex;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">extern</span> <a class="code hl_struct" href="struct_storage.html">Storage</a> storage[MAX_STORAGES];</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">extern</span> uint32_t storage_id;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">extern</span> <a class="code hl_struct" href="struct_file.html">File</a> files[MAX_FILES];</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keywordtype">void</span> initialize_storage(<a class="code hl_struct" href="struct_storage.html">Storage</a> *storage);</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keywordtype">void</span> *worker(<span class="keywordtype">void</span> *arg);</div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="acommon_8h_html"><div class="ttname"><a href="common_8h.html">common.h</a></div><div class="ttdoc">commom functions and data structure header file</div></div>
-<div class="ttc" id="astruct_file_html"><div class="ttname"><a href="struct_file.html">File</a></div><div class="ttdef"><b>Definition</b> coordinator.h:17</div></div>
-<div class="ttc" id="astruct_storage_html"><div class="ttname"><a href="struct_storage.html">Storage</a></div><div class="ttdef"><b>Definition</b> coordinator.h:10</div></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keyword">extern</span> pthread_mutex_t state_mutex;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">extern</span> <a class="code hl_struct" href="struct_storage.html">Storage</a> storage[MAX_STORAGES];</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="keyword">extern</span> uint32_t storage_id;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="keyword">extern</span> <a class="code hl_struct" href="struct_file.html">File</a> files[MAX_FILES];</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="keywordtype">void</span> <a class="code hl_function" href="coordinator_8c.html#a3912b5b063e113f32a3abfe012d05d7b">initialize_storage</a>(<a class="code hl_struct" href="struct_storage.html">Storage</a> *storage_table);</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keywordtype">void</span> *<a class="code hl_function" href="coordinator_8c.html#a15b16453216ed29570af03009e7c7c63">worker</a>(<span class="keywordtype">void</span> *arg);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="acommon_8h_html"><div class="ttname"><a href="common_8h.html">common.h</a></div><div class="ttdoc">Shared protocol constants, types, and parsing/validation helpers.</div></div>
+<div class="ttc" id="acoordinator_8c_html_a15b16453216ed29570af03009e7c7c63"><div class="ttname"><a href="coordinator_8c.html#a15b16453216ed29570af03009e7c7c63">worker</a></div><div class="ttdeci">void * worker(void *arg)</div><div class="ttdoc">Worker thread handling one TCP connection to the Coordinator.</div><div class="ttdef"><b>Definition</b> coordinator.c:144</div></div>
+<div class="ttc" id="acoordinator_8c_html_a3912b5b063e113f32a3abfe012d05d7b"><div class="ttname"><a href="coordinator_8c.html#a3912b5b063e113f32a3abfe012d05d7b">initialize_storage</a></div><div class="ttdeci">void initialize_storage(Storage *storage_table)</div><div class="ttdoc">Initialize all slots of the active Storage table to empty.</div><div class="ttdef"><b>Definition</b> coordinator.c:126</div></div>
+<div class="ttc" id="astruct_file_html"><div class="ttname"><a href="struct_file.html">File</a></div><div class="ttdoc">Represents a file entry stored in the Coordinator metadata index.</div><div class="ttdef"><b>Definition</b> coordinator.h:28</div></div>
+<div class="ttc" id="astruct_file_html_a2dadafaa543dfb4fad9eb8c171585cdf"><div class="ttname"><a href="struct_file.html#a2dadafaa543dfb4fad9eb8c171585cdf">File::remote_name</a></div><div class="ttdeci">char remote_name[MAX_NAME_LENGTH+1]</div><div class="ttdef"><b>Definition</b> coordinator.h:31</div></div>
+<div class="ttc" id="astruct_file_html_a2ec7e0751eed74f7022e53e79266d292"><div class="ttname"><a href="struct_file.html#a2ec7e0751eed74f7022e53e79266d292">File::valid</a></div><div class="ttdeci">int8_t valid</div><div class="ttdef"><b>Definition</b> coordinator.h:29</div></div>
+<div class="ttc" id="astruct_file_html_a5346cfe206ddc7284e4b1e44ad476a18"><div class="ttname"><a href="struct_file.html#a5346cfe206ddc7284e4b1e44ad476a18">File::size</a></div><div class="ttdeci">size_t size</div><div class="ttdef"><b>Definition</b> coordinator.h:30</div></div>
+<div class="ttc" id="astruct_file_html_a83cf4bc6aaed9f6bc09a289fc47ab838"><div class="ttname"><a href="struct_file.html#a83cf4bc6aaed9f6bc09a289fc47ab838">File::storage_id</a></div><div class="ttdeci">uint32_t storage_id</div><div class="ttdef"><b>Definition</b> coordinator.h:32</div></div>
+<div class="ttc" id="astruct_storage_html"><div class="ttname"><a href="struct_storage.html">Storage</a></div><div class="ttdoc">Represents an active Storage server registered with the Coordinator.</div><div class="ttdef"><b>Definition</b> coordinator.h:18</div></div>
+<div class="ttc" id="astruct_storage_html_a0807bf52c15c3fcb820d3c1f3b0dffbd"><div class="ttname"><a href="struct_storage.html#a0807bf52c15c3fcb820d3c1f3b0dffbd">Storage::valid</a></div><div class="ttdeci">int8_t valid</div><div class="ttdef"><b>Definition</b> coordinator.h:19</div></div>
+<div class="ttc" id="astruct_storage_html_a7f2cf3cfff95b387fe251c38a297145f"><div class="ttname"><a href="struct_storage.html#a7f2cf3cfff95b387fe251c38a297145f">Storage::fd</a></div><div class="ttdeci">int fd</div><div class="ttdef"><b>Definition</b> coordinator.h:22</div></div>
+<div class="ttc" id="astruct_storage_html_ac3966588880c0f98cea7300118a1d230"><div class="ttname"><a href="struct_storage.html#ac3966588880c0f98cea7300118a1d230">Storage::port</a></div><div class="ttdeci">uint16_t port</div><div class="ttdef"><b>Definition</b> coordinator.h:21</div></div>
+<div class="ttc" id="astruct_storage_html_ae9a319efd50d89a79f43b27399f4692b"><div class="ttname"><a href="struct_storage.html#ae9a319efd50d89a79f43b27399f4692b">Storage::id</a></div><div class="ttdeci">uint32_t id</div><div class="ttdef"><b>Definition</b> coordinator.h:20</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><b>coordinator.h</b></li>
+    <li class="navelem"><a href="coordinator_8h.html">coordinator.h</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
   </ul>
 </div>

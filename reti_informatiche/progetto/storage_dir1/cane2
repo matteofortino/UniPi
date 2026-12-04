@@ -1,0 +1,14 @@
+MiniStore - public validation report
+========================================
+
+[PASS] BUILD
+[PASS] STORAGE REGISTRATION / PUT ROUTING
+[PASS] END-TO-END PUT/GET + FILE INTEGRITY
+[PASS] FILE SIZES 0/1/4095/4096/4097
+[PASS] FRAGMENTED TCP CONTROL + PAYLOAD
+[PASS] LIST
+[PASS] NOT_FOUND ERROR
+
+Result: 7/7 public tests passed.
+
+Passing these public tests is not a proof of complete correctness and does not determine the project grade.

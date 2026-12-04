@@ -1,9 +1,8 @@
 var searchData=
 [
-  ['handle_5fget_0',['handle_get',['../coordinator__handlers_8c.html#a75db33c63de005dc9cc15cd3be088f7c',1,'handle_get(int fd, const char *remote_name):&#160;coordinator_handlers.c'],['../handlers_8h.html#a75db33c63de005dc9cc15cd3be088f7c',1,'handle_get(int fd, const char *remote_name):&#160;coordinator_handlers.c']]],
-  ['handle_5flist_1',['handle_list',['../coordinator__handlers_8c.html#ac3868877a87de8da8948cc3af648e01e',1,'handle_list(int fd):&#160;coordinator_handlers.c'],['../handlers_8h.html#ac3868877a87de8da8948cc3af648e01e',1,'handle_list(int fd):&#160;coordinator_handlers.c']]],
-  ['handle_5fput_2',['handle_put',['../coordinator__handlers_8c.html#a6daa60b0523fde0735cfe047a4c66e33',1,'handle_put(int fd, const char *remote_name):&#160;coordinator_handlers.c'],['../handlers_8h.html#a6daa60b0523fde0735cfe047a4c66e33',1,'handle_put(int fd, const char *remote_name):&#160;coordinator_handlers.c']]],
-  ['handle_5fregister_3',['handle_register',['../coordinator__handlers_8c.html#ad2eefe199ba8f3c953bc95a303366ebc',1,'handle_register(int fd, uint16_t port, uint32_t *out_id):&#160;coordinator_handlers.c'],['../handlers_8h.html#ad2eefe199ba8f3c953bc95a303366ebc',1,'handle_register(int fd, uint16_t port, uint32_t *out_id):&#160;coordinator_handlers.c']]],
-  ['handle_5fstored_4',['handle_stored',['../coordinator__handlers_8c.html#a974318446ee410662b5d51c9173917fe',1,'handle_stored(int fd, uint32_t sid, size_t size, char *remote_name):&#160;coordinator_handlers.c'],['../handlers_8h.html#a974318446ee410662b5d51c9173917fe',1,'handle_stored(int fd, uint32_t sid, size_t size, char *remote_name):&#160;coordinator_handlers.c']]],
-  ['handlers_2eh_5',['handlers.h',['../handlers_8h.html',1,'']]]
+  ['fd_0',['fd',['../struct_storage.html#a7f2cf3cfff95b387fe251c38a297145f',1,'Storage']]],
+  ['file_1',['File',['../struct_file.html',1,'']]],
+  ['find_5ffile_5fslot_2',['find_file_slot',['../coordinator__handlers_8c.html#a195b232ef0ca44e1f7fefba0cbdd3bc4',1,'find_file_slot(void):&#160;coordinator_handlers.c'],['../handlers_8h.html#a195b232ef0ca44e1f7fefba0cbdd3bc4',1,'find_file_slot(void):&#160;coordinator_handlers.c']]],
+  ['find_5fstorage_5fslot_3',['find_storage_slot',['../coordinator__handlers_8c.html#af35f1562396e2642a06a09b91901d9e2',1,'find_storage_slot(void):&#160;coordinator_handlers.c'],['../handlers_8h.html#af35f1562396e2642a06a09b91901d9e2',1,'find_storage_slot(void):&#160;coordinator_handlers.c']]],
+  ['free_5fports_4',['free_ports',['../namespacevalidator__studente.html#a8407c67aaab6dc53668c1f433527f231',1,'validator_studente']]]
 ];

@@ -2,7 +2,7 @@
 \hypertarget{handlers_8h}{}\label{handlers_8h}\index{handlers/handlers.h@{handlers/handlers.h}}
 
 
-handlers hander file  
+\doxylink{struct_request}{Request} handler declarations for Coordinator and \doxylink{struct_storage}{Storage} servers.  
 
 
 {\ttfamily \+\#include $<$stdint.\+h$>$}\newline
@@ -11,30 +11,29 @@ handlers hander file
 \begin{DoxyCompactItemize}
 \item 
 int \doxymbox{\hyperlink{handlers_8h_af4cc5f02a8683194cedd9a385606ffa8}{get\+\_\+storage\+\_\+slot\+\_\+by\+\_\+fd}} (int fd)
-\begin{DoxyCompactList}\small\item\em returs the index of a storage based on its file descriptor \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Find the storage table index associated with a persistent socket fd. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{handlers_8h_a76cc6962b8a3d4a2e95067d08e219ad1}{clear\+\_\+storage}} (int fd)
-\begin{DoxyCompactList}\small\item\em frees the index in the storage array of the storage with file desctiptor fd and clears the file associated with that storage \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Remove the \doxylink{struct_storage}{Storage} associated with fd and purge all of its indexed files. \end{DoxyCompactList}\item 
 int \doxymbox{\hyperlink{handlers_8h_a195b232ef0ca44e1f7fefba0cbdd3bc4}{find\+\_\+file\+\_\+slot}} (void)
-\begin{DoxyCompactList}\small\item\em find a free slot to save a file \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Find the first free slot in the Coordinator file index. \end{DoxyCompactList}\item 
 int \doxymbox{\hyperlink{handlers_8h_af35f1562396e2642a06a09b91901d9e2}{find\+\_\+storage\+\_\+slot}} (void)
-\begin{DoxyCompactList}\small\item\em find a free slot in the storage array \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{handlers_8h_ad2eefe199ba8f3c953bc95a303366ebc}{handle\+\_\+register}} (int fd, uint16\+\_\+t port, uint32\+\_\+t \texorpdfstring{$\ast$}{*}out\+\_\+id)
-\begin{DoxyCompactList}\small\item\em register a new storage \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{handlers_8h_a974318446ee410662b5d51c9173917fe}{handle\+\_\+stored}} (int fd, uint32\+\_\+t sid, size\+\_\+t size, char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
-\begin{DoxyCompactList}\small\item\em handles a stored message \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{handlers_8h_a6daa60b0523fde0735cfe047a4c66e33}{handle\+\_\+put}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
-\begin{DoxyCompactList}\small\item\em send back the id, address, and port of the storage that will contain the file remote\+\_\+name \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{handlers_8h_a75db33c63de005dc9cc15cd3be088f7c}{handle\+\_\+get}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
-\begin{DoxyCompactList}\small\item\em send back the id, address, and port of the storage containing the file remote\+\_\+name \end{DoxyCompactList}\item 
-Protocol\+Error \doxymbox{\hyperlink{handlers_8h_ac3868877a87de8da8948cc3af648e01e}{handle\+\_\+list}} (int fd)
-\begin{DoxyCompactList}\small\item\em list allt he files \end{DoxyCompactList}\item 
-\Hypertarget{handlers_8h_a12a8f49d923d73d079c7aa399f722078}\label{handlers_8h_a12a8f49d923d73d079c7aa399f722078} 
-int {\bfseries handle\+\_\+client} (int client\+\_\+fd, int coordinator\+\_\+fd, const char \texorpdfstring{$\ast$}{*}storage\+\_\+dir)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Find the first free slot in the Coordinator active \doxylink{struct_storage}{Storage} table. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{handlers_8h_ad2eefe199ba8f3c953bc95a303366ebc}{handle\+\_\+register}} (int fd, uint16\+\_\+t port, uint32\+\_\+t \texorpdfstring{$\ast$}{*}out\+\_\+id)
+\begin{DoxyCompactList}\small\item\em Handle a \doxylink{struct_storage}{Storage} REGISTER command and reply with REGISTERED $<$id$>$. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{handlers_8h_a2890ff2c044d67893eabeba201bd47a7}{handle\+\_\+stored}} (int fd, uint32\+\_\+t sid, size\+\_\+t size, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Handle a \doxylink{struct_storage}{Storage} STORED notification, update the index, and reply ACK. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{handlers_8h_a6daa60b0523fde0735cfe047a4c66e33}{handle\+\_\+put}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Handle a Client PUT command and reply STORE $<$id$>$ 127.\+0.\+0.\+1 $<$port$>$. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{handlers_8h_a75db33c63de005dc9cc15cd3be088f7c}{handle\+\_\+get}} (int fd, const char \texorpdfstring{$\ast$}{*}remote\+\_\+name)
+\begin{DoxyCompactList}\small\item\em Handle a Client GET command and reply FOUND $<$id$>$ 127.\+0.\+0.\+1 $<$port$>$ $<$size$>$. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} \doxymbox{\hyperlink{handlers_8h_ac3868877a87de8da8948cc3af648e01e}{handle\+\_\+list}} (int fd)
+\begin{DoxyCompactList}\small\item\em Handle a Client LIST command and send the lexicographically sorted index. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{handlers_8h_a12a8f49d923d73d079c7aa399f722078}{handle\+\_\+client}} (int client\+\_\+fd, int coordinator\+\_\+fd, const char \texorpdfstring{$\ast$}{*}storage\+\_\+dir)
+\begin{DoxyCompactList}\small\item\em Serve a single Client UPLOAD or DOWNLOAD connection on a \doxylink{struct_storage}{Storage} server. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-handlers hander file 
+\doxylink{struct_request}{Request} handler declarations for Coordinator and \doxylink{struct_storage}{Storage} servers. 
 
 
 
@@ -49,16 +48,24 @@ void clear\+\_\+storage (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyPara
 
 
 
-frees the index in the storage array of the storage with file desctiptor fd and clears the file associated with that storage 
+Remove the \doxylink{struct_storage}{Storage} associated with fd and purge all of its indexed files. 
+
+Deregister the \doxylink{struct_storage}{Storage} owning fd and remove all files hosted on it.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int storage\textquotesingle{}s file descriptor \\
+{\em fd} & Persistent control socket file descriptor.\\
 \hline
 \end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-void 
-\end{DoxyReturn}
+Remove the \doxylink{struct_storage}{Storage} associated with fd and purge all of its indexed files.
+
+Safe to call on Client descriptors (no-\/op if fd is not a registered \doxylink{struct_storage}{Storage}).
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Socket file descriptor being closed. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{handlers_8h_a195b232ef0ca44e1f7fefba0cbdd3bc4}\index{handlers.h@{handlers.h}!find\_file\_slot@{find\_file\_slot}}
 \index{find\_file\_slot@{find\_file\_slot}!handlers.h@{handlers.h}}
 \doxysubsubsection{\texorpdfstring{find\_file\_slot()}{find\_file\_slot()}}
@@ -67,15 +74,21 @@ int find\+\_\+file\+\_\+slot (\begin{DoxyParamCaption}\item[{void}]{}{}\end{Doxy
 
 
 
-find a free slot to save a file 
+Find the first free slot in the Coordinator file index. 
 
+Find the first free slot in the file metadata index.
 
-\begin{DoxyParams}{Parameters}
-{\em void} & \\
-\hline
-\end{DoxyParams}
+Caller must hold state\+\_\+mutex.
+
 \begin{DoxyReturn}{Returns}
-the index of the first free slot, -\/1 if the array is full 
+Free slot index in \+[0, MAX\+\_\+\+FILES -\/ 1], or -\/1 if full.
+\end{DoxyReturn}
+Find the first free slot in the Coordinator file index.
+
+Caller must hold state\+\_\+mutex.
+
+\begin{DoxyReturn}{Returns}
+Index of the first free slot, or -\/1 if the index is full. 
 \end{DoxyReturn}
 \Hypertarget{handlers_8h_af35f1562396e2642a06a09b91901d9e2}\index{handlers.h@{handlers.h}!find\_storage\_slot@{find\_storage\_slot}}
 \index{find\_storage\_slot@{find\_storage\_slot}!handlers.h@{handlers.h}}
@@ -85,15 +98,21 @@ int find\+\_\+storage\+\_\+slot (\begin{DoxyParamCaption}\item[{void}]{}{}\end{D
 
 
 
-find a free slot in the storage array 
+Find the first free slot in the Coordinator active \doxylink{struct_storage}{Storage} table. 
 
+Find the first free slot in the active \doxylink{struct_storage}{Storage} table.
 
-\begin{DoxyParams}{Parameters}
-{\em void} & \\
-\hline
-\end{DoxyParams}
+Caller must hold state\+\_\+mutex.
+
 \begin{DoxyReturn}{Returns}
-int the index of the first free slot, -\/1 if the array is full 
+Free slot index in \+[0, MAX\+\_\+\+STORAGES -\/ 1], or -\/1 if full.
+\end{DoxyReturn}
+Find the first free slot in the Coordinator active \doxylink{struct_storage}{Storage} table.
+
+Caller must hold state\+\_\+mutex.
+
+\begin{DoxyReturn}{Returns}
+Index of the first free slot, or -\/1 if the table is full. 
 \end{DoxyReturn}
 \Hypertarget{handlers_8h_af4cc5f02a8683194cedd9a385606ffa8}\index{handlers.h@{handlers.h}!get\_storage\_slot\_by\_fd@{get\_storage\_slot\_by\_fd}}
 \index{get\_storage\_slot\_by\_fd@{get\_storage\_slot\_by\_fd}!handlers.h@{handlers.h}}
@@ -103,117 +122,251 @@ int get\+\_\+storage\+\_\+slot\+\_\+by\+\_\+fd (\begin{DoxyParamCaption}\item[{i
 
 
 
-returs the index of a storage based on its file descriptor 
+Find the storage table index associated with a persistent socket fd. 
+
+Find the \doxylink{struct_storage}{Storage} table index corresponding to a socket file descriptor.
+
+Caller must hold state\+\_\+mutex.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int storage file descriptor \\
+{\em fd} & Persistent control socket file descriptor. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-int the index of the storage, -\/1 if it\textquotesingle{}s not found 
+Slot index in \+[0, MAX\+\_\+\+STORAGES -\/ 1], or -\/1 if not found.
+\end{DoxyReturn}
+Find the storage table index associated with a persistent socket fd.
+
+Caller must hold state\+\_\+mutex.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Persistent \doxylink{struct_storage}{Storage} socket file descriptor. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Index in storage\+[], or -\/1 if not found. 
+\end{DoxyReturn}
+\Hypertarget{handlers_8h_a12a8f49d923d73d079c7aa399f722078}\index{handlers.h@{handlers.h}!handle\_client@{handle\_client}}
+\index{handle\_client@{handle\_client}!handlers.h@{handlers.h}}
+\doxysubsubsection{\texorpdfstring{handle\_client()}{handle\_client()}}
+{\footnotesize\ttfamily \label{handlers_8h_a12a8f49d923d73d079c7aa399f722078} 
+int handle\+\_\+client (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd}{, }\item[{int}]{coordinator\+\_\+fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{storage\+\_\+dir}{}\end{DoxyParamCaption})}
+
+
+
+Serve a single Client UPLOAD or DOWNLOAD connection on a \doxylink{struct_storage}{Storage} server. 
+
+Read one control request from a Client and dispatch to UPLOAD or DOWNLOAD.
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & Accepted Client socket file descriptor. \\
+\hline
+{\em coordinator\+\_\+fd} & Persistent control socket to the Coordinator. \\
+\hline
+{\em storage\+\_\+dir} & Local directory where files are stored. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if the Coordinator connection is still healthy, 0 if it died.
+\end{DoxyReturn}
+Serve a single Client UPLOAD or DOWNLOAD connection on a \doxylink{struct_storage}{Storage} server.
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & Accepted Client socket file descriptor. \\
+\hline
+{\em coordinator\+\_\+fd} & Persistent control socket to the Coordinator. \\
+\hline
+{\em storage\+\_\+dir} & Root directory for stored files. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if the Coordinator connection is still healthy, 0 if it dropped. 
 \end{DoxyReturn}
 \Hypertarget{handlers_8h_a75db33c63de005dc9cc15cd3be088f7c}\index{handlers.h@{handlers.h}!handle\_get@{handle\_get}}
 \index{handle\_get@{handle\_get}!handlers.h@{handlers.h}}
 \doxysubsubsection{\texorpdfstring{handle\_get()}{handle\_get()}}
 {\footnotesize\ttfamily \label{handlers_8h_a75db33c63de005dc9cc15cd3be088f7c} 
-Protocol\+Error handle\+\_\+get (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} handle\+\_\+get (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
 
 
 
-send back the id, address, and port of the storage containing the file remote\+\_\+name 
+Handle a Client GET command and reply FOUND $<$id$>$ 127.\+0.\+0.\+1 $<$port$>$ $<$size$>$. 
+
+Handle a Client GET request and return the hosting \doxylink{struct_storage}{Storage} endpoint and size.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int receiver file descriptor \\
+{\em fd} & Client socket file descriptor. \\
 \hline
-{\em remote\+\_\+name} & const char \texorpdfstring{$\ast$}{*} pointer to the file name \\
+{\em remote\+\_\+name} & Validated remote file name. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+PROTO\+\_\+\+OK on success, or an error code on failure.
+\end{DoxyReturn}
+Handle a Client GET command and reply FOUND $<$id$>$ 127.\+0.\+0.\+1 $<$port$>$ $<$size$>$.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Client socket file descriptor. \\
+\hline
+{\em remote\+\_\+name} & Validated remote file name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+NOT\+\_\+\+FOUND if absent, or PROTO\+\_\+\+ERR\+\_\+\+IO. 
 \end{DoxyReturn}
 \Hypertarget{handlers_8h_ac3868877a87de8da8948cc3af648e01e}\index{handlers.h@{handlers.h}!handle\_list@{handle\_list}}
 \index{handle\_list@{handle\_list}!handlers.h@{handlers.h}}
 \doxysubsubsection{\texorpdfstring{handle\_list()}{handle\_list()}}
 {\footnotesize\ttfamily \label{handlers_8h_ac3868877a87de8da8948cc3af648e01e} 
-Protocol\+Error handle\+\_\+list (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} handle\+\_\+list (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyParamCaption})}
 
 
 
-list allt he files 
+Handle a Client LIST command and send the lexicographically sorted index. 
+
+Handle a Client LIST request by sending all indexed files sorted by remote\+\_\+name.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int receiver file descriptor \\
+{\em fd} & Client socket file descriptor. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Protocol\+Error PROTO\+\_\+\+OK on success, !=PROTO\+\_\+\+OK on failure 
+PROTO\+\_\+\+OK on success, or PROTO\+\_\+\+ERR\+\_\+\+IO on failure.
+\end{DoxyReturn}
+Handle a Client LIST command and send the lexicographically sorted index.
+
+Copies a snapshot of the index under state\+\_\+mutex, then sorts and streams the response outside the lock.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Client socket file descriptor. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+IO on allocation or send error. 
 \end{DoxyReturn}
 \Hypertarget{handlers_8h_a6daa60b0523fde0735cfe047a4c66e33}\index{handlers.h@{handlers.h}!handle\_put@{handle\_put}}
 \index{handle\_put@{handle\_put}!handlers.h@{handlers.h}}
 \doxysubsubsection{\texorpdfstring{handle\_put()}{handle\_put()}}
 {\footnotesize\ttfamily \label{handlers_8h_a6daa60b0523fde0735cfe047a4c66e33} 
-Protocol\+Error handle\+\_\+put (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} handle\+\_\+put (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
 
 
 
-send back the id, address, and port of the storage that will contain the file remote\+\_\+name 
+Handle a Client PUT command and reply STORE $<$id$>$ 127.\+0.\+0.\+1 $<$port$>$. 
+
+Handle a Client PUT request by selecting the active \doxylink{struct_storage}{Storage} with lowest ID.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int receiver file descriptor \\
+{\em fd} & Client socket file descriptor. \\
 \hline
-{\em remote\+\_\+name} & const char \texorpdfstring{$\ast$}{*} pointer to the file name \\
+{\em remote\+\_\+name} & Validated remote file name. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+PROTO\+\_\+\+OK on success, or an error code on failure.
+\end{DoxyReturn}
+Handle a Client PUT command and reply STORE $<$id$>$ 127.\+0.\+0.\+1 $<$port$>$.
+
+Does not reserve remote\+\_\+name; the index is updated only upon STORED from \doxylink{struct_storage}{Storage}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Client socket file descriptor. \\
+\hline
+{\em remote\+\_\+name} & Validated remote file name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, or PROTO\+\_\+\+ERR\+\_\+\+FILE\+\_\+\+EXISTS / PROTO\+\_\+\+ERR\+\_\+\+NO\+\_\+\+STORAGE / PROTO\+\_\+\+ERR\+\_\+\+IO. 
 \end{DoxyReturn}
 \Hypertarget{handlers_8h_ad2eefe199ba8f3c953bc95a303366ebc}\index{handlers.h@{handlers.h}!handle\_register@{handle\_register}}
 \index{handle\_register@{handle\_register}!handlers.h@{handlers.h}}
 \doxysubsubsection{\texorpdfstring{handle\_register()}{handle\_register()}}
 {\footnotesize\ttfamily \label{handlers_8h_ad2eefe199ba8f3c953bc95a303366ebc} 
-Protocol\+Error handle\+\_\+register (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{uint16\+\_\+t}]{port}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+id}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} handle\+\_\+register (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{uint16\+\_\+t}]{port}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{out\+\_\+id}{}\end{DoxyParamCaption})}
 
 
 
-register a new storage 
+Handle a \doxylink{struct_storage}{Storage} REGISTER command and reply with REGISTERED $<$id$>$. 
+
+Register a new \doxylink{struct_storage}{Storage} server and send back REGISTERED $<$storage\+\_\+id$>$.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int storage file descriptor \\
+{\em fd} & Persistent \doxylink{struct_storage}{Storage} socket file descriptor. \\
 \hline
-{\em port} & uint16\+\_\+t storage port \\
+{\em port} & Listening TCP port advertised by the \doxylink{struct_storage}{Storage}. \\
 \hline
-{\em out\+\_\+id} & uint32\+\_\+t\texorpdfstring{$\ast$}{*} a pointer to storage\textquotesingle{}s id assigned by the coordinator \\
+{\em out\+\_\+id} & Output pointer receiving the newly assigned storage\+\_\+id. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+PROTO\+\_\+\+OK on success, or an error code on failure.
 \end{DoxyReturn}
-\Hypertarget{handlers_8h_a974318446ee410662b5d51c9173917fe}\index{handlers.h@{handlers.h}!handle\_stored@{handle\_stored}}
+Handle a \doxylink{struct_storage}{Storage} REGISTER command and reply with REGISTERED $<$id$>$.
+
+Assigns a strictly increasing storage\+\_\+id starting at 1 (never reused).
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Persistent \doxylink{struct_storage}{Storage} socket file descriptor. \\
+\hline
+{\em port} & Listening TCP port advertised by the \doxylink{struct_storage}{Storage}. \\
+\hline
+{\em out\+\_\+id} & Output pointer receiving the assigned storage\+\_\+id on success. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+IO if table full or send fails. 
+\end{DoxyReturn}
+\Hypertarget{handlers_8h_a2890ff2c044d67893eabeba201bd47a7}\index{handlers.h@{handlers.h}!handle\_stored@{handle\_stored}}
 \index{handle\_stored@{handle\_stored}!handlers.h@{handlers.h}}
 \doxysubsubsection{\texorpdfstring{handle\_stored()}{handle\_stored()}}
-{\footnotesize\ttfamily \label{handlers_8h_a974318446ee410662b5d51c9173917fe} 
-Protocol\+Error handle\+\_\+stored (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{uint32\+\_\+t}]{sid}{, }\item[{size\+\_\+t}]{size}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{handlers_8h_a2890ff2c044d67893eabeba201bd47a7} 
+\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} handle\+\_\+stored (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{uint32\+\_\+t}]{sid}{, }\item[{size\+\_\+t}]{size}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{remote\+\_\+name}{}\end{DoxyParamCaption})}
 
 
 
-handles a stored message 
+Handle a \doxylink{struct_storage}{Storage} STORED notification, update the index, and reply ACK. 
+
+Process a STORED notification from a registered \doxylink{struct_storage}{Storage} and reply ACK.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int storage file descriptor \\
+{\em fd} & Persistent \doxylink{struct_storage}{Storage} socket file descriptor. \\
 \hline
-{\em uint32\+\_\+t} & sid storage id \\
+{\em sid} & \doxylink{struct_storage}{Storage} ID of the sender. \\
 \hline
-{\em size} & size\+\_\+t file size \\
+{\em size} & Size of the stored file in bytes. \\
 \hline
-{\em remote\+\_\+name} & char \texorpdfstring{$\ast$}{*} file name \\
+{\em remote\+\_\+name} & Validated remote file name. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Protocol\+Error PROTO\+\_\+\+OK on success, != PROTO\+\_\+\+OK on failure 
+PROTO\+\_\+\+OK on success, or an error code on failure.
+\end{DoxyReturn}
+Handle a \doxylink{struct_storage}{Storage} STORED notification, update the index, and reply ACK.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Persistent \doxylink{struct_storage}{Storage} socket file descriptor. \\
+\hline
+{\em sid} & ID of the \doxylink{struct_storage}{Storage} sending the notification. \\
+\hline
+{\em size} & Size of the stored file in bytes. \\
+\hline
+{\em remote\+\_\+name} & Validated remote file name. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+PROTO\+\_\+\+OK on success, PROTO\+\_\+\+ERR\+\_\+\+FILE\+\_\+\+EXISTS if duplicate, or PROTO\+\_\+\+ERR\+\_\+\+IO. 
 \end{DoxyReturn}

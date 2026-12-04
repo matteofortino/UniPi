@@ -1,21 +1,58 @@
 \doxysection{Request Struct Reference}
 \hypertarget{struct_request}{}\label{struct_request}\index{Request@{Request}}
+
+
+Parsed representation of a validated control request.  
+
+
+
+
+{\ttfamily \+\#include $<$common.\+h$>$}
+
 \doxysubsubsection*{Data Fields}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{struct_request_a6e20746840e2a197ed47e88d15893892}\label{struct_request_a6e20746840e2a197ed47e88d15893892} 
-char {\bfseries remote\+\_\+name} \+[MAX\+\_\+\+NAME\+\_\+\+LENGTH+1]
+char \doxymbox{\hyperlink{struct_request_a6e20746840e2a197ed47e88d15893892}{remote\+\_\+name}} \+[MAX\+\_\+\+NAME\+\_\+\+LENGTH+1]
 \item 
-\Hypertarget{struct_request_a3c80ebf357c8bc4e97fbd12cca8a3eff}\label{struct_request_a3c80ebf357c8bc4e97fbd12cca8a3eff} 
-uint16\+\_\+t {\bfseries storage\+\_\+port}
+uint16\+\_\+t \doxymbox{\hyperlink{struct_request_a3c80ebf357c8bc4e97fbd12cca8a3eff}{storage\+\_\+port}}
 \item 
-\Hypertarget{struct_request_a8d93768bdfc381973d53d7334aa683be}\label{struct_request_a8d93768bdfc381973d53d7334aa683be} 
-size\+\_\+t {\bfseries size}
+size\+\_\+t \doxymbox{\hyperlink{struct_request_a8d93768bdfc381973d53d7334aa683be}{size}}
 \item 
-\Hypertarget{struct_request_a4f9fb031a5ed01079faf849cf46e6324}\label{struct_request_a4f9fb031a5ed01079faf849cf46e6324} 
-Command {\bfseries command}
+\doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153}{Command}} \doxymbox{\hyperlink{struct_request_a4f9fb031a5ed01079faf849cf46e6324}{command}}
 \end{DoxyCompactItemize}
 
+
+\doxysubsection{Detailed Description}
+Parsed representation of a validated control request. 
+
+\label{struct_request_doc-variable-members}
+\Hypertarget{struct_request_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{struct_request_a4f9fb031a5ed01079faf849cf46e6324}\index{Request@{Request}!command@{command}}
+\index{command@{command}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{command}{command}}
+{\footnotesize\ttfamily \label{struct_request_a4f9fb031a5ed01079faf849cf46e6324} 
+\doxymbox{\hyperlink{common_8h_a2afce0a47a93eee73a314d53e4890153}{Command}} Request::\+command}
+
+Parsed command identifier. \Hypertarget{struct_request_a6e20746840e2a197ed47e88d15893892}\index{Request@{Request}!remote\_name@{remote\_name}}
+\index{remote\_name@{remote\_name}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{remote\_name}{remote\_name}}
+{\footnotesize\ttfamily \label{struct_request_a6e20746840e2a197ed47e88d15893892} 
+char Request::\+remote\+\_\+name\+[MAX\+\_\+\+NAME\+\_\+\+LENGTH+1]}
+
+Validated remote file name (when applicable). \Hypertarget{struct_request_a8d93768bdfc381973d53d7334aa683be}\index{Request@{Request}!size@{size}}
+\index{size@{size}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{size}{size}}
+{\footnotesize\ttfamily \label{struct_request_a8d93768bdfc381973d53d7334aa683be} 
+size\+\_\+t Request::\+size}
+
+Validated file size in bytes. \Hypertarget{struct_request_a3c80ebf357c8bc4e97fbd12cca8a3eff}\index{Request@{Request}!storage\_port@{storage\_port}}
+\index{storage\_port@{storage\_port}!Request@{Request}}
+\doxysubsubsection{\texorpdfstring{storage\_port}{storage\_port}}
+{\footnotesize\ttfamily \label{struct_request_a3c80ebf357c8bc4e97fbd12cca8a3eff} 
+uint16\+\_\+t Request::\+storage\+\_\+port}
+
+Validated TCP port for REGISTER. 
 
 The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
 \item 

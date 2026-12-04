@@ -2,7 +2,7 @@
 \hypertarget{io_8h}{}\label{io_8h}\index{io/io.h@{io/io.h}}
 
 
-IO functions header file.  
+Low-\/level TCP stream framing and file descriptor I/\+O helpers.  
 
 
 {\ttfamily \+\#include $<$stddef.\+h$>$}\newline
@@ -11,18 +11,22 @@ IO functions header file.
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a656a5b90498f020233d81a23dc8f639d}{send\+\_\+all}} (int fd, const void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
-\begin{DoxyCompactList}\small\item\em sends all bytes with a single call \end{DoxyCompactList}\item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a5fd719befcaa2da401670bcfeb2a98a6}{recv\+\_\+exact}} (int fd, void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
-\begin{DoxyCompactList}\small\item\em receives exactly len bytes \end{DoxyCompactList}\item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a39c1366e2a664a3d5a603f09599d6407}{recv\+\_\+line}} (int fd, char \texorpdfstring{$\ast$}{*}data, size\+\_\+t capacity)
-\begin{DoxyCompactList}\small\item\em receives a control line, reads one byte a a time until "{}\textbackslash{}n"{} for a max of 512 bytes \end{DoxyCompactList}\item 
-Io\+Status \doxymbox{\hyperlink{io_8h_a4735231f3b1fdad1f3eb9d5e41b9b4f3}{send\+\_\+error}} (int fd, Protocol\+Error err)
-\begin{DoxyCompactList}\small\item\em sends error codes \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} \doxymbox{\hyperlink{io_8h_a656a5b90498f020233d81a23dc8f639d}{send\+\_\+all}} (int fd, const void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Send all len bytes on a TCP socket, handling partial sends and EINTR. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} \doxymbox{\hyperlink{io_8h_a5fd719befcaa2da401670bcfeb2a98a6}{recv\+\_\+exact}} (int fd, void \texorpdfstring{$\ast$}{*}data, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Receive exactly len bytes from a TCP socket, handling partial reads and EINTR. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} \doxymbox{\hyperlink{io_8h_a39c1366e2a664a3d5a603f09599d6407}{recv\+\_\+line}} (int fd, char \texorpdfstring{$\ast$}{*}data, size\+\_\+t capacity)
+\begin{DoxyCompactList}\small\item\em Read a single \textquotesingle{}~\newline
+\textquotesingle{}-\/terminated ASCII control line (max 512 bytes incl. \textquotesingle{}~\newline
+\textquotesingle{}). \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} \doxymbox{\hyperlink{io_8h_a4735231f3b1fdad1f3eb9d5e41b9b4f3}{send\+\_\+error}} (int fd, \doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}} err)
+\begin{DoxyCompactList}\small\item\em Send the wire-\/format error line for a \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{io_8h_a49fae6a1e37daa0b8733e1fd7eb2d8a4}{write\+\_\+all\+\_\+fd}} (int fd, const void \texorpdfstring{$\ast$}{*}buf, size\+\_\+t len)
+\begin{DoxyCompactList}\small\item\em Write all len bytes to a local file descriptor, handling partial writes and EINTR. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-IO functions header file. 
+Low-\/level TCP stream framing and file descriptor I/\+O helpers. 
 
 
 
@@ -33,85 +37,191 @@ IO functions header file.
 \index{recv\_exact@{recv\_exact}!io.h@{io.h}}
 \doxysubsubsection{\texorpdfstring{recv\_exact()}{recv\_exact()}}
 {\footnotesize\ttfamily \label{io_8h_a5fd719befcaa2da401670bcfeb2a98a6} 
-Io\+Status recv\+\_\+exact (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} recv\+\_\+exact (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
 
 
 
-receives exactly len bytes 
+Receive exactly len bytes from a TCP socket, handling partial reads and EINTR. 
+
+Receive exactly len bytes from a TCP socket, looping on short reads and EINTR.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int sender file descriptor \\
+{\em fd} & Connected socket file descriptor. \\
 \hline
-{\em data} & void\texorpdfstring{$\ast$}{*} pointer to the data \\
+{\em data} & Pointer to the destination buffer. \\
 \hline
-{\em len} & size\+\_\+t bytes to receive \\
+{\em len} & Exact number of bytes to receive. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-IO\+\_\+\+OK on success, IO\+\_\+\+ERR if recv return a value \texorpdfstring{$<$}{<} 0, IO\+\_\+\+EOF if the connection close prematurely 
+IO\+\_\+\+OK on success, IO\+\_\+\+EOF on premature close, IO\+\_\+\+ERR on socket error.
+\end{DoxyReturn}
+Receive exactly len bytes from a TCP socket, handling partial reads and EINTR.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Connected socket file descriptor. \\
+\hline
+{\em data} & Pointer to the destination buffer. \\
+\hline
+{\em len} & Exact number of bytes to receive. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+IO\+\_\+\+OK on success, IO\+\_\+\+EOF if peer closed early, IO\+\_\+\+ERR on error. 
 \end{DoxyReturn}
 \Hypertarget{io_8h_a39c1366e2a664a3d5a603f09599d6407}\index{io.h@{io.h}!recv\_line@{recv\_line}}
 \index{recv\_line@{recv\_line}!io.h@{io.h}}
 \doxysubsubsection{\texorpdfstring{recv\_line()}{recv\_line()}}
 {\footnotesize\ttfamily \label{io_8h_a39c1366e2a664a3d5a603f09599d6407} 
-Io\+Status recv\+\_\+line (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{capacity}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} recv\+\_\+line (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{capacity}{}\end{DoxyParamCaption})}
 
 
 
-receives a control line, reads one byte a a time until "{}\textbackslash{}n"{} for a max of 512 bytes 
+Read a single \textquotesingle{}~\newline
+\textquotesingle{}-\/terminated ASCII control line (max 512 bytes incl. \textquotesingle{}~\newline
+\textquotesingle{}). 
+
+Receive a single \textquotesingle{}~\newline
+\textquotesingle{}-\/terminated control line of at most 512 bytes (including \textquotesingle{}~\newline
+\textquotesingle{}).
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int sender file descriptor \\
+{\em fd} & Connected socket file descriptor. \\
 \hline
-{\em data} & char \texorpdfstring{$\ast$}{*} pointer to the data \\
+{\em data} & Destination buffer (stripped of \textquotesingle{}~\newline
+\textquotesingle{}, null-\/terminated on IO\+\_\+\+OK). \\
 \hline
-{\em capacity} & size\+\_\+t bytes data can contain \\
+{\em capacity} & Size of data buffer (must be at least MAX\+\_\+\+LINE\+\_\+\+LENGTH). \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-IO\+\_\+\+OK on success, IO\+\_\+\+BAD\+\_\+\+PARAM if data is null or can\textquotesingle{}t contain at least 512 bytes, IO\+\_\+\+BAD\+\_\+\+CHAR if the character is not ascii printable IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG is the messages is longer than 512 bytes, IO\+\_\+\+ERR if recv\+\_\+exact returns a value \texorpdfstring{$<$}{<} 0, IO\+\_\+\+EOF is the connection close prematurely 
+IO\+\_\+\+OK, IO\+\_\+\+EOF, IO\+\_\+\+ERR, IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG, IO\+\_\+\+BAD\+\_\+\+CHAR, or IO\+\_\+\+BAD\+\_\+\+PARAM.
+\end{DoxyReturn}
+Read a single \textquotesingle{}~\newline
+\textquotesingle{}-\/terminated ASCII control line (max 512 bytes incl. \textquotesingle{}~\newline
+\textquotesingle{}).
+
+Reads one byte at a time so that any binary payload immediately following the newline remains unread in the kernel socket buffer for \doxylink{io_8h_a5fd719befcaa2da401670bcfeb2a98a6}{recv\+\_\+exact()}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Connected socket file descriptor. \\
+\hline
+{\em data} & Destination buffer (at least MAX\+\_\+\+LINE\+\_\+\+LENGTH bytes). \\
+\hline
+{\em capacity} & Capacity of data in bytes. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+IO\+\_\+\+OK on success, IO\+\_\+\+BAD\+\_\+\+PARAM if invalid buffer, IO\+\_\+\+BAD\+\_\+\+CHAR on non-\/printable or non-\/\+ASCII byte (including \textquotesingle{}\textbackslash{}r\textquotesingle{}), IO\+\_\+\+LINE\+\_\+\+TOO\+\_\+\+LONG if 512 bytes arrive without \textquotesingle{}~\newline
+\textquotesingle{}, IO\+\_\+\+EOF on peer disconnect, or IO\+\_\+\+ERR on socket error. 
 \end{DoxyReturn}
 \Hypertarget{io_8h_a656a5b90498f020233d81a23dc8f639d}\index{io.h@{io.h}!send\_all@{send\_all}}
 \index{send\_all@{send\_all}!io.h@{io.h}}
 \doxysubsubsection{\texorpdfstring{send\_all()}{send\_all()}}
 {\footnotesize\ttfamily \label{io_8h_a656a5b90498f020233d81a23dc8f639d} 
-Io\+Status send\+\_\+all (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} send\+\_\+all (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{data}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
 
 
 
-sends all bytes with a single call 
+Send all len bytes on a TCP socket, handling partial sends and EINTR. 
+
+Send all len bytes on a TCP socket, looping on short writes and EINTR.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int receipient file descriptor \\
+{\em fd} & Connected socket file descriptor. \\
 \hline
-{\em data} & const void \texorpdfstring{$\ast$}{*} data to send \\
+{\em data} & Pointer to the source buffer. \\
 \hline
-{\em len} & size\+\_\+t length of data \\
+{\em len} & Number of bytes to send. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-IO\+\_\+\+OK on success, IO\+\_\+\+ERR if send return a value \texorpdfstring{$<$}{<} 0, IO\+\_\+\+EOF if the connection close prematurely 
+IO\+\_\+\+OK on success, IO\+\_\+\+EOF if send returns 0, IO\+\_\+\+ERR on socket error.
+\end{DoxyReturn}
+Send all len bytes on a TCP socket, handling partial sends and EINTR.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Connected socket file descriptor. \\
+\hline
+{\em data} & Pointer to the buffer to send. \\
+\hline
+{\em len} & Total number of bytes to transmit. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+IO\+\_\+\+OK on success, IO\+\_\+\+EOF if send returns 0, IO\+\_\+\+ERR on error. 
 \end{DoxyReturn}
 \Hypertarget{io_8h_a4735231f3b1fdad1f3eb9d5e41b9b4f3}\index{io.h@{io.h}!send\_error@{send\_error}}
 \index{send\_error@{send\_error}!io.h@{io.h}}
 \doxysubsubsection{\texorpdfstring{send\_error()}{send\_error()}}
 {\footnotesize\ttfamily \label{io_8h_a4735231f3b1fdad1f3eb9d5e41b9b4f3} 
-Io\+Status send\+\_\+error (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{Protocol\+Error}]{err}{}\end{DoxyParamCaption})}
+\doxymbox{\hyperlink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status}} send\+\_\+error (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{\doxymbox{\hyperlink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error}}}]{err}{}\end{DoxyParamCaption})}
 
 
 
-sends error codes 
+Send the wire-\/format error line for a \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code. 
+
+Send the wire-\/format protocol error message associated with err.
 
 
 \begin{DoxyParams}{Parameters}
-{\em fd} & int recipient file descriptor \\
+{\em fd} & Connected socket file descriptor. \\
 \hline
-{\em err} & Protocol\+Error error to send \\
+{\em err} & \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code to send. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-IO\+\_\+\+OK on success, != IO\+\_\+\+OK on failure, (same as send\+\_\+all) 
+\doxylink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status} returned by \doxylink{io_8h_a656a5b90498f020233d81a23dc8f639d}{send\+\_\+all()}.
+\end{DoxyReturn}
+Send the wire-\/format error line for a \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code.
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Connected socket file descriptor. \\
+\hline
+{\em err} & \doxylink{common_8h_acf3b9efa3978a6d6a9fd6d911ec8e737}{Protocol\+Error} code to send. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+IO\+\_\+\+OK on success, or the failure \doxylink{common_8h_a22b8eeb2c6b4821d8d6f5b4e3b1a8ce9}{Io\+Status} from \doxylink{io_8h_a656a5b90498f020233d81a23dc8f639d}{send\+\_\+all()}. 
+\end{DoxyReturn}
+\Hypertarget{io_8h_a49fae6a1e37daa0b8733e1fd7eb2d8a4}\index{io.h@{io.h}!write\_all\_fd@{write\_all\_fd}}
+\index{write\_all\_fd@{write\_all\_fd}!io.h@{io.h}}
+\doxysubsubsection{\texorpdfstring{write\_all\_fd()}{write\_all\_fd()}}
+{\footnotesize\ttfamily \label{io_8h_a49fae6a1e37daa0b8733e1fd7eb2d8a4} 
+int write\+\_\+all\+\_\+fd (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const void \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{size\+\_\+t}]{len}{}\end{DoxyParamCaption})}
+
+
+
+Write all len bytes to a local file descriptor, handling partial writes and EINTR. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Open file descriptor. \\
+\hline
+{\em buf} & Source buffer. \\
+\hline
+{\em len} & Number of bytes to write. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, -\/1 on error.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em fd} & Open local file descriptor. \\
+\hline
+{\em buf} & Source buffer. \\
+\hline
+{\em len} & Number of bytes to write. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, -\/1 on write error. 
 \end{DoxyReturn}

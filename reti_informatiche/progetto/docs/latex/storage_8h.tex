@@ -1,0 +1,52 @@
+\doxysection{storage.\+h File Reference}
+\hypertarget{storage_8h}{}\label{storage_8h}\index{storage.h@{storage.h}}
+
+
+\doxylink{struct_storage}{Storage} server helper declarations.  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{storage_8h_ab3cdcc12b3bc92a382784027c94a2027}{directory\+\_\+exists}} (const char \texorpdfstring{$\ast$}{*}path)
+\begin{DoxyCompactList}\small\item\em Check whether path exists and refers to a directory. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\doxylink{struct_storage}{Storage} server helper declarations. 
+
+
+
+\label{storage_8h_doc-func-members}
+\Hypertarget{storage_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{storage_8h_ab3cdcc12b3bc92a382784027c94a2027}\index{storage.h@{storage.h}!directory\_exists@{directory\_exists}}
+\index{directory\_exists@{directory\_exists}!storage.h@{storage.h}}
+\doxysubsubsection{\texorpdfstring{directory\_exists()}{directory\_exists()}}
+{\footnotesize\ttfamily \label{storage_8h_ab3cdcc12b3bc92a382784027c94a2027} 
+int directory\+\_\+exists (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{path}{}\end{DoxyParamCaption})}
+
+
+
+Check whether path exists and refers to a directory. 
+
+Check whether path exists and is a directory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Filesystem path to check. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if path exists and is a directory, 0 otherwise.
+\end{DoxyReturn}
+Check whether path exists and refers to a directory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Filesystem path to inspect. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+1 if path is an existing directory, 0 otherwise. 
+\end{DoxyReturn}

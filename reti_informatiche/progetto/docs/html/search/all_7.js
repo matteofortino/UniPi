@@ -1,4 +1,10 @@
 var searchData=
 [
-  ['managedprocess_0',['ManagedProcess',['../classvalidator__studente_1_1_managed_process.html',1,'validator_studente']]]
+  ['handle_5fclient_0',['handle_client',['../handlers_8h.html#a12a8f49d923d73d079c7aa399f722078',1,'handle_client(int client_fd, int coordinator_fd, const char *storage_dir):&#160;storage_handlers.c'],['../storage__handlers_8c.html#a12a8f49d923d73d079c7aa399f722078',1,'handle_client(int client_fd, int coordinator_fd, const char *storage_dir):&#160;storage_handlers.c']]],
+  ['handle_5fget_1',['handle_get',['../coordinator__handlers_8c.html#a75db33c63de005dc9cc15cd3be088f7c',1,'handle_get(int fd, const char *remote_name):&#160;coordinator_handlers.c'],['../handlers_8h.html#a75db33c63de005dc9cc15cd3be088f7c',1,'handle_get(int fd, const char *remote_name):&#160;coordinator_handlers.c']]],
+  ['handle_5flist_2',['handle_list',['../coordinator__handlers_8c.html#ac3868877a87de8da8948cc3af648e01e',1,'handle_list(int fd):&#160;coordinator_handlers.c'],['../handlers_8h.html#ac3868877a87de8da8948cc3af648e01e',1,'handle_list(int fd):&#160;coordinator_handlers.c']]],
+  ['handle_5fput_3',['handle_put',['../coordinator__handlers_8c.html#a6daa60b0523fde0735cfe047a4c66e33',1,'handle_put(int fd, const char *remote_name):&#160;coordinator_handlers.c'],['../handlers_8h.html#a6daa60b0523fde0735cfe047a4c66e33',1,'handle_put(int fd, const char *remote_name):&#160;coordinator_handlers.c']]],
+  ['handle_5fregister_4',['handle_register',['../coordinator__handlers_8c.html#ad2eefe199ba8f3c953bc95a303366ebc',1,'handle_register(int fd, uint16_t port, uint32_t *out_id):&#160;coordinator_handlers.c'],['../handlers_8h.html#ad2eefe199ba8f3c953bc95a303366ebc',1,'handle_register(int fd, uint16_t port, uint32_t *out_id):&#160;coordinator_handlers.c']]],
+  ['handle_5fstored_5',['handle_stored',['../coordinator__handlers_8c.html#a2890ff2c044d67893eabeba201bd47a7',1,'handle_stored(int fd, uint32_t sid, size_t size, const char *remote_name):&#160;coordinator_handlers.c'],['../handlers_8h.html#a2890ff2c044d67893eabeba201bd47a7',1,'handle_stored(int fd, uint32_t sid, size_t size, const char *remote_name):&#160;coordinator_handlers.c']]],
+  ['handlers_2eh_6',['handlers.h',['../handlers_8h.html',1,'']]]
 ];

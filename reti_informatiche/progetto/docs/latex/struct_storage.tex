@@ -1,22 +1,59 @@
 \doxysection{Storage Struct Reference}
 \hypertarget{struct_storage}{}\label{struct_storage}\index{Storage@{Storage}}
+
+
+Represents an active \doxylink{struct_storage}{Storage} server registered with the Coordinator.  
+
+
+
+
+{\ttfamily \+\#include $<$coordinator.\+h$>$}
+
 \doxysubsubsection*{Data Fields}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{struct_storage_a0807bf52c15c3fcb820d3c1f3b0dffbd}\label{struct_storage_a0807bf52c15c3fcb820d3c1f3b0dffbd} 
-int8\+\_\+t {\bfseries valid}
+int8\+\_\+t \doxymbox{\hyperlink{struct_storage_a0807bf52c15c3fcb820d3c1f3b0dffbd}{valid}}
 \item 
-\Hypertarget{struct_storage_ae9a319efd50d89a79f43b27399f4692b}\label{struct_storage_ae9a319efd50d89a79f43b27399f4692b} 
-uint32\+\_\+t {\bfseries id}
+uint32\+\_\+t \doxymbox{\hyperlink{struct_storage_ae9a319efd50d89a79f43b27399f4692b}{id}}
 \item 
-\Hypertarget{struct_storage_ac3966588880c0f98cea7300118a1d230}\label{struct_storage_ac3966588880c0f98cea7300118a1d230} 
-uint16\+\_\+t {\bfseries port}
+uint16\+\_\+t \doxymbox{\hyperlink{struct_storage_ac3966588880c0f98cea7300118a1d230}{port}}
 \item 
-\Hypertarget{struct_storage_a7f2cf3cfff95b387fe251c38a297145f}\label{struct_storage_a7f2cf3cfff95b387fe251c38a297145f} 
-int {\bfseries fd}
+int \doxymbox{\hyperlink{struct_storage_a7f2cf3cfff95b387fe251c38a297145f}{fd}}
 \end{DoxyCompactItemize}
 
 
+\doxysubsection{Detailed Description}
+Represents an active \doxylink{struct_storage}{Storage} server registered with the Coordinator. 
+
+\label{struct_storage_doc-variable-members}
+\Hypertarget{struct_storage_doc-variable-members}
+\doxysubsection{Field Documentation}
+\Hypertarget{struct_storage_a7f2cf3cfff95b387fe251c38a297145f}\index{Storage@{Storage}!fd@{fd}}
+\index{fd@{fd}!Storage@{Storage}}
+\doxysubsubsection{\texorpdfstring{fd}{fd}}
+{\footnotesize\ttfamily \label{struct_storage_a7f2cf3cfff95b387fe251c38a297145f} 
+int Storage::\+fd}
+
+Persistent control socket fd for this \doxylink{struct_storage}{Storage}. \Hypertarget{struct_storage_ae9a319efd50d89a79f43b27399f4692b}\index{Storage@{Storage}!id@{id}}
+\index{id@{id}!Storage@{Storage}}
+\doxysubsubsection{\texorpdfstring{id}{id}}
+{\footnotesize\ttfamily \label{struct_storage_ae9a319efd50d89a79f43b27399f4692b} 
+uint32\+\_\+t Storage::\+id}
+
+Monotonically increasing \doxylink{struct_storage}{Storage} ID (starting from 1). \Hypertarget{struct_storage_ac3966588880c0f98cea7300118a1d230}\index{Storage@{Storage}!port@{port}}
+\index{port@{port}!Storage@{Storage}}
+\doxysubsubsection{\texorpdfstring{port}{port}}
+{\footnotesize\ttfamily \label{struct_storage_ac3966588880c0f98cea7300118a1d230} 
+uint16\+\_\+t Storage::\+port}
+
+Listening TCP port of the \doxylink{struct_storage}{Storage} server. \Hypertarget{struct_storage_a0807bf52c15c3fcb820d3c1f3b0dffbd}\index{Storage@{Storage}!valid@{valid}}
+\index{valid@{valid}!Storage@{Storage}}
+\doxysubsubsection{\texorpdfstring{valid}{valid}}
+{\footnotesize\ttfamily \label{struct_storage_a0807bf52c15c3fcb820d3c1f3b0dffbd} 
+int8\+\_\+t Storage::\+valid}
+
+Non-\/zero if this slot holds an active \doxylink{struct_storage}{Storage}. 
+
 The documentation for this struct was generated from the following file:\begin{DoxyCompactItemize}
 \item 
-coordinator.\+h\end{DoxyCompactItemize}
+\doxymbox{\hyperlink{coordinator_8h}{coordinator.\+h}}\end{DoxyCompactItemize}
